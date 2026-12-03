@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trepic Feel Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, cinematic, quietly confident: Trepic talking to investors
+   IDEA: a travel journal whose plates come alive; then the real app in your hand
+   PICTURE: real creator moments and real stays from Trepic, full bleed
+   COLOUR and TYPE: Trepic ivory #FAF9F4, espresso #15120E, Trepic gold #B28B43; light serif titles, clean sans body
+   LAYOUT: two views. Concept = full-height plates. App = phone in the middle, "behind the scenes" panel beside it */
+:root{color-scheme:light;--bg:#FAF9F4;--paper:#F2EEE4;--ink:#2A2620;--mute:#6E665A;--gold:#B28B43;--gold2:#D7B57A;--night:#15120E;--night2:#211C16;--line:rgba(42,38,32,.14);--ok:#4E7A4A;--warn:#9A5B2E}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.55 Jost,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;line-height:1.06;margin:0;text-wrap:balance}
+em{font-style:italic;color:var(--gold)}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.small{font-size:13px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:3px;border:1px solid var(--gold);background:var(--gold);color:#fff;text-decoration:none;font-size:15px;letter-spacing:.02em}
+.btn:hover{filter:brightness(1.07)}.btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
+.btn.line{background:transparent;color:var(--gold)}
+.btn.wide{width:100%}
+/* top bar */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:14px;padding:10px max(4vw,14px);background:rgba(250,249,244,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.mark{font:400 19px "Cormorant Garamond",serif;letter-spacing:.42em;color:var(--gold);text-decoration:none;margin-right:auto}
+.tabs{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:#fff}
+.tabs a{text-decoration:none;font-size:14px;padding:7px 16px;border-radius:99px;color:var(--mute);white-space:nowrap}
+.tabs a[aria-current=page]{background:var(--gold);color:#fff}
+.view{display:none}.view.on{display:block}
+/* ===== concept ===== */
+.plate{min-height:100svh;padding:96px max(6vw,18px) 64px;display:grid;align-content:center;position:relative}
+.plate .in{max-width:1180px;margin:0 auto;width:100%}
+.pno{font:300 italic 22px "Cormorant Garamond",serif;color:var(--gold);margin-bottom:14px}
+.plate h2{font-size:clamp(38px,5.4vw,72px)}
+.plate p.lede{font-size:clamp(18px,1.9vw,22px);color:var(--mute);max-width:720px;margin:20px 0 0}
+.hero{color:#fff;background:var(--night);overflow:hidden}
+.hero .bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.05);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.14) translate(-2%,-1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.1) 40%,rgba(12,10,8,.85))}
+.hero .in{position:relative;z-index:2;align-self:end}
+.hero h1{font-size:clamp(48px,8vw,110px)}
+.hero p.lede{color:rgba(255,255,255,.86)}
+.hero .credit{position:absolute;right:max(6vw,18px);left:max(6vw,18px);text-align:right;bottom:20px;z-index:2;font-size:12px;color:rgba(255,255,255,.7)}
+.dark{background:var(--night);color:#EFE9DD}.dark p.lede{color:#B8AE9D}
+.paper{background:var(--paper)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:48px}
+@media(max-width:760px){.stats{grid-template-columns:1fr}}
+.stat{border-top:1px solid var(--gold);padding-top:14px}
+.stat b{display:block;font:300 clamp(56px,7vw,96px)/1 "Cormorant Garamond",serif;color:var(--gold2)}
+.paper .stat b,.plain .stat b{color:var(--gold)}
+.stat span{display:block;margin-top:8px;font-size:16px}
+.stat small{display:block;margin-top:8px;font-size:12px;color:#8F8676}
+.journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px;border-top:1px solid var(--line)}
+@media(max-width:900px){.journey{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.journey{grid-template-columns:1fr}}
+.journey div{padding:22px 20px 10px 0}
+.journey b{display:block;font:400 28px "Cormorant Garamond",serif}
+.journey .k{font-size:12px;color:var(--gold);font-weight:500;letter-spacing:.04em}
+.journey p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.journey .hi b{color:var(--gold)}
+.callout{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:760px){.callout{grid-template-columns:1fr}}
+.callout div{background:#fff;padding:20px 22px;border-radius:3px;font-size:16px}
+.callout b{font:400 34px "Cormorant Garamond",serif;color:var(--gold);display:block;line-height:1}
+.prin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
+@media(max-width:900px){.prin{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.prin{grid-template-columns:1fr}}
+.prin div{padding:22px;border:1px solid rgba(239,233,221,.16);border-radius:3px;background:var(--night2)}
+.prin b{display:block;font:400 25px/1.1 "Cormorant Garamond",serif;color:#fff;margin-bottom:8px}
+.prin span{font-size:15px;color:#B8AE9D}
+.prin small{display:block;margin-top:10px;font-size:12px;color:var(--gold2)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:40px}
+@media(max-width:760px){.vs{grid-template-columns:1fr}}
+.vs div{padding:24px;border:1px solid var(--line);background:#fff;border-radius:3px}
+.vs .us{border-color:var(--gold);box-shadow:0 24px 50px -34px rgba(178,139,67,.7)}
+.vs h3{font-size:28px;margin-bottom:10px}
+.vs ul{margin:0;padding-left:18px;color:var(--mute);font-size:16px}
+.vs li{margin:6px 0}
+.moat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:36px}
+@media(max-width:860px){.moat{grid-template-columns:1fr}}
+.fig{position:relative;aspect-ratio:1;max-width:480px;width:100%;margin:0 auto}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+@media(max-width:820px){.road{grid-template-columns:1fr}}
+.stage{padding:22px;border:1px solid var(--line);border-radius:3px;background:#fff}
+.stage.now{border-color:var(--gold);background:#fffdf7}
+.stage small{color:var(--gold);font-size:13px;font-weight:500}
+.stage h3{margin:8px 0;font-size:26px}
+.stage p{margin:0;color:var(--mute);font-size:15px}
+.srcs{font-size:13px;color:var(--mute);columns:2 320px;margin-top:28px}
+.srcs p{margin:0 0 8px;break-inside:avoid}
+.go{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+/* ===== app ===== */
+#app{background:linear-gradient(180deg,#1b1712,#0f0d0a);min-height:100svh;padding:78px max(3vw,12px) 30px;color:#EFE9DD}
+.stagebox{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 400px minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:1100px){.stagebox{grid-template-columns:400px minmax(0,1fr)}.aside-l{display:none}}
+@media(max-width:760px){.stagebox{grid-template-columns:1fr}.aside{display:none}}
+.aside{position:sticky;top:84px;padding:6px 4px}
+.aside h3{font-size:30px;color:#fff;margin-bottom:10px}
+.aside p{color:#B8AE9D;font-size:15.5px;margin:0 0 12px}
+.aside .k{font-size:12px;color:var(--gold2);letter-spacing:.05em;font-weight:500}
+.aside .big{font:300 64px/1 "Cormorant Garamond",serif;color:var(--gold2)}
+.aside .src{font-size:12px;color:#8F8676}
+.prog{display:grid;gap:6px;margin-top:6px}
+.prog div{display:flex;gap:10px;align-items:center;font-size:14px;color:#6F675B}
+.prog div i{width:8px;height:8px;border-radius:50%;border:1px solid currentColor;flex:none}
+.prog div.on{color:#EFE9DD}.prog div.on i{background:var(--gold);border-color:var(--gold)}
+.prog div.done{color:#B8AE9D}.prog div.done i{background:#6F675B}
+.phone{width:400px;max-width:100%;height:min(820px,calc(100svh - 100px));min-height:620px;background:var(--bg);color:var(--ink);border-radius:38px;border:10px solid #050403;box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 1px rgba(215,181,122,.25);position:relative;overflow:hidden;display:flex;flex-direction:column;margin:0 auto}
+@media(max-width:760px){.phone{width:100%;border-radius:22px;border-width:6px;height:calc(100svh - 96px);min-height:560px}}
+.ph-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:rgba(250,249,244,.95);flex:none}
+.ph-top .wm{font:400 16px "Cormorant Garamond",serif;letter-spacing:.42em;color:var(--gold)}
+.back{border:0;background:none;width:36px;height:36px;font-size:22px;color:var(--mute);border-radius:50%}
+.back[hidden]{visibility:hidden;display:block}
+.scr{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;scroll-behavior:smooth}
+.screen{display:none;padding:20px 18px 26px;animation:in .45s ease}
+.scr{display:flex;flex-direction:column;scroll-padding-bottom:96px;scroll-padding-top:12px}.scr>.screen.on{flex:none}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.ph-nav{flex:none;display:flex;justify-content:space-around;align-items:center;padding:8px 10px 12px;border-top:1px solid var(--line);background:#fff;font-size:11px;color:var(--mute)}
+.ph-nav span{display:grid;justify-items:center;gap:2px}
+.ph-nav .plus{width:40px;height:40px;border-radius:50%;background:var(--gold);color:#fff;font-size:24px;line-height:40px;text-align:center}
+.screen h2{font-size:34px}
+.lab{font-size:12px;color:var(--mute);letter-spacing:.05em;font-weight:500;margin:20px 0 8px}
+.tria{display:flex;gap:10px;align-items:flex-start;background:var(--paper);padding:12px 14px;border-radius:4px;font-size:15px;margin-top:14px}
+.tria i{flex:none;font-style:normal;color:var(--gold);font-weight:500;font-size:12px;letter-spacing:.06em;margin-top:2px}
+.welcome{margin:-20px -18px 0;height:380px;background-size:cover;background-position:center;position:relative;color:#fff;display:flex;align-items:flex-end;padding:20px 18px}
+.welcome::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(10,8,6,.75))}
+.welcome div{position:relative;z-index:1}
+.welcome h2{font-size:40px;color:#fff}
+.field{width:100%;border:1px solid var(--line);background:#fff;border-radius:4px;padding:14px;font:300 16px Jost,sans-serif;color:var(--ink);resize:none;min-height:84px}
+.field:focus{outline:2px solid var(--gold);outline-offset:0}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line);background:#fff;padding:8px 13px;min-height:40px;border-radius:99px;font-size:14px;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+.ex{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:11px 2px;font:italic 300 19px "Cormorant Garamond",serif;color:var(--gold);min-height:44px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:4px;padding:10px 8px;min-height:48px;font-size:14px;text-align:left}
+.seg button[aria-pressed=true]{border-color:var(--gold);background:#fffaf0;box-shadow:inset 0 0 0 1px var(--gold)}
+.seg small{display:block;color:var(--mute);font-size:12px}
+.datebox{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--gold);background:#fffaf0;border-radius:4px;padding:12px 14px;font-size:15px}
+.sticky{position:sticky;bottom:-26px;margin:22px -18px -26px;padding:12px 18px 18px;background:linear-gradient(180deg,rgba(250,249,244,0),var(--bg) 30%)}
+.reading{display:grid;gap:12px;margin-top:22px}
+.rstep{display:flex;gap:12px;align-items:center;color:#A39A8B;font-size:15px}
+.rstep i{width:10px;height:10px;border-radius:50%;border:1px solid currentColor;flex:none}
+.rstep.run{color:var(--ink)}.rstep.run i{border-color:var(--gold);animation:pulse 1s infinite}
+.rstep.done{color:var(--ink)}.rstep.done i{background:var(--gold);border-color:var(--gold)}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(178,139,67,.2)}}
+.scan{margin-top:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.scan div{aspect-ratio:1;background-size:cover;background-position:center;border-radius:2px;opacity:.35;transition:opacity .3s,transform .3s}
+.scan div.lit{opacity:1;transform:scale(1.04)}
+.hears{font:italic 300 22px/1.25 "Cormorant Garamond",serif;color:var(--gold);margin-top:4px}
+.bars{display:grid;gap:5px;margin-top:10px}
+.bar{display:grid;grid-template-columns:84px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:12px;color:var(--mute)}
+.bar b{font-weight:400;text-align:right;font-variant-numeric:tabular-nums}
+.track{height:5px;background:rgba(42,38,32,.08);border-radius:3px;overflow:hidden;position:relative}
+.track span{position:absolute;inset:0 auto 0 0;background:var(--gold);border-radius:3px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.track span.you{opacity:.3}
+.opt{display:block;width:100%;text-align:left;border:0;padding:0;background:#fff;border-radius:6px;overflow:hidden;margin-top:14px;box-shadow:0 10px 30px -18px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.opt .pic{position:relative;aspect-ratio:4/3;overflow:hidden;background:#3a3127}
+.opt .pic div{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 7s cubic-bezier(.15,.6,.3,1)}
+.opt:hover .pic div,.opt:focus-visible .pic div{transform:scale(1.15) translate(-2%,-2%)}
+.opt .fit{position:absolute;top:10px;right:10px;background:var(--gold);color:#fff;font-size:12px;padding:4px 10px;border-radius:99px;font-variant-numeric:tabular-nums}
+.opt .rk{position:absolute;top:10px;left:10px;background:rgba(10,8,6,.6);color:#fff;font:400 14px "Cormorant Garamond",serif;padding:2px 10px;border-radius:99px}
+.opt .live{position:absolute;bottom:10px;left:10px;color:#fff;font-size:11px;letter-spacing:.06em;opacity:0;transition:.3s;background:rgba(10,8,6,.45);padding:2px 8px;border-radius:99px}
+.opt:hover .live{opacity:1}
+.live:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#e35;margin-right:6px;vertical-align:middle;animation:pulse 1.2s infinite}
+.opt .bd{padding:12px 14px 14px}
+.opt .t{font:400 21px/1.12 "Cormorant Garamond",serif}
+.opt .who{font-size:13px;color:var(--mute);margin-top:3px}
+.opt .why{font-size:14px;margin-top:8px}
+.opt .stay{display:flex;justify-content:space-between;gap:10px;align-items:flex-end;border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:13px}
+.opt .stay b{font-weight:500;font-size:16px;white-space:nowrap}
+.opt .stay small{display:block;color:var(--mute);font-size:12px}
+.flag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;margin:6px 4px 0 0;border:1px solid var(--line);color:var(--mute)}
+.flag.good{border-color:rgba(78,122,74,.4);color:var(--ok)}.flag.warn{border-color:rgba(154,91,46,.4);color:var(--warn)}
+.nudge{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-top:6px;scrollbar-width:none}
+.nudge button{flex:none;border:1px dashed var(--gold);background:none;color:var(--gold);padding:7px 12px;border-radius:99px;font-size:13px;min-height:36px}
+.note{font-size:13px;color:var(--gold);min-height:18px;margin-top:8px}
+.relax{font-size:13px;background:#fff6e8;border:1px solid #ead3a6;padding:10px 12px;border-radius:4px;margin-top:12px}
+.hero-img{margin:-20px -18px 0;height:300px;background-size:cover;background-position:center;position:relative}
+.hero-img .live{position:absolute;left:12px;bottom:12px;color:#fff;font-size:11px;background:rgba(10,8,6,.5);padding:3px 9px;border-radius:99px;letter-spacing:.06em}
+.hero-img{overflow:hidden}.hero-img .kbi{position:absolute;inset:0;background-size:cover;background-position:center;animation:kb 12s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.16) translate(-2%,-2%)}}
+.hero-img .live{z-index:1}
+.quote{font:300 italic 20px/1.35 "Cormorant Garamond",serif;border-left:2px solid var(--gold);padding-left:14px;margin:14px 0 0}
+.whys{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.whys li{background:var(--paper);padding:10px 12px;border-radius:4px;font-size:14px}
+.whys li b{font-weight:500;color:var(--gold)}
+.staycard{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px;margin-top:8px}
+.staycard .p{width:96px;height:96px;border-radius:4px;background-size:cover;background-position:center;background-color:#ccc}
+.staycard b{font-weight:500;display:block;line-height:1.25}
+.staycard span{font-size:13px;color:var(--mute)}
+.gal{margin:-20px -18px 0;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:130px 130px;gap:3px}
+.gal div{background-size:cover;background-position:center;background-color:#cfc6b6}
+.gal div:first-child{grid-row:span 2}
+.score{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.score b{background:var(--ink);color:#fff;font-weight:500;padding:2px 7px;border-radius:4px;font-size:13px}
+.room{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:4px;padding:11px 12px;margin-top:7px;min-height:56px;font-size:14px}
+.room[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:#fffaf0}
+.room b{font-weight:500;white-space:nowrap}
+.room small{display:block;color:var(--mute);font-size:12px}
+.share{display:flex;gap:10px;align-items:center;border:1px dashed var(--gold);border-radius:4px;padding:12px;margin-top:16px;font-size:14px}
+.share button{margin-left:auto;flex:none;border:1px solid var(--gold);background:none;color:var(--gold);border-radius:99px;padding:6px 12px;min-height:36px;font-size:13px}
+.share.ok{border-style:solid;border-color:rgba(78,122,74,.5);color:var(--ok)}
+.rows{display:grid;gap:7px;font-size:14px;margin-top:8px}
+.rows div{display:flex;justify-content:space-between;gap:10px}
+.rows div span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.rows .tot{border-top:1px solid var(--line);padding-top:9px;font-weight:500;font-size:16px}
+.in2{display:grid;gap:8px;margin-top:8px}
+.in2 label{font-size:12px;color:var(--mute)}
+.in2 input{width:100%;border:1px solid var(--line);border-radius:4px;padding:12px;font:300 16px Jost,sans-serif;background:#fff;color:var(--ink)}
+.demo-pay{background:var(--paper);border-radius:4px;padding:12px;font-size:13px;color:var(--mute);margin-top:10px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13px;margin-top:12px;color:var(--mute)}
+.check input{width:20px;height:20px;accent-color:var(--gold);flex:none;margin:0}
+.done-hero{margin:-20px -18px 0;height:230px;background-size:cover;background-position:center;position:relative;display:flex;align-items:flex-end;padding:16px 18px;color:#fff}
+.done-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(10,8,6,.8))}
+.done-hero div{position:relative;z-index:1}
+.done-hero h2{color:#fff;font-size:34px}
+.ref{font-variant-numeric:tabular-nums;letter-spacing:.08em;font-weight:500}
+.tl{list-style:none;padding:0;margin:8px 0 0;border-left:1px solid var(--gold);display:grid;gap:12px}
+.tl li{padding-left:14px;position:relative;font-size:14px}
+.tl li:before{content:"";position:absolute;left:-5px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.earn{background:var(--night);color:#EFE9DD;border-radius:6px;padding:14px;margin-top:16px;font-size:14px}
+.earn b{color:var(--gold2);font-weight:500}
+.modal{position:absolute;inset:0;z-index:20;background:rgba(10,8,6,.55);display:none;align-items:flex-end}
+.modal.on{display:flex}
+.sheet{background:var(--bg);width:100%;border-radius:16px 16px 0 0;padding:18px;animation:up .3s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.notes{pointer-events:none;position:fixed;right:16px;bottom:16px;z-index:70;width:min(380px,calc(100vw - 32px));background:#fff;color:var(--ink);border:1px solid var(--gold);border-radius:4px;padding:16px;box-shadow:0 20px 60px -20px rgba(0,0,0,.5);display:none;font-size:15px}
+.notes.on{display:block}.notes h4{margin:0 0 6px;font:500 13px Jost,sans-serif;color:var(--gold)}.notes p{margin:0 0 8px}
+.nbtn{position:fixed;left:14px;bottom:14px;z-index:69;border:1px solid var(--line);background:rgba(250,249,244,.92);padding:7px 12px;border-radius:99px;font-size:12px;color:var(--mute)}
+@media(max-width:760px){.nbtn,.notes{display:none!important}}
+
+
+/* ===== The Feeling Horizon ===== */
+.screen[data-s=feel]{padding:0}
+.hz{position:relative;min-height:100%;color:#fff;overflow:hidden;overflow:clip;background:#15120e;display:flex;flex-direction:column}
+.scr>.screen[data-s=feel].on{min-height:100%;display:flex;flex-direction:column}
+.scr>.screen[data-s=feel].on>.hz{flex:1}
+.hbg{position:absolute;inset:-24px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.hb{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.06);transition:opacity 1.4s ease,transform 8s ease}
+.hb.on{opacity:1;transform:scale(1)}
+.hshade{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 40%,rgba(12,10,8,.35),rgba(12,10,8,.78)),linear-gradient(180deg,rgba(12,10,8,.2),rgba(12,10,8,.65))}
+.hin{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:1fr;gap:6px;padding:22px 18px 64px;align-content:start}
+.heye{font-size:12px;letter-spacing:.08em;color:rgba(255,255,255,.75)}
+.heye span{color:var(--gold2);font-weight:500;margin-right:6px}
+.hlead{display:block;font:300 italic 22px/1.2 "Cormorant Garamond",Georgia,serif;color:rgba(255,255,255,.9);margin-top:14px}
+.hq{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(215,181,122,.55);color:#fff;font:300 30px/1.15 "Cormorant Garamond",Georgia,serif;padding:6px 0 10px;resize:none;caret-color:var(--gold2);outline:none;min-height:84px}
+.hq::placeholder{color:rgba(255,255,255,.42);font-style:italic}
+.hq:focus{border-bottom-color:var(--gold2)}
+.hhint{font-size:13px;color:rgba(255,255,255,.62)}
+.hrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:8px}
+.hclear{flex:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;font-size:13px;padding:6px 14px;min-height:36px;transition:background .2s}
+.hclear:hover,.hclear:focus-visible{background:rgba(255,255,255,.18)}
+.hclear[hidden]{display:none}
+.hwords{display:flex;flex-wrap:wrap;gap:6px;min-height:30px;margin-top:10px}
+.hw{font-size:12.5px;padding:4px 10px;border-radius:99px;background:rgba(178,139,67,.22);border:1px solid rgba(215,181,122,.55);color:#fff;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.hw b{font-weight:500;color:var(--gold2)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.85)}}
+.hex{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:13px;color:rgba(255,255,255,.6);margin-top:6px}
+.hex button{background:none;border:0;padding:6px 0;color:var(--gold2);font:italic 300 17px "Cormorant Garamond",Georgia,serif;text-decoration:underline;text-decoration-color:rgba(215,181,122,.4);text-underline-offset:4px;min-height:36px;text-align:left}
+.hacts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:16px}
+.hacts .btn[disabled]{background:rgba(178,139,67,.35);border-color:transparent}
+.hpic{background:none;border:0;color:rgba(255,255,255,.8);font-size:14px;padding:8px 0;min-height:44px}
+.hpic u{text-decoration-color:var(--gold2);text-underline-offset:4px}
+.hr{position:relative;width:100%;max-width:300px;margin:2px auto 0;aspect-ratio:7/6}
+.ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring .seg{cursor:pointer;outline:none}
+.ring .base{fill:none;stroke:rgba(255,255,255,.16);stroke-width:12;stroke-linecap:round}
+.ring .glow{fill:none;stroke:var(--gold2);stroke-linecap:round;transition:stroke-width .5s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.ring text{fill:rgba(255,255,255,.78);font:400 19px Jost,sans-serif;transition:fill .3s}
+.ring .seg.on text{fill:#fff;font-weight:500}
+.ring .seg.pk .base{stroke:rgba(215,181,122,.55)}
+.ring .seg:hover .base,.ring .seg:focus-visible .base{stroke:rgba(255,255,255,.4)}
+.ring .seg:focus-visible text{text-decoration:underline}
+.ring .axis{font:italic 300 15px "Cormorant Garamond",serif;fill:rgba(255,255,255,.45)}
+.rc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;width:46%}
+.rc b{display:block;font:300 30px/1 "Cormorant Garamond",Georgia,serif;color:#fff;transition:opacity .3s}
+.rc span{display:block;font-size:12px;color:rgba(255,255,255,.65);margin-top:6px}
+.rc.empty b{color:rgba(255,255,255,.45);font-size:22px;font-style:italic}
+.hcred{position:absolute;left:18px;bottom:16px;z-index:2;font-size:11.5px;color:rgba(255,255,255,.7);max-width:calc(100% - 140px)}
+.hclassic{position:absolute;right:14px;bottom:10px;z-index:3;background:none;border:0;color:rgba(255,255,255,.55);font-size:12px;text-decoration:underline;min-height:36px}
+/* picture path */
+.pp{position:absolute;inset:0;z-index:10;background:#0f0d0a;display:flex;flex-direction:column;padding:18px;animation:in .35s ease}
+.pp[hidden],.rv[hidden],.hz[hidden],.classic[hidden]{display:none!important}
+.pph{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.pph span{font-size:12px;color:var(--gold2);letter-spacing:.06em;white-space:nowrap}
+.pph h3{font-size:24px;color:#fff;flex:1}
+.ppx{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;width:40px;height:40px;border-radius:50%;font-size:20px;flex:none}
+.ppg{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:8px;min-height:0}
+.ppc{position:relative;border:0;padding:0;border-radius:8px;overflow:hidden;background:#2a241d;color:#fff;text-align:left;min-height:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s,box-shadow .3s}
+.ppc div{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 4s ease}
+.ppc:hover div,.ppc:focus-visible div{transform:scale(1.08)}
+.ppc span{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.75));font-size:13px}
+.ppc kbd{position:absolute;top:10px;left:10px;font:500 12px Jost,sans-serif;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.4);border-radius:4px;padding:1px 7px}
+.ppc[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold2);transform:scale(.97)}
+.ppc .no{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);background:rgba(0,0,0,.25);display:grid;place-items:center;font:500 14px Jost,sans-serif}
+.ppc[aria-pressed=true] .no{background:var(--gold);border-color:var(--gold);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+.ppg.full .ppc[aria-pressed=false]{filter:brightness(.38) saturate(.5)}
+.ppg.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ppsub{font-size:13px;color:rgba(255,255,255,.7);margin-top:4px;min-height:18px}
+.ppsub b{color:var(--gold2);font-weight:500}
+.ppf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px}
+.ppn{font-size:13px;color:rgba(255,255,255,.75)}
+.ppf .btn[disabled]{background:rgba(178,139,67,.35);border-color:transparent}
+#app:not(.desk) .ppf{position:sticky;bottom:0;margin:0 -18px -18px;padding:12px 18px 16px;background:linear-gradient(180deg,rgba(12,10,8,0),rgba(12,10,8,.96) 35%)}
+#app.desk .ppg{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);grid-auto-rows:auto}
+#app.desk .pp{padding:28px 48px 24px}
+/* reveal */
+.rv{position:absolute;inset:0;z-index:11;background:radial-gradient(80% 70% at 50% 45%,rgba(30,24,16,.86),rgba(10,8,6,.96));display:grid;place-items:center;padding:22px;text-align:center;animation:in .4s ease}
+.rvin{max-width:640px}
+.rvt{font-size:38px;color:#fff;margin:14px 0 10px;animation:rise .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(16px);letter-spacing:.04em}}
+.rvw{font-size:13px;color:rgba(255,255,255,.7)}
+.rvb{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:16px 0 6px}
+.rvb span{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid rgba(215,181,122,.5);color:#fff;animation:pop .5s backwards}
+
+.hl{display:contents}
+.hin>.hl>*,.hl>*{grid-column:1}
+.hq{overflow:hidden}
+.ring text{font-size:22px}
+.hex button:nth-of-type(n+3){display:none}
+#app:not(.desk) .hacts{position:sticky;bottom:0;z-index:3;margin:10px -18px -64px;padding:14px 18px 16px;background:linear-gradient(180deg,rgba(21,18,14,0),rgba(21,18,14,.92) 30%)}
+#app:not(.desk) .hacts{flex-direction:column;align-items:stretch;gap:2px}#app:not(.desk) .hacts .btn{width:100%}#app:not(.desk) .hacts .hpic{text-align:center;min-height:36px;padding:4px 0;font-size:13px}#app:not(.desk) .rv .hacts{position:static;margin:16px 0 0;padding:0;background:none}
+#app:not(.desk) .hcred{display:none}
+#app:not(.desk) .pp{bottom:auto;min-height:100%}#app:not(.desk) .ppg{flex:none}
+.pp.ppm{position:absolute;left:0;right:0;min-height:0!important;overflow-y:auto;z-index:15;scroll-padding-bottom:90px}
+#app.desk .hex button:nth-of-type(n+3){display:inline}
+#app.desk [data-s=feel]>.hz{max-width:none;margin:0}
+#app.desk .hin{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);row-gap:6px;align-content:center}
+#app.desk .hr{grid-column:2;grid-row:1 / span 8;align-self:center;max-width:520px;width:100%;margin:0 auto}
+#app.desk .hl>*:not(.hr){grid-column:1}
+/* laptop */
+#app.desk .screen[data-s=feel]{padding:0}
+.screen[data-s=feel].cl{padding:20px 18px 26px}#app.desk .screen[data-s=feel].cl{padding:36px clamp(28px,4vw,56px) 52px}
+#app.desk .hz{min-height:min(760px,calc(100vh - 150px));border-radius:0 0 12px 12px}
+#app.desk .hin{padding:48px clamp(28px,5vw,72px) 72px}
+#app.desk .hlead{font-size:30px}
+#app.desk .hq{font-size:46px;min-height:120px}
+
+#app.desk .rc b{font-size:40px}
+
+
+#app.desk .rvt{font-size:60px}
+#app.desk .hcred{left:clamp(28px,5vw,72px);bottom:22px}
+@media(max-width:900px){#app.desk .hin{grid-template-columns:1fr}#app.desk .hr{grid-column:1;grid-row:auto;max-width:360px}}
+@media (prefers-reduced-motion:reduce){.hb{transition:none}.hbg{transition:none}}
+
+
+
+
+/* ===== calendar ===== */
+.calw{border:1px solid var(--line);background:#fff;border-radius:8px;padding:12px}
+.calw.off{opacity:.4;pointer-events:none}
+.calw{scroll-margin-top:110px}
+#app.desk .calw{max-width:760px}
+#app.desk .cd{min-height:38px}
+.calh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.calh button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;color:var(--ink)}
+.calh button:disabled{opacity:.3;cursor:not-allowed}
+.calh span{font-size:12.5px;color:var(--mute);text-align:center}
+.calms{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+#app.desk .calms{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.calm h4{margin:0 0 6px;font:500 14px Jost,sans-serif;text-align:center;color:var(--ink)}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.calg .wd{font-size:11px;color:var(--mute);text-align:center;padding:2px 0}
+.cd{border:0;border-radius:6px;min-height:42px;padding:3px 0;font:400 13px Jost,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;background:#f4f1ea;color:var(--ink);cursor:pointer}
+.cd small{font-size:10px;opacity:.9;margin-top:2px}
+.cd.lo{background:#E2EEDA;color:#2f5a2c}.cd.mid{background:#F3EAD7;color:#6b5428}.cd.hi{background:#F4DCCF;color:#8a4a22}
+.cd.so{background:repeating-linear-gradient(135deg,#efebe4,#efebe4 4px,#e0dad0 4px,#e0dad0 8px);color:#a09a90;cursor:not-allowed}
+.cd.so b{text-decoration:line-through}
+.cd.in,.cd.hv{box-shadow:inset 0 0 0 2px rgba(178,139,67,.6)}
+.cd.ss,.cd.se{background:var(--gold)!important;color:#fff!important}
+.cd.pend{background:var(--ink)!important;color:#fff!important}
+.cd:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.calk{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--mute);margin-top:10px;align-items:center}
+.calk i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px}
+.calsum{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-top:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}
+.calsum b{font-weight:500}
+.caltip{font-size:13px;margin-top:8px;padding:9px 11px;border-radius:6px;background:#f6f1e6;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.caltip:empty{display:none}
+.caltip.warn{background:#fbe9e0;color:#8a4a22}
+.caltip button{border:1px solid var(--gold);background:#fff;color:var(--gold);border-radius:99px;padding:5px 12px;font-size:12.5px;min-height:34px}
+.flexn{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.flexn[hidden]{display:none}
+.flexn button{border:1px solid var(--line);background:#fff;padding:7px 13px;border-radius:99px;font-size:13px;min-height:38px}
+.flexn button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+
+/* ===== dates ===== */
+.wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.win{border:1px solid var(--line);background:#fff;border-radius:6px;padding:9px 11px;text-align:left;min-height:56px;font-size:14px;line-height:1.25;transition:opacity .2s}
+.win small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.win em{font-style:normal;color:var(--gold);font-size:11.5px;display:block}
+.win[aria-pressed=true]{border-color:var(--gold);background:#fffaf0;box-shadow:inset 0 0 0 1px var(--gold)}
+.win:disabled{opacity:.45;cursor:not-allowed;background:repeating-linear-gradient(135deg,#fff,#fff 6px,#f3efe6 6px,#f3efe6 12px)}
+.win .px{font-weight:500;color:var(--ink)}
+.win .so{color:var(--warn)}
+.wins.off .win{opacity:.4;pointer-events:none}
+.flex{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px dashed var(--gold);background:none;border-radius:6px;padding:10px 12px;margin-top:8px;min-height:52px}
+.flex i{flex:none;width:36px;height:20px;border-radius:99px;background:#d9d1c2;position:relative;transition:background .2s}
+.flex i:after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.flex[aria-checked=true]{border-style:solid;background:#fffaf0}
+.flex[aria-checked=true] i{background:var(--gold)}.flex[aria-checked=true] i:after{transform:translateX(16px)}
+.flex b{font-weight:500;display:block;font-size:14px}.flex small{font-size:12px;color:var(--mute)}
+#app.desk .wins{grid-template-columns:repeat(5,minmax(0,1fr))}
+#app.desk .cs .wins.sw{grid-template-columns:repeat(3,minmax(0,1fr))}
+.datew{font-size:12px;color:var(--mute);margin-top:2px}
+
+/* ===== The Route (journey) ===== */
+.route{position:relative;margin-top:10px}
+.route svg{display:block;overflow:visible}
+.rt-base{fill:none;stroke:rgba(215,181,122,.38);stroke-width:1.6;stroke-dasharray:1 7;stroke-linecap:round}
+.rt-ink{fill:none;stroke:var(--gold2);stroke-width:2.6;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.4,.1,.2,1)}
+.rt-dot{fill:#6F675B}
+.rt-lab{font:400 12.5px Jost,sans-serif;fill:#8F8676}
+.rt-lab.done{fill:#C9B48A}.rt-lab.cur{fill:#fff;font-weight:500}
+.rt-stamp circle{fill:none;stroke:var(--gold2);stroke-width:1.4;stroke-dasharray:2.2 2}
+.rt-stamp .in{fill:var(--gold)}
+.rt-stamp path{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rt-stamp.pop{animation:stamp .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes stamp{0%{opacity:0;transform:scale(1.9) rotate(-25deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
+.rt-stamp{transform-box:fill-box;transform-origin:center;transform:rotate(-8deg)}
+.rt-mark{transition:transform .9s cubic-bezier(.4,.1,.2,1)}
+.rt-mark .halo{fill:rgba(215,181,122,.18);animation:halo 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes halo{50%{transform:scale(1.35);opacity:.4}}
+.rt-mark .body{fill:#15120E;stroke:var(--gold2);stroke-width:1.6}
+.rt-mark .needle{fill:var(--gold2)}
+.rt-flag path{fill:none;stroke:#8F8676;stroke-width:1.4}
+.rt-flag.on path{stroke:var(--gold2)}
+.rcount{font-size:13px;color:#B8AE9D;margin-top:6px}
+.rcount b{color:#fff;font-weight:500}
+.rmini{display:none}
+@media(max-width:760px){#app:not(.desk) .rmini{display:block;flex:none;background:rgba(250,249,244,.95);border-bottom:1px solid var(--line);padding:6px 16px 4px}
+#app:not(.desk) .rmini .rt-dot{fill:#CFC6B6}#app:not(.desk) .rmini .rt-base{stroke:rgba(178,139,67,.5)}#app:not(.desk) .rmini .rt-ink{stroke:var(--gold)}#app:not(.desk) .rmini .rt-stamp circle{stroke:var(--gold)}#app:not(.desk) .rmini .rt-mark .body{fill:#fff;stroke:var(--gold)}#app:not(.desk) .rmini .rt-mark .needle{fill:var(--gold)}
+.rmini .rmt{font-size:11.5px;color:var(--mute);display:flex;justify-content:space-between}.rmini .rmt b{color:var(--ink);font-weight:500}}
+@media (prefers-reduced-motion:reduce){.rt-ink,.rt-mark{transition:none}.rt-stamp.pop,.rt-mark .halo{animation:none}}
+
+/* ===== device toggle + laptop (desk) layout ===== */
+.devbar{max-width:1280px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;color:#B8AE9D}
+.devbar .tabs{background:#1f1a14;border-color:rgba(215,181,122,.3)}
+.devbar .tabs button{border:0;background:none;font-size:14px;padding:7px 18px;border-radius:99px;color:#B8AE9D;min-height:36px}
+.devbar .tabs button[aria-pressed=true]{background:var(--gold);color:#fff}
+.webnav,.dskonly{display:none}
+.cols{display:block}
+#app.desk .stagebox{max-width:1280px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"steps why" "frame frame";gap:16px 40px}
+#app.desk .aside-l{display:block;grid-area:steps;position:static}
+#app.desk .aside-l p.src:first-of-type{display:none}#app.desk .aside-l p.src{margin:10px 0 0}
+#app.desk .stagebox{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important}
+#app.desk #why{display:block;grid-area:why;position:static;padding:0}
+#app.desk #why h3{font-size:24px;margin-bottom:4px}#app.desk #why p{font-size:14.5px;margin:0 0 6px}#app.desk #why .big{font-size:34px}#app.desk #why .big+br{display:none}
+#app.desk .phone{grid-area:frame;width:100%;max-width:none;height:auto;min-height:0;border-radius:12px;border:1px solid rgba(215,181,122,.28);box-shadow:0 40px 100px -40px rgba(0,0,0,.9);overflow:visible}
+#app.desk .ph-top{position:sticky;top:58px;z-index:30;border-radius:12px 12px 0 0;padding:12px 28px}
+#app.desk .webnav{display:flex;gap:26px;align-items:center;font-size:14px;color:var(--mute);margin-left:auto;margin-right:8px}
+#app.desk .webnav .on{color:var(--gold)}#app.desk .webnav .av{width:30px;height:30px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:13px}
+#app.desk .ph-top .sp{display:none}#app.desk .ph-top .wm{margin-left:10px}
+#app.desk .scr{overflow:visible}
+#app.desk .ph-nav{display:none}
+#app.desk .screen{padding:36px clamp(28px,4vw,56px) 52px}
+#app.desk .screen h2{font-size:clamp(38px,3.6vw,52px)}
+#app.desk .sticky{position:static;margin:26px 0 0;padding:0;background:none}
+#app.desk .sticky .btn.wide{width:auto;min-width:280px}
+#app.desk .dskonly{display:block}
+#app.desk .cols{display:grid;gap:clamp(24px,3vw,48px);align-items:start}
+#app.desk .welcome{margin:-36px clamp(-56px,-4vw,-28px) 0;height:min(560px,62vh);padding:48px 56px;border-radius:0}
+#app.desk .welcome h2{font-size:clamp(52px,6vw,84px)}
+#app.desk [data-s=welcome] .tria,#app.desk [data-s=welcome] .btn,#app.desk [data-s=welcome] p{max-width:640px;margin-left:auto;margin-right:auto}
+#app.desk [data-s=welcome] .btn{display:flex}
+#app.desk [data-s=feel]>*,#app.desk [data-s=fix]>*,#app.desk [data-s=read]>*{max-width:860px;margin-left:auto;margin-right:auto}
+#app.desk [data-s=fix] .seg{grid-template-columns:repeat(4,minmax(0,1fr))}
+#app.desk .scan{grid-template-columns:repeat(6,1fr)}
+#app.desk .cr{grid-template-columns:300px minmax(0,1fr)}
+#app.desk .cr .ca{position:sticky;top:130px}
+#app.desk .cr .cb>.lab:first-child{margin-top:0!important}
+#app.desk #opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#app.desk #opts .opt{margin-top:0;display:flex;flex-direction:column}#app.desk #opts .opt .bd{flex:1;display:flex;flex-direction:column}#app.desk #opts .opt .stay{margin-top:auto}#app.desk #opts .opt .why{margin-bottom:10px}
+#app.desk .cm{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+#app.desk .cm .hero-img{margin:0;height:min(640px,72vh);border-radius:8px;position:sticky;top:130px}
+#app.desk .cm .cb>.small:first-child{margin-top:0!important}
+#app.desk .gal{margin:0 0 6px;grid-template-rows:200px 200px;border-radius:8px;overflow:hidden}
+#app.desk .cs{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+#app.desk .sumcard{position:sticky;top:130px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:22px;margin-top:14px}
+#app.desk .sumcard .share{margin-top:14px}
+#app.desk .sumcard .btn.wide{width:100%}
+#app.desk .cp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:18px}
+#app.desk .cp .cb>.lab:first-child,#app.desk .cd .cb>.lab:first-child{margin-top:0}
+#app.desk .cp .ca{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px}
+#app.desk .done-hero{margin:-36px clamp(-56px,-4vw,-28px) 0;height:380px;padding:36px 56px}
+#app.desk .done-hero h2{font-size:64px}
+#app.desk .cd{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);margin-top:12px}
+#app.desk .cd .cb{padding-top:14px}
+#app.desk .modal{position:fixed;align-items:center;justify-content:center}
+#app.desk .sheet{max-width:440px;border-radius:12px}
+@media(max-width:900px){#app.desk .stagebox{grid-template-columns:1fr;grid-template-areas:"steps" "frame"}#app.desk #why{display:none}#app.desk .cr,#app.desk .cm,#app.desk .cs,#app.desk .cp,#app.desk .cd{grid-template-columns:1fr}#app.desk #opts{grid-template-columns:1fr}#app.desk .cr .ca,#app.desk .cm .hero-img,#app.desk .sumcard{position:static}#app.desk [data-s=fix] .seg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.devbar{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html,.scr{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="#concept">TREPIC</a>
+  <nav class="tabs" aria-label="Views"><a href="#concept" id="tab-concept">The idea</a><a href="#app" id="tab-app">Try it as a traveler</a></nav>
+</header>
+
+<!-- ================= CONCEPT ================= -->
+<main class="view" id="concept">
+  <section class="plate hero">
+    <div class="bg" id="cbg"></div>
+    <div class="in">
+      <h1>Travel that starts with <em>a feeling.</em></h1>
+      <p class="lede">Trepic Feel Engine: tell us how you want your next trip to feel. Trepic finds three real moments from creators who have been there, explains why each fits, and lets you book the stay behind it.</p>
+      <div class="go"><a class="btn" href="#app">Try it as a traveler →</a><a class="btn line" style="border-color:rgba(255,255,255,.6);color:#fff" href="#c-shift">Why now</a></div>
+    </div>
+    <div class="credit" id="ccredit"></div>
+  </section>
+
+  <section class="plate dark" id="c-shift">
+    <div class="in">
+      <div class="pno">i. The shift</div>
+      <h2>Most trips don't start with a place. They start with <em>a feeling.</em></h2>
+      <div class="stats">
+        <div class="stat"><b>59%</b><span>of travelers had no specific destination in mind when they first decided to travel.</span><small>Expedia Group &amp; Luth Research, path-to-purchase study (2023)</small></div>
+        <div class="stat"><b>81%</b><span>would rather pick a destination based on how they want to feel.</span><small>Booking.com Travel Predictions 2027, 28,230 travelers, 32 markets</small></div>
+        <div class="stat"><b>76%</b><span>are ready to use a search tool or filter to find a “mood-cation”.</span><small>Booking.com Travel Predictions 2027</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plate plain" id="c-problem">
+    <div class="in">
+      <div class="pno">ii. The problem</div>
+      <h2>Travel search is built for people who already <em>know where.</em></h2>
+      <p class="lede">Search boxes ask for a city. Filters ask for a price. Everyone else, the majority, wanders: weeks of tabs, reviews and screenshots before they commit.</p>
+      <div class="stats">
+        <div class="stat"><b>303</b><span>minutes of travel content in the 45 days before booking</span><small>Expedia Group &amp; Luth Research (2023)</small></div>
+        <div class="stat"><b>141</b><span>pages viewed on average across seven countries; 277 in the U.S.</span><small>Expedia Group &amp; Luth Research (2023)</small></div>
+        <div class="stat"><b>25</b><span>page views on the day of purchase alone</span><small>Expedia Group &amp; Luth Research (2023)</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plate paper" id="c-journey">
+    <div class="in">
+      <div class="pno">iii. How people actually decide</div>
+      <h2>A feeling opens the door. <em>Cost, dates and people</em> close the deal.</h2>
+      <div class="journey">
+        <div><span class="k">GATE</span><b>Can I?</b><p>Cost, dates, time off. Used to rule things out, not to dream.</p></div>
+        <div class="hi"><span class="k">FIT</span><b>Will it feel right?</b><p>The mood, the kind of experience, the season. This is where Trepic starts.</p></div>
+        <div><span class="k">CONFIDENCE</span><b>Can I trust it?</b><p>A real person who went, honest trade-offs, flexible cancellation.</p></div>
+        <div><span class="k">COMMIT</span><b>Are we all in?</b><p>Dates confirmed, the people you travel with ready.</p></div>
+      </div>
+      <div class="callout">
+        <div><b>52% vs 75%</b>People who start out unsure about cost book far less often. So Trepic shows the honest total up front.<br><span class="small">YouGov, The travel decision journey 2027 (fieldwork Aug–Sep 2026)</span></div>
+        <div><b>28% · 15% · 12%</b>The final trigger to book: confirmed dates, other people being ready, then cost. So Trepic makes it easy to agree with your travel partner.<br><span class="small">YouGov, The travel decision journey 2027</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plate dark" id="c-design">
+    <div class="in">
+      <div class="pno">iv. What we built from this</div>
+      <h2>Six rules behind <em>the Feel Engine.</em></h2>
+      <div class="prin">
+        <div><b>Start with a feeling</b><span>Say it like you would to a friend. Tria turns it into a blend of the eight feelings Trepic already uses.</span><small>Booking.com 2027: 81%</small></div>
+        <div><b>Ask what's fixed</b><span>Who's coming, the budget, the dates. Gates go first, so nothing shown is out of reach.</span><small>YouGov 2027: cost and dates gate the trip</small></div>
+        <div><b>Three, not thirty</b><span>Three ranked options. Fewer choices, easier decisions.</span><small>Choice-overload research, Iyengar &amp; Lepper (2000)</small></div>
+        <div><b>Proof from a real person</b><span>Every option is a creator's real moment, in their words. No invented details.</span><small>Trepic's creator rule</small></div>
+        <div><b>Honest cost and trade-offs</b><span>Total for the stay, refund policy, few reviews, distance. Said plainly.</span><small>YouGov 2027: 52% vs 75%</small></div>
+        <div><b>You decide, AI never books alone</b><span>Tria suggests. The traveler, and their partner, confirm.</span><small>Expedia 2026: 66% won't let AI book for them</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plate plain" id="c-diff">
+    <div class="in">
+      <div class="pno">v. Why this is different</div>
+      <h2>Not a mood filter. <em>A match you can trust.</em></h2>
+      <div class="vs">
+        <div><h3>Typical travel search</h3><ul><li>Starts from a place name or a price</li><li>Mood, if any, is a single tag</li><li>Hundreds of results, no reason given</li><li>Hotel photos from the hotel</li><li>Stops at the room</li></ul></div>
+        <div class="us"><h3>Trepic Feel Engine</h3><ul><li>Starts from how you want to feel, in your words</li><li>Blends feelings, then applies your real limits</li><li>Three options, each with a fit score and a reason</li><li>Proof from a creator who was there</li><li>Book the stay behind the moment; the creator earns</li></ul></div>
+      </div>
+      <p class="small" style="margin-top:16px">Already live in the Trepic beta: Tria turns a sentence into feeling tags. The Feel Engine is the next layer: it ranks, explains, applies your limits and leads to the booking.</p>
+    </div>
+  </section>
+
+  <section class="plate paper" id="c-moat">
+    <div class="in">
+      <div class="pno">vi. Why Trepic wins</div>
+      <h2>The feeling data <em>no one else has.</em></h2>
+      <div class="moat">
+        <div class="fig"><svg id="loop" viewBox="0 0 520 520" role="img" aria-label="Flywheel: creators share moments, the Feel Engine learns, travelers find and book, creators earn"></svg></div>
+        <div>
+          <p style="margin-top:0">Every Trepic moment carries a photo, how the creator felt, and over time, who saved it and who booked because of it. That is labelled emotional data the community creates simply by using Trepic. Search engines know places; booking sites know prices; only Trepic sees the feeling that led to the booking.</p>
+          <p class="small">61% of travelers would share how they're feeling to help a travel provider guide their trip (Booking.com Travel Predictions 2027). Stays and activities are bookable inside stories: 3M+ hotels and properties, 400K+ activities and tours (trepic.co).</p>
+        </div>
+      </div>
+      <div class="road">
+        <div class="stage"><small>Stage 1 · live in the beta</small><h3>Feelings as tags</h3><p>Tria turns a sentence into feeling tags and returns stories and stays.</p></div>
+        <div class="stage now"><small>Stage 2 · this prototype</small><h3>Feel fit to booking</h3><p>Ranks by the whole feeling, applies real limits, explains, and books the stay behind the moment.</p></div>
+        <div class="stage"><small>Stage 3 · next</small><h3>A personal feel profile</h3><p>Learns from saves and bookings, adds video moments, tested with real users first.</p></div>
+      </div>
+      <p class="small" style="margin-top:12px">Stage timing to be confirmed. Open question we will test first: there is little public research on the words people use to describe a travel feeling.</p>
+      <div class="go"><a class="btn" href="#app">Now try it as a traveler →</a></div>
+      <div class="srcs">
+        <p>Expedia Group, “Path to purchase” research with Luth Research, fieldwork Mar–Apr 2023. expedia.com/newsroom/eg-path-to-purchase-research</p>
+        <p>Booking.com, Travel Predictions 2027, published 14 Oct 2026; 28,230 respondents, 32 markets, fieldwork Jul–Aug 2026. booking.com/articles/2027-travel-predictions.html</p>
+        <p>YouGov, The travel decision journey 2027, U.S. panel, fieldwork 21 Aug–17 Sep 2026.</p>
+        <p>Expedia Group, “The AI Trust Gap”, 14 Apr 2026: 8% of U.S./UK travelers rely on AI chatbots when planning vs 59% on search engines; 66% would not trust an AI assistant to book for them.</p>
+        <p>Iyengar, S. S., &amp; Lepper, M. R. (2000). When choice is demotivating. Journal of Personality and Social Psychology, 79(6).</p>
+        <p>Trepic data in the prototype: creator moments from the Trepic closed beta; stays and ratings from Trepic hotel search, captured 2 Dec 2026. Calendar prices for any date are estimates modelled on Trepic rates captured for five weekends (14 Jan–14 Mar 2027); weekends Trepic showed as full are marked sold out.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= APP ================= -->
+<main class="view" id="app" aria-label="Trepic app prototype">
+  <div class="devbar"><span>View as</span><div class="tabs" id="dev" role="group" aria-label="Device view"><button type="button" data-dev="desk">Laptop</button><button type="button" data-dev="phone">Mobile</button></div></div>
+  <div class="stagebox">
+    <div class="aside aside-l">
+      <div class="k">THE JOURNEY</div>
+      <div class="route" id="route" aria-hidden="true"></div><div class="rcount" id="rcount" aria-live="polite"></div>
+      <p class="src" style="margin-top:18px">Everything here runs on real Trepic data: creator moments from the closed beta, and real stays, ratings and nightly rates from Trepic's booking inventory. Booking is a demo: nothing is charged.</p>
+      <p class="src"><button class="btn line" style="min-height:38px;font-size:13px;padding:0 14px" id="restart2" type="button">Start over</button></p>
+    </div>
+
+    <div class="phone" id="phone">
+      <div class="ph-top"><button class="back" id="back" aria-label="Back" hidden>‹</button><span class="wm">TREPIC</span><span class="webnav" aria-hidden="true"><span class="on">Explore</span><span>Following</span><span>Saved</span><span>Alerts</span><span class="av">A</span></span><span class="sp" style="width:36px"></span></div>
+      <div class="rmini" id="rmini" aria-hidden="true"></div>
+      <div class="scr" id="scr">
+
+        <section class="screen" data-s="welcome">
+          <div class="welcome" id="wimg"><div><h2>How do you want <em style="color:var(--gold2)">to feel?</em></h2></div></div>
+          <div class="tria"><i>TRIA</i><span>Hi, I'm Tria. Don't worry about where yet. Tell me how you want your next trip to feel, and I'll find three places real travelers loved for exactly that.</span></div>
+          <button class="btn wide" style="margin-top:18px" data-go="feel" type="button">Start</button>
+          <p class="small" style="text-align:center;margin-top:10px">Takes about a minute</p>
+        </section>
+
+        <section class="screen" data-s="feel">
+          <div class="hz" id="hz">
+            <div class="hbg"><div class="hb on" id="hbA"></div><div class="hb" id="hbB"></div></div>
+            <div class="hshade"></div>
+            <div class="hin">
+              <div class="hl">
+                <div class="heye"><span>TRIA</span> Start with a feeling. Where comes later.</div>
+                <label class="hlead" for="hq">How do you want your next trip to feel?</label>
+                <textarea id="hq" class="hq" rows="2" maxlength="160" spellcheck="false" aria-describedby="hhint"></textarea>
+                <div class="hrow"><div class="hhint" id="hhint">Type it like you'd say it to a friend, or tap a feeling on the ring.</div><button type="button" class="hclear" id="hclear" hidden aria-label="Clear everything and start again">Clear all ×</button></div>
+                <div class="hwords" id="hwords" aria-live="polite"></div>
+                <div class="hr">
+                  <svg class="ring" id="ring" viewBox="-80 -40 560 480" role="group" aria-label="Feeling ring: tap feelings to add them"></svg>
+                  <div class="rc" id="rc" aria-hidden="true"><b>Your feeling</b><span>appears here</span></div>
+                </div>
+                <div class="hex" id="hex"><span>Or try</span></div>
+                <div class="hacts">
+                  <button type="button" class="btn" id="hgo" disabled>That's how I want to feel</button>
+                  <button type="button" class="hpic" id="hpic">Hard to put into words? <u>Pick a picture</u></button>
+                </div>
+              </div>
+            </div>
+            <div class="hcred" id="hcred"></div>
+            <button type="button" class="hclassic" id="toClassic">Classic view</button>
+
+            <div class="pp" id="pp" role="dialog" aria-modal="true" aria-labelledby="ppq" hidden>
+              <div class="pph"><div style="flex:1"><h3 id="ppq">Tap up to 3 that pull you in</h3><div class="ppsub" id="ppsub" aria-live="polite">Real moments from Trepic creators. Go with your gut.</div></div><button type="button" class="ppx" id="ppx" aria-label="Close without saving">×</button></div>
+              <div class="ppg" id="ppg"></div>
+              <div class="ppf"><span id="ppn" class="ppn">0 of 3 picked</span><button type="button" class="btn" id="ppDone" disabled>Use these</button></div>
+            </div>
+
+            <div class="rv" id="rv" role="dialog" aria-modal="true" aria-labelledby="rvt" hidden>
+              <div class="rvin">
+                <div class="heye"><span>TRIA</span> HEARS</div>
+                <h2 class="rvt" id="rvt"></h2>
+                <div class="rvw" id="rvw"></div>
+                <div class="rvb" id="rvb"></div>
+                <div class="hacts" style="justify-content:center"><button type="button" class="btn" id="rvOk">That's me →</button><button type="button" class="btn line" id="rvNo" style="color:#fff;border-color:rgba(255,255,255,.5)">Not quite</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="classic" id="classic" hidden>
+          <h2>How do you want your next trip <em>to feel?</em></h2>
+          <div class="lab">IN YOUR OWN WORDS</div>
+          <textarea class="field" id="q" placeholder="e.g. I'm burnt out. Somewhere quiet where I can breathe again." aria-label="Describe how you want to feel"></textarea>
+          <div class="lab">OR TAP A FEW</div>
+          <div class="chips" id="chips"></div>
+          <div class="lab">OR TRY ONE</div>
+          <div id="exs"></div>
+          <div class="sticky"><button class="btn wide" id="toFix" type="button" disabled>Next</button><button type="button" class="hpic" id="toHz" style="color:var(--gold);display:block;margin:10px auto 0">Back to the Feeling Horizon</button></div>
+          </div>
+        </section>
+
+        <section class="screen" data-s="fix">
+          <h2>What's <em>fixed?</em></h2>
+          <div class="tria"><i>TRIA</i><span id="fixline">Got it. Before I look, a few things that can't move.</span></div>
+          <div class="lab">WHO'S COMING</div>
+          <div class="seg" id="who"></div>
+          <div class="lab">BUDGET PER NIGHT</div>
+          <div class="seg" id="bud"></div>
+          <div class="lab">WHEN</div>
+          <div class="calw" id="cal"></div>
+          <div class="caltip" id="caltip" aria-live="polite"></div>
+          <button type="button" class="flex" id="flex" role="switch" aria-checked="false"><i></i><span><b>My dates are flexible</b><small>Tria finds the best-value dates for each place, Jan–Apr 2027</small></span></button>
+          <div class="flexn" id="flexn" hidden><span class="small">Trip length:</span></div>
+          <p class="small" style="margin-top:8px;margin-bottom:0">2 adults · nightly prices are estimates for this demo, modelled on Trepic rates captured on 2 Dec 2026</p>
+          <div class="sticky"><button class="btn wide" id="toRead" type="button">Find my three</button></div>
+        </section>
+
+        <section class="screen" data-s="read">
+          <h2>Tria is <em>reading.</em></h2>
+          <div class="reading" id="rsteps"></div>
+          <div class="scan" id="scan"></div>
+        </section>
+
+        <section class="screen" data-s="results">
+          <div class="cols cr"><div class="ca">
+          <div class="small">TRIA HEARS</div>
+          <div class="hears" id="hears"></div>
+          <div class="bars" id="ibars"></div>
+          <div id="relax"></div>
+          </div><div class="cb">
+          <div class="lab" style="margin-top:18px">YOUR THREE</div>
+          <div id="opts"></div>
+          <div class="lab">NOT QUITE? NUDGE IT</div>
+          <div class="nudge" id="nudge"></div>
+          <div class="note" id="note" aria-live="polite"></div>
+          </div></div>
+        </section>
+
+        <section class="screen" data-s="moment">
+          <div class="cols cm"><div class="ca">
+          <div class="hero-img"><div class="kbi" id="mimg"></div><span class="live">MOTION PREVIEW</span></div>
+          </div><div class="cb">
+          <div class="small" style="margin-top:14px" id="mwho"></div>
+          <h2 id="mt" style="font-size:30px;margin-top:4px"></h2>
+          <p class="quote" id="mq"></p>
+          <div class="lab">WHY THIS MATCHES YOU</div>
+          <ul class="whys" id="mwhy"></ul>
+          <div class="lab">YOU ASKED FOR · THIS MOMENT CARRIES</div>
+          <div class="bars" id="mbars"></div>
+          <div class="lab">THE STAY BEHIND THIS MOMENT</div>
+          <div id="mstay"></div>
+          <div class="sticky"><button class="btn wide" data-go="stay" type="button">See the stay</button></div>
+          </div></div>
+        </section>
+
+        <section class="screen" data-s="stay">
+          <div class="gal" id="sgal"></div>
+          <div class="cols cs"><div class="ca">
+          <h2 id="sn" style="font-size:30px;margin-top:14px"></h2>
+          <div id="smeta" style="margin-top:6px"></div>
+          <div class="lab">DATES · TAP CHECK-IN, THEN CHECK-OUT</div>
+          <div class="calw" id="scal"></div>
+          <div class="caltip" id="scaltip" aria-live="polite"></div>
+          <div class="lab" id="rlab">CHOOSE A ROOM</div>
+          <div id="rooms"></div>
+          </div><div class="cb"><div class="sumcard">
+          <div class="dskonly"><div class="lab" style="margin-top:0">YOUR STAY</div><div class="rows" id="ssum"></div></div>
+          <div class="share" id="share"><span id="sharetx">Travelling with someone? Check they're in before you book.</span><button type="button" id="shareBtn">Ask them</button></div>
+          <div class="sticky"><button class="btn wide" id="toPay" type="button">Review and book</button></div>
+          </div></div></div>
+        </section>
+
+        <section class="screen" data-s="pay">
+          <h2>Review <em>and book</em></h2>
+          <div class="cols cp"><div class="ca">
+          <div class="staycard" id="pstay"></div>
+          <div class="lab">PRICE</div>
+          <div class="rows" id="prow"></div>
+          </div><div class="cb">
+          <div class="lab">GUEST</div>
+          <div class="in2"><label for="gname">Full name</label><input id="gname" value="Alex Demo" autocomplete="off"><label for="gmail">Email</label><input id="gmail" value="alex@example.com" autocomplete="off"></div>
+          <div class="demo-pay"><b>Demo mode.</b> No payment is taken and no reservation is made. In the live app this step uses Trepic's booking partner.</div>
+          <label class="check"><input type="checkbox" id="agree"><span id="agreetx">I've checked the dates, the total and the cancellation policy.</span></label>
+          <div class="sticky"><button class="btn wide" id="confirm" type="button" disabled>Confirm booking</button></div>
+          </div></div>
+        </section>
+
+        <section class="screen" data-s="done">
+          <div class="done-hero" id="dimg"><div><div class="small" style="color:rgba(255,255,255,.8)">BOOKED · DEMO</div><h2>You're going.</h2></div></div>
+          <div class="cols cd"><div class="ca">
+          <p style="margin:14px 0 0" id="dsum"></p>
+          <p class="small">Confirmation <span class="ref" id="dref"></span> · a demo reference, nothing was charged</p>
+          <div class="earn" id="dearn"></div>
+          <button class="btn wide" id="restart" style="margin-top:18px" type="button">Try another feeling</button>
+          </div><div class="cb">
+          <div class="lab">YOUR TRIP STORY HAS STARTED</div>
+          <ul class="tl" id="dtl"></ul>
+          </div></div>
+        </section>
+
+        <div class="modal" id="smodal" role="dialog" aria-modal="true" aria-label="Ask your travel partner">
+          <div class="sheet">
+            <h3 style="font-size:26px">Ask your travel partner</h3>
+            <p class="small">They'll see the moment, the stay, the dates and the total. Demo: nothing is actually sent.</p>
+            <div class="in2"><label for="pname">Their name</label><input id="pname" value="Sam" autocomplete="off"></div>
+            <div style="display:flex;gap:8px;margin-top:14px"><button class="btn line" type="button" id="shareX" style="flex:1">Cancel</button><button class="btn" type="button" id="shareGo" style="flex:1">Send</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="ph-nav" aria-hidden="true"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B28B43" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.8-3.4 3.2-5 6-5s5.2 1.6 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.6 0 4.4 1.4 5 4"/></svg>Following</span><span class="plus">+</span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved</span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/></svg>Alerts</span></div>
+    </div>
+
+    <div class="aside" id="why" aria-live="polite"></div>
+  </div>
+</main>
+
+<button class="nbtn" id="nbtn" type="button">Presenter notes (N)</button>
+<aside class="notes" id="notes" aria-label="Presenter notes"><h4 id="nh"></h4><div id="nb"></div><p class="small">Press N to hide.</p></aside>
+
+<script>
+{
+const SB='https://dmrsbltvzcianmciabsn.supabase.co/storage/v1/object/public/experience-media/';
+const CU='https://static.cupid.travel/hotels/';
+const D=['calm','awe','thrill','romance','freedom','wonder','restore','joy'];
+const NAME={calm:'Serene',awe:'Awestruck',thrill:'Exhilarated',romance:'Romantic',freedom:'Free',wonder:'Enchanted',restore:'Restored',joy:'Joyful'};
+// v order: calm, awe, thrill, romance, freedom, wonder, restore, joy
+// stay: n name, l location, r rating, rv reviews, p avg nightly USD, f free cancellation, i image, x extra honest note, adults adults-only
+const M=[
+{t:'Icebergs at Jökulsárlón at first light',c:'Lena Hoffman',p:'Jökulsárlón, Iceland',w:'Blue ice drifting out to sea, the lagoon like glass. Cross the road to Diamond Beach afterwards, where the icebergs wash up on black sand.',i:SB+'38b6e8a1-f772-41d3-afb6-05f549d9c91b/blog-113-1796090697443.jpg',v:[.9,.85,.05,.3,.3,.6,.5,.2],see:'mirror-still water, ice low on the horizon, pink and violet dawn light, nobody in frame',d:'A first-light walk at the glacier lagoon, then Diamond Beach across the road.',g:'#6d6a8a',s:{n:'Ekra Glacier Lagoon',l:'Gerdi, Iceland · 5.7 mi from the lagoon area',r:8.8,rv:721,p:302,f:false,i:CU+'214541591.jpg'}},
+{t:'Lighthouse sunset on the Ayrshire coast',c:'Lena Hoffman',p:'Turnberry, Scotland',w:'The lighthouse sits right on the links, with Ailsa Craig out in the firth. Walked the coast path at dusk and had the whole shoreline to myself.',i:SB+'38b6e8a1-f772-41d3-afb6-05f549d9c91b/blog-253-1796090696066.jpg',v:[.8,.5,.05,.6,.6,.3,.5,.2],see:'a wide dusk horizon, a band of orange over the sea, an empty headland',d:'A dusk walk on the coast path with the shoreline to yourself.',g:'#7a5a4a',s:{n:'Turnberry Apartment – Ailsa Gem',l:'Turnberry, UK · 0.3 mi from center',r:9.9,rv:18,p:341,f:true,i:CU+'575381752.jpg'}},
+{t:'Stillness at Amangiri',c:'Yuki Tanaka',p:'Canyon Point, Utah',w:"Concrete and sandstone, so quiet you can hear the wind move across the mesa. The pool wraps around a rock that's millions of years old.",i:SB+'959a420f-9635-4103-97e5-1f2f0315ba3b/blog-361-1796090689667.jpg',v:[.95,.8,.1,.4,.3,.5,.8,.1],see:'ancient sandstone rising out of a still turquoise pool, clean lines, nobody in frame',d:'Desert quiet, then Lower Antelope Canyon in the morning light.',g:'#9b8a76',s:{n:'Canyons Boutique Hotel',l:'Kanab, Utah',r:9.2,rv:490,p:91,f:true,i:CU+'297595397.jpg',x:'Amangiri itself had no rate in Trepic for these dates, so this is the nearest well-rated stay in Kanab, a drive away.'}},
+{t:'Home in the jungle',c:'Bea Albero',p:'Bali, Indonesia',w:'',i:SB+'d96ed1a8-cdc8-4395-8ad3-9feba1829be9/1795936626669-d239d9c6-db20-4561-ac2e-8647613f22ef.jpg',v:[.8,.2,0,.7,.3,.3,.9,.3],see:'a bath beside an open window, palms right outside, soft daylight',d:'A slow stay in a jungle resort near Ubud.',g:'#8a8f7a',s:{n:'The Kayon Jungle Resort',l:'Ubud, Indonesia · 5.9 mi from center',r:10,rv:746,p:455,f:true,i:CU+'163226397.jpg'}},
+{t:'Island Hopping in the Maldivian Sky',c:'Mini Me and We',p:'Maldives',w:'My daughter and I embarked on an unforgettable seaplane adventure, soaring above the breathtaking Maldivian atolls.',i:SB+'22f7ad4a-3e9c-4b89-b09c-cb1622f7088d/1791243665916.jpg',v:[.2,.9,.8,.2,.85,.6,.1,.7],see:'a seaplane window: red engine and propeller, atolls scattered across deep blue',d:'A seaplane hop between atolls.',g:'#2f6c96',s:{n:'Constance Halaveli',l:'Bathala, Maldives',r:9.8,rv:256,p:1486,f:true,i:CU+'33381457.jpg'}},
+{t:'A swim to cool off',c:'Bea Albero',p:'Ubud, Bali',w:'',i:SB+'d96ed1a8-cdc8-4395-8ad3-9feba1829be9/1795936631125-b6050273-a6de-48b3-a0e3-b54e9d50bf20.jpg',v:[.5,.3,.4,.2,.8,.4,.7,.8],see:'half underwater, a swimmer gliding through clear water, palms on the waterline',d:'Long afternoon swims in Ubud.',g:'#3b9bb0',s:{n:'Bambu Indah Resort',l:'Ubud, Indonesia · 1.7 mi from center',r:10,rv:204,p:367,f:false,i:CU+'ex_683ce2f0_z.jpg'}},
+{t:"Ronda's Ancient Rhythms and Stunning Heights",c:'Clarice',p:'Ronda, Spain',w:'',i:SB+'5ec77641-9d40-4b06-9576-a258769ad889/1795366434260-0ae8d75e-8e65-472d-8151-f548c0a7f00d.jpg',v:[.3,.95,.6,.5,.4,.8,.2,.3],see:'a stone bridge spanning a deep gorge, sheer cliffs, a town built on the edge',d:'Seven stops through an old town on a cliff.',g:'#9a7a52',s:{n:'La Marabulla',l:'Ronda, Spain · 1.5 mi from center',r:10,rv:29,p:297,f:true,i:CU+'503397009.jpg'}},
+{t:"Immersed in nature's embrace, a sanctuary found.",c:'Kimberli',p:'Azulik, Tulum',w:"Immersed in nature's embrace, a sanctuary found.",i:SB+'dcb4c7b0-c4f1-45ec-af18-ab2ea5d11401/1778080357768.jpg',v:[.7,.6,.05,.6,.2,.95,.7,.3],see:'woven wood and vine architecture, curved organic forms, filtered daylight',d:'A stay inside hand-built treehouse architecture by the sea.',g:'#8a6a48',s:{n:'Azulik – Adults Only',l:'Tulum, Mexico',r:8.6,rv:610,p:505,f:false,i:CU+'528524443.jpg',adults:true,gal:[CU+'357276682.jpg',CU+'400789647.jpg'],rooms:[['Villa (Jungle Villa)',505],['Villa (Mayan Villa)',525],['Villa (Aztec Villa)',556],['Villa with Terrace',665],['Villa (Sea Villa)',688],['Villa with outdoor tub',731],['Villa (Sky Villa)',867]]}},
+{t:'Mornings in Ubud',c:'Bea Albero',p:'Ubud, Bali',w:'',i:SB+'d96ed1a8-cdc8-4395-8ad3-9feba1829be9/1795936630157-0e677296-e62b-4d3f-b245-4456cec78615.jpg',v:[.8,.5,.05,.3,.4,.4,.9,.5],see:'sun flaring through palms, a green field, a mountain in morning haze',d:'Slow mornings in Ubud.',g:'#6f8a5a',s:{n:'Abipraya Ubud',l:'Ubud, Indonesia · 0.2 mi from center',r:10,rv:1666,p:64,f:true,i:CU+'198729639.jpg'}},
+{t:'Candlelight Concerts in San Jose',c:'Alex',p:'San Jose, California',w:'',i:SB+'acc32049-41b8-4080-8731-af79804709ff/1795843148573-766ed491-db00-403c-a917-e1fb9932c663.jpg',v:[.6,.7,.1,.85,.1,.8,.4,.4],see:'a painted dome and gilded arches, warm points of light, evening',d:'A candlelit concert in a historic church, close to home.',g:'#7a5a2e',s:{n:'TownePlace Suites by Marriott San Jose Downtown',l:'San Jose, CA · 1.1 mi from center',r:10,rv:104,p:511,f:false,i:CU+'ex_a547a79b_z.jpg'}},
+{t:'A Sleigh Ride',c:'Clarice',p:'Leavenworth, Washington',w:'Over the river and through the wood to Icicle Outfitters and Guides! I had to restrain myself from belting out a verse of Jingle Bells!',i:SB+'5ec77641-9d40-4b06-9576-a258769ad889/1795621427521-0815aba0-2846-4221-a6aa-feccabe85412.jpg',v:[.4,.5,.3,.5,.4,.8,.3,.9],see:'snow-dusted pines on steep slopes, crisp winter light',d:'A sleigh ride with a local outfitter.',g:'#8a95a0',s:{n:'Icicle Village Resort',l:'Leavenworth, WA · 0.7 mi from center',r:8.8,rv:1576,p:395,f:true,i:CU+'228770434.jpg'}},
+{t:'Uluwatu, Pool to Ocean',c:'Bea Albero',p:'Uluwatu, Bali',w:'',i:SB+'d96ed1a8-cdc8-4395-8ad3-9feba1829be9/1795936633713-2e326dec-f67b-493e-8c5d-fcdac12d7b4c.jpg',v:[.6,.5,.3,.6,.8,.2,.7,.6],see:'white surf breaking beyond a row of palms, bright open sea',d:'Clifftop days, from the pool to the ocean.',g:'#3a8aa0',s:{n:'Seascape Resort & Spa Uluwatu',l:'Pecatu, Indonesia · 2.0 mi from center',r:10,rv:6,p:140,f:true,i:CU+'ex_7ccb2020_z.jpg'}}
+];
+M.forEach((m,k)=>m.id=k);
+const WINS=[{k:'jan14',l:'Thu 14 – Sun 17 Jan 2027',sh:'14–17 Jan',d:'Thu 14 – Sun 17 Jan'},{k:'jan28',l:'Thu 28 – Sun 31 Jan 2027',sh:'28–31 Jan',d:'Thu 28 – Sun 31 Jan'},{k:'feb11',l:'Thu 11 – Sun 14 Feb 2027',sh:'11–14 Feb',d:'Thu 11 – Sun 14 Feb',tag:"Valentine's weekend"},{k:'feb25',l:'Thu 25 – Sun 28 Feb 2027',sh:'25–28 Feb',d:'Thu 25 – Sun 28 Feb'},{k:'mar11',l:'Thu 11 – Sun 14 Mar 2027',sh:'11–14 Mar',d:'Thu 11 – Sun 14 Mar'}];
+const RATES={ // captured from Trepic hotel search on 2 Dec 2026, 2 adults, 3 nights; null = not available on Trepic for those dates
+0:{jan28:null,feb11:[367,false],feb25:[312,false],mar11:[273,false]},
+1:{jan28:null,feb11:null,feb25:[341,true],mar11:[341,true]},
+2:{jan28:[101,true],feb11:[121,true],feb25:[134,true],mar11:[134,true]},
+3:{jan28:[370,true],feb11:null,feb25:null,mar11:[391,true]},
+4:{jan28:[1582,true],feb11:[1486,true],feb25:[1486,true],mar11:[1582,true]},
+5:{jan28:[346,true],feb11:null,feb25:null,mar11:[346,true]},
+6:{jan28:[296,true],feb11:null,feb25:null,mar11:null},
+7:{jan28:[375,true],feb11:[288,false],feb25:[291,false],mar11:[414,false]},
+8:{jan28:[43,true],feb11:[43,true],feb25:[43,true],mar11:[43,true]},
+9:{jan28:[378,true],feb11:[312,true],feb25:[334,true],mar11:[415,true]},
+10:{jan28:[312,true],feb11:[338,true],feb25:[204,true],mar11:[174,true]},
+11:{jan28:[138,false],feb11:[121,true],feb25:[128,true],mar11:[144,false]}};
+// rate(m,k) -> [avg nightly USD, free cancellation] or null when Trepic showed no availability for those dates
+const rate=(m,k)=>k==='jan14'?[m.s.p,m.s.f]:((RATES[m.id]||{})[k]??null);
+/* ---------- calendar model: Jan 1 – Apr 30 2027, estimated nightly prices ---------- */
+const DAYS=120,YR=2027,MAXN=14;
+const dOf=i=>new Date(YR,0,1+i);
+const fD=(i,o)=>dOf(i).toLocaleDateString('en-US',o);
+const rShort=(ci,n)=>`${fD(ci,{month:'short',day:'numeric'})} – ${fD(ci+n,{month:'short',day:'numeric'})}`;
+const rLong=(ci,n)=>`${fD(ci,{weekday:'short',month:'short',day:'numeric'})} – ${fD(ci+n,{weekday:'short',month:'short',day:'numeric'})}, ${YR}`;
+const nn=n=>n+' night'+(n>1?'s':'');
+const monthOf=i=>dOf(i).getMonth();
+const ANCH=[['jan14',13],['jan28',27],['feb11',41],['feb25',55],['mar11',69]]; // first night of each captured 3-night weekend
+const DOW=[.95,.93,.93,.95,.98,1.1,1.12],AVGW=(DOW[4]+DOW[5]+DOW[6])/3;
+const hsh=(a,b)=>{let h=Math.imul(a+1,2654435761)^Math.imul(b+7,1597334677);h^=h>>>15;h=Math.imul(h,2246822519);h^=h>>>13;return (h>>>0)/4294967296};
+const NC=new Map();
+function nightly(m,i){const key=m.id*1000+i;if(NC.has(key))return NC.get(key);const A=ANCH.map(([k,s])=>[s+1,rate(m,k)]).filter(a=>a[1]);let p=m.s.p;
+  if(A.length){if(i<=A[0][0])p=A[0][1][0];else if(i>=A[A.length-1][0])p=A[A.length-1][1][0];else for(let j=0;j<A.length-1;j++){if(i>=A[j][0]&&i<=A[j+1][0]){const t=(i-A[j][0])/(A[j+1][0]-A[j][0]);p=A[j][1][0]*(1-t)+A[j+1][1][0]*t;break}}}
+  const v=Math.max(20,Math.round(p/AVGW*DOW[dOf(i).getDay()]*(.95+.1*hsh(m.id,i))));NC.set(key,v);return v}
+function avail(m,i){for(const [k,s] of ANCH){if(i>=s&&i<s+3&&!rate(m,k))return false}return true}
+function freeAt(m,i){let best=null,bd=1e9;for(const [k,s] of ANCH){const r=rate(m,k);if(r&&Math.abs(i-s)<bd){bd=Math.abs(i-s);best=r[1]}}return best??m.s.f}
+function cost(m,ci,n){let t=0;for(let i=ci;i<ci+n;i++){if(i<0||i>=DAYS||!avail(m,i))return {ok:false,bad:i};t+=nightly(m,i)}return {ok:true,total:t,avg:t/n,free:freeAt(m,ci)}}
+function bestStart(m,n){let b=null;for(let ci=0;ci+n<=DAYS-1;ci++){const c=cost(m,ci,n);if(c.ok&&(!b||c.total<b.total))b={ci,...c}}return b}
+const MED=M.map(m=>{const v=[];for(let i=0;i<DAYS;i++)if(avail(m,i))v.push(nightly(m,i));v.sort((a,b)=>a-b);return v[v.length>>1]||m.s.p});
+const MIDX=[...Array(DAYS)].map((_,i)=>{let t=0,c=0;M.forEach((m,k)=>{if(avail(m,i)){t+=nightly(m,i)/MED[k];c++}});return c?t/c:1});
+const terc=arr=>{const v=arr.slice().sort((a,b)=>a-b);return [v[Math.floor(v.length/3)],v[Math.floor(2*v.length/3)]]};
+const MT=terc(MIDX);
+const lvl=(x,t)=>x<=t[0]?'lo':x<=t[1]?'mid':'hi';
+const LVN={lo:'lower prices',mid:'typical prices',hi:'higher prices'};
+const kfmt=v=>v>=1000?'$'+(v/1000).toFixed(1)+'k':'$'+v;
+
+const LEX=[
+[/\b(quiet|calm|peace|peaceful|still|stillness|slow|serene|silence|silent|tranquil|uncrowded|alone|solitude|gentle)\b|no crowds?|สงบ|เงียบ|ช้า/i,{calm:1}],
+[/\b(awe|small|huge|vast|ancient|epic|breathtaking|majestic|grand|enormous|massive|towering|historic|history)\b|ยิ่งใหญ่|อลังการ|โบราณ/i,{awe:1}],
+[/\b(ancient|old|history|historic|timeless)\b/i,{wonder:.6}],
+[/\b(challeng\w*|adrenaline|thrill\w*|adventur\w*|push\w*|alive|wild|excit\w*|rush|heights?|fearless|bold|daring|active|hike|climb\w*|surf\w*|fly\w*)\b|ตื่นเต้น|ท้าทาย|ผจญภัย/i,{thrill:1}],
+[/\b(alive|wild|surf\w*|ocean|sea|wind)\b/i,{freedom:.5}],
+[/\b(romantic|romance|love|partner|honeymoon|anniversary|together|couple|date|intimate|candle\w*)\b|two of us|โรแมนติก|คู่รัก|แฟน/i,{romance:1}],
+[/\b(night|evening|dusk|sunset|twilight|stars?)\b|after dark|กลางคืน|พระอาทิตย์ตก/i,{romance:.5,wonder:.3}],
+[/\b(free|freedom|open|escape|horizon|untethered|wander\w*|water|beach|island)\b|road ?trip|อิสระ|ทะเล/i,{freedom:1}],
+[/\b(magic\w*|enchant\w*|myster\w*|dream\w*|nostalg\w*|wonder\w*|curious|fairy|surreal|sacred|spiritual|cozy|cosy|snow\w*|christmas)\b|มหัศจรรย์|ลึกลับ|ความฝัน/i,{wonder:1}],
+[/\bburn(t|ed)? ?out\b|\b(rest|restore\w*|recharge|heal\w*|reset|burn(t|ed)?|tired|exhausted|spa|breathe|unplug|relax\w*|nap|bath)\b|slow down|พักผ่อน|ผ่อนคลาย|เหนื่อย/i,{restore:1,calm:.5}],
+[/\b(happy|joy\w*|fun|laugh\w*|family|friends|playful|celebrat\w*|bright|cheer\w*|kids?)\b|สนุก|มีความสุข|ครอบครัว/i,{joy:1}]
+];
+const EX=['I\'m burnt out. Somewhere quiet where I can breathe again','I want to feel small in front of something huge and ancient','Challenged and alive, a bit of adrenaline','A slow romantic escape, just the two of us','Cozy and a little magical, like a winter fairytale'];
+const WHO=[['solo','Just me','Freedom first'],['partner','With a partner','Two of us'],['friends','With friends','Fun together'],['family','With family','Kids welcome']];
+const BUD=[['lo','Under $200','per night',0,200,'under $200 a night'],['mid','$200 – $500','per night',200,500,'at $200–500 a night'],['hi','$500+','per night',500,1e9,'at $500+ a night'],['any','Not sure yet','show me the cost',0,1e9,'']];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bgi=(src,g)=>`background-image:url('${src}'),linear-gradient(160deg,${g||'#8a7a62'},#2a241d)`;
+
+/* ---------- state ---------- */
+let S;
+function fresh(){S={ci:13,n:3,flex:false,fn:3,sci:13,sn:3,screen:'welcome',hist:[],picked:new Set(),pv:null,pvn:0,classic:false,text:'',who:'partner',bud:'any',intent:null,base:null,opts:[],relaxed:'',sel:null,room:0,shared:false,partner:'Sam'}}
+fresh();
+
+/* ---------- view routing (concept / app) ---------- */
+function route(){const v=location.hash==='#app'?'app':'concept';
+  $$('.view').forEach(e=>e.classList.toggle('on',e.id===v));
+  ['concept','app'].forEach(k=>{const t=$('#tab-'+k);if(k===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+  if(location.hash==='#app'||location.hash==='#concept'||location.hash==='')window.scrollTo(0,0);
+  note();if(v==='app')setTimeout(routeDraw,0);}
+addEventListener('hashchange',route);
+
+/* ---------- concept bits ---------- */
+const heroPick=[7,0,2,6];let ch=0;
+function cHero(){const m=M[heroPick[ch%heroPick.length]];$('#cbg').setAttribute('style',bgi(m.i,m.g));$('#ccredit').textContent=`${m.t} · ${m.c}, ${m.p} · shared on Trepic`;ch++}
+cHero();setInterval(cHero,9000);
+{const s=$('#loop');const N=['Creators share moments','Feel Engine learns the feeling','Travelers find and book','Creators earn, share more'];const cx=260,cy=260,R=170;
+let h=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#B28B43" stroke-width="1.5" stroke-dasharray="4 7"/><circle cx="${cx}" cy="${cy}" r="86" fill="#15120E"/><text x="${cx}" y="${cy-4}" text-anchor="middle" fill="#D7B57A" font-family="Cormorant Garamond,Georgia,serif" font-size="27" font-style="italic">feeling</text><text x="${cx}" y="${cy+22}" text-anchor="middle" fill="#EFE9DD" font-family="Jost,sans-serif" font-size="13">data flywheel</text>`;
+N.forEach((n,k)=>{const a=-Math.PI/2+k*Math.PI/2;const x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);const w=n.split(' ');const l1=w.slice(0,2).join(' '),l2=w.slice(2).join(' ');const aa=a+Math.PI/4;const ax=cx+R*Math.cos(aa),ay=cy+R*Math.sin(aa);
+ h+=`<path d="M-7,-6 L3,0 L-7,6" transform="translate(${ax},${ay}) rotate(${aa*180/Math.PI+90})" fill="none" stroke="#B28B43" stroke-width="2"/><circle cx="${x}" cy="${y}" r="64" fill="#FAF9F4" stroke="#B28B43"/><text x="${x}" y="${y-4}" text-anchor="middle" font-family="Jost,sans-serif" font-size="14" fill="#2A2620">${l1}</text><text x="${x}" y="${y+16}" text-anchor="middle" font-family="Jost,sans-serif" font-size="14" fill="#2A2620">${l2}</text>`});
+s.innerHTML=h}
+
+/* ---------- matching ---------- */
+function parse(text){const v=Object.fromEntries(D.map(d=>[d,0]));for(const [re,w] of LEX){if(re.test(text))for(const k in w)v[k]+=w[k]}S.picked.forEach(d=>v[d]+=1);if(S.pv)D.forEach((d,j)=>v[d]+=S.pv[j]);return v}
+function hits(text){const by=new Map();for(const [re,w] of LEX){const m=re.exec(text);if(!m)continue;const d=Object.keys(w).sort((a,b)=>w[b]-w[a])[0];const word=m[0].toLowerCase();if(!by.has(word))by.set(word,[]);if(!by.get(word).includes(d))by.get(word).push(d)}return [...by].map(([w,ds])=>[w,ds])}
+function norm(v){const mx=Math.max(...D.map(d=>v[d]));if(!(mx>0))return null;const o={};D.forEach(d=>o[d]=Math.max(0,v[d])/mx);return o}
+function withWho(I){const v={...I};if(S.who==='partner')v.romance+=.25;if(S.who==='friends')v.joy+=.25;if(S.who==='family')v.joy+=.3;if(S.who==='solo'){v.freedom+=.2;v.calm+=.1}return norm(v)}
+function fit(I,m){let num=0,den=0,off=0;D.forEach((d,k)=>{num+=I[d]*m.v[k];den+=I[d];if(I[d]<.15)off+=m.v[k]});return Math.max(1,Math.min(99,Math.round(100*num/den-off*1.5)))}
+function top(I,n){return D.filter(d=>I[d]>0).sort((a,b)=>I[b]-I[a]).slice(0,n)}
+function hearsLine(I){const t=top(I,3).map(d=>NAME[d].toLowerCase());if(t.length===1)return `Mostly ${t[0]}.`;if(t.length===2)return `Mostly ${t[0]}, with a thread of ${t[1]}.`;return `Mostly ${t[0]}, with ${t[1]} and a little ${t[2]}.`}
+function pickThree(){
+  const b=BUD.find(x=>x[0]===S.bud),STRONG=40;
+  const pool=M.filter(m=>!(S.who==='family'&&m.s.adults));
+  const all=pool.map(m=>{let ci=S.ci,n=S.n,c;if(S.flex){n=S.fn;const bs=bestStart(m,n);c=bs||{ok:false};ci=bs?bs.ci:S.ci}else c=cost(m,ci,n);return {m,f:fit(S.intent,m),ci,n,p:c.ok?c.avg:0,total:c.ok?c.total:0,free:c.ok?c.free:false,sold:!c.ok}}).sort((a,b)=>b.f-a.f);
+  const sold=all.filter(r=>r.sold&&r.f>=STRONG);
+  const ranked=all.filter(r=>!r.sold);
+  const inB=r=>r.p>=b[3]&&r.p<b[4];
+  const gap=r=>r.p<b[3]?b[3]-r.p:r.p-b[4];
+  let out=ranked.filter(r=>inB(r)&&r.f>=STRONG).slice(0,3);const nStrong=out.length;
+  const extraOut=ranked.filter(r=>!inB(r)&&r.f>=STRONG).sort((x,y)=>gap(x)-gap(y)||y.f-x.f).slice(0,3-out.length);
+  extraOut.forEach(r=>r.out=true);out=out.concat(extraOut);
+  const weak=ranked.filter(r=>!out.includes(r)&&inB(r)).slice(0,3-out.length);weak.forEach(r=>r.weak=true);out=out.concat(weak);
+  if(out.length<3)out=out.concat(ranked.filter(r=>!out.includes(r)).slice(0,3-out.length));
+  out.sort((a,b)=>(a.out?1:0)-(b.out?1:0)||b.f-a.f);
+  S.relaxed='';
+  if(S.bud!=='any'&&nStrong<3){const n=nStrong===0?'No stay':nStrong===1?'Only one stay':'Only two stays';
+    S.relaxed=`${n} ${b[5]} ${nStrong===2?'carry':'carries'} this feeling strongly for these dates.`+(extraOut.length?` Tria added the closest strong match${extraOut.length>1?'es':''} just outside your budget and marked ${extraOut.length>1?'them':'it'}.`:'')+(weak.length?' Weaker matches inside your budget are marked too.':'')}
+  S.soldNote=sold.length&&!S.flex?`${sold.length===1?'One strong match is':sold.length+' strong matches are'} full on ${rShort(S.ci,S.n)} (${sold.slice(0,2).map(r=>r.m.s.n).join(', ')}${sold.length>2?` and ${sold.length-2} more`:''}). Try other dates or turn on flexible dates to see ${sold.length===1?'it':'them'}.`:'';
+  S.famNote=S.who==='family'?'Adults-only stays were left out because you\'re travelling with family.':'';
+  return out}
+
+/* ---------- screens ---------- */
+const ORDER=['welcome','feel','fix','read','results','moment','stay','pay','done'];
+const PROG=[['feel','Start with a feeling'],['fix','Say what\'s fixed'],['read','Tria reads'],['results','Three options'],['moment','Proof from a creator'],['stay','The stay'],['pay','You confirm'],['done','Booked; creator earns']];
+function go(s,push=true){
+  if(push&&S.screen!==s)S.hist.push(S.screen);
+  S.screen=s;$$('.screen').forEach(e=>e.classList.toggle('on',e.dataset.s===s));
+  $('#back').hidden=!(S.hist.length&&!['read','done','welcome'].includes(s));
+  $('#scr').scrollTop=0;if($('#app').classList.contains('desk')&&$('#app').classList.contains('on')){const y=$('#phone').getBoundingClientRect().top+scrollY-70;if(scrollY>y)window.scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
+  routeDraw();
+  ({feel:rFeel,fix:rFix,read:rRead,results:rResults,moment:rMoment,stay:rStay,pay:rPay,done:rDone}[s]||(()=>{}))();
+  side();note();
+}
+$('#back').addEventListener('click',()=>{let p=S.hist.pop();while(p==='read')p=S.hist.pop();if(p)go(p,false)});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+
+/* welcome */
+$('#wimg').setAttribute('style',bgi(M[7].i,M[7].g));
+
+/* feel: classic (fallback) */
+$('#chips').innerHTML=D.map(d=>`<button type="button" class="chip" aria-pressed="false" data-d="${d}">${NAME[d]}</button>`).join('');
+$('#exs').innerHTML=EX.map((x,k)=>`<button type="button" class="ex" data-x="${k}">“${esc(x)}”</button>`).join('');
+const hasFeeling=()=>!!norm(parse(S.text));
+function canNext(){const ok=hasFeeling();$('#toFix').disabled=!ok;$('#toFix').textContent=ok?'Next':(S.text?'Tria needs a feeling word, or tap one':'Next');$('#hgo').disabled=!ok;return ok}
+$('#q').addEventListener('input',()=>{S.text=$('#q').value.trim();$('#hq').value=$('#q').value;canNext()});
+$$('#chips .chip').forEach(b=>b.addEventListener('click',()=>{togglePick(b.dataset.d)}));
+$$('#exs .ex').forEach(b=>b.addEventListener('click',()=>{setText(EX[+b.dataset.x]);go('fix')}));
+$('#toFix').addEventListener('click',()=>{if(canNext())go('fix')});
+function setClassic(on){S.classic=on;$('#hz').hidden=on;$('#classic').hidden=!on;$('[data-s=feel]').classList.toggle('cl',on);if(on){$('#q').value=S.text}else{$('#hq').value=S.text}hzUpdate(true)}
+$('#toClassic').addEventListener('click',()=>{setClassic(true);$('#q').focus()});
+$('#toHz').addEventListener('click',()=>setClassic(false));
+function rFeel(){setClassic(S.classic);hzUpdate(true);ghostStart()}
+
+/* feel: The Feeling Horizon */
+// ring order follows Russell's circumplex: high energy at the top, low energy at the bottom
+const RING=['thrill','joy','freedom','romance','calm','restore','wonder','awe'];
+function setText(t){S.text=t.trim();$('#hq').value=t;$('#q').value=t;hzUpdate()}
+function togglePick(d){S.picked.has(d)?S.picked.delete(d):S.picked.add(d);$$('#chips .chip').forEach(b=>b.setAttribute('aria-pressed',S.picked.has(b.dataset.d)));hzUpdate()}
+{ // build ring
+  const cx=200,cy=200,R=150,gap=7;const pol=(a,r)=>[cx+r*Math.sin(a*Math.PI/180),cy-r*Math.cos(a*Math.PI/180)];
+  const arc=(a0,a1,r)=>{const [x0,y0]=pol(a0,r),[x1,y1]=pol(a1,r);return `M${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)}`};
+  let h=`<text class="axis" x="${cx}" y="${cy-R-44}" text-anchor="middle">more energy</text><text class="axis" x="${cx}" y="${cy+R+58}" text-anchor="middle">more stillness</text>`;
+  RING.forEach((d,k)=>{const a=k*45;const [lx,ly]=pol(a,R+30);const anc=Math.abs(Math.sin(a*Math.PI/180))<.2?'middle':(Math.sin(a*Math.PI/180)>0?'start':'end');
+    h+=`<g class="seg" data-d="${d}" role="button" tabindex="0" aria-pressed="false" aria-label="${NAME[d]}"><path class="base" d="${arc(a-22.5+gap/2,a+22.5-gap/2,R)}"/><path class="glow" d="${arc(a-22.5+gap/2,a+22.5-gap/2,R)}" style="stroke-width:0;opacity:0"/><text x="${lx.toFixed(1)}" y="${(ly+6).toFixed(1)}" text-anchor="${anc}">${NAME[d]}</text><path d="${arc(a-22.5,a+22.5,R)}" stroke="transparent" stroke-width="56" fill="none"/></g>`});
+  $('#ring').innerHTML=h;
+  $$('#ring .seg').forEach(g=>{g.addEventListener('click',()=>togglePick(g.dataset.d));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();togglePick(g.dataset.d)}})});
+}
+$('#hex').insertAdjacentHTML('beforeend',EX.slice(0,3).map((x,k)=>`<button type="button" data-x="${k}">${esc(x)}</button>`).join(''));
+$$('#hex button').forEach(b=>b.addEventListener('click',()=>typeIn(EX[+b.dataset.x])));
+let tT=null;
+function typeIn(t){clearTimeout(tT);ghostStop();if(reduce){setText(t);return}let i=0;const step=()=>{i=Math.min(t.length,i+2);$('#hq').value=t.slice(0,i);S.text=$('#hq').value.trim();$('#q').value=$('#hq').value;hzUpdate();if(i<t.length)tT=setTimeout(step,28)};step()}
+let hzT=null;
+function autosize(){const t=$('#hq');if(!t.offsetParent)return;const L=t.value.length;t.style.fontSize='';const base=parseFloat(getComputedStyle(t).fontSize);t.style.fontSize=(L>70?base*.72:L>40?base*.84:base)+'px';t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
+$('#hq').addEventListener('input',()=>{ghostStop();autosize();S.text=$('#hq').value.trim();$('#q').value=$('#hq').value;clearTimeout(hzT);hzT=setTimeout(hzUpdate,120);canNext()});
+$('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(hasFeeling())reveal()}});
+$('#hq').addEventListener('focus',ghostStop);
+// ghost typing placeholder
+let gT=null,gI=0;
+function ghostStop(){clearTimeout(gT);gT=null;$('#hq').placeholder='e.g. burnt out, somewhere quiet…'}
+function ghostStart(){ghostStop();if(reduce){return}const run=()=>{if(S.screen!=='feel'||$('#hq').value||document.activeElement===$('#hq')){gT=null;return}const t='…'+EX[gI%EX.length].replace(/^I('m| want to feel)? ?/,'').replace(/^./,c=>c.toLowerCase());let i=0;const tick=()=>{if(S.screen!=='feel'||$('#hq').value||document.activeElement===$('#hq')){gT=null;$('#hq').placeholder='';return}i++;$('#hq').placeholder=t.slice(0,i);gT=setTimeout(i<t.length?tick:()=>{gI++;run()},i<t.length?45:1800)};tick()};$('#hq').placeholder='';gT=setTimeout(run,600)}
+// live background + ring + words
+let bgCur=-1,bgFlip=false,idleT=null,idleK=0,idleOn=false;const IDLE=[7,0,6,2];
+function setBg(k){if(k===bgCur)return;bgCur=k;const m=M[k];const nx=bgFlip?$('#hbA'):$('#hbB'),cur=bgFlip?$('#hbB'):$('#hbA');bgFlip=!bgFlip;nx.setAttribute('style',bgi(m.i,m.g));nx.classList.add('on');cur.classList.remove('on');$('#hcred').textContent=`Moment by ${m.c} · ${m.p}`}
+function idle(on){clearInterval(idleT);idleOn=on;if(!on)return;setBg(IDLE[idleK%IDLE.length]);if(reduce)return;idleT=setInterval(()=>{if(S.screen!=='feel'){clearInterval(idleT);idleOn=false;return}idleK++;setBg(IDLE[idleK%IDLE.length])},6000)}
+function hzUpdate(){
+  autosize();
+  const I=norm(parse(S.text));
+  $$('#ring .seg').forEach(g=>{const d=g.dataset.d,v=I?I[d]:0;g.classList.toggle('on',v>0);g.classList.toggle('pk',S.picked.has(d));g.setAttribute('aria-pressed',S.picked.has(d));const gl=g.querySelector('.glow');gl.style.strokeWidth=v?(6+16*v).toFixed(1):0;gl.style.opacity=v?(.35+.65*v).toFixed(2):0});
+  const rc=$('#rc');
+  if(I){const t=top(I,3);rc.classList.remove('empty');rc.innerHTML=`<b>${NAME[t[0]]}</b><span>${t.slice(1).map(d=>'+ '+NAME[d].toLowerCase()).join('  ')||'&nbsp;'}</span>`;
+    const best=M.map(m=>({k:m.id,f:fit(I,m)})).sort((a,b)=>b.f-a.f)[0];idle(false);setBg(best.k)}
+  else{rc.classList.add('empty');rc.innerHTML='<b>Your feeling</b><span>appears here as you type</span>';if(!idleOn)idle(true)}
+  const H=hits(S.text);
+  const have=new Set($$('#hwords .hw').map(e=>e.dataset.k));
+  $('#hwords').innerHTML=H.map(([w,d])=>`<span class="hw" data-k="${esc(w+d.join())}" style="${have.has(w+d.join())?'animation:none':''}">“${esc(w)}” → <b>${d.map(x=>NAME[x]).join(' · ')}</b></span>`).join('')+(S.pvn?`<span class="hw" data-k="pics" style="animation:none">${S.pvn} photo${S.pvn>1?'s':''} picked</span>`:'');
+  $('#hhint').textContent=I?'Tria is listening. Keep going, or tap the ring to add a feeling.':(S.text?'Tria didn’t catch a feeling yet. Try words like quiet, epic, romantic, free, or tap the ring.':'Type it like you’d say it to a friend, or tap a feeling on the ring.');
+  $('#hclear').hidden=!(S.text||S.picked.size||S.pv);
+  canNext();
+}
+function clearAll(){clearTimeout(tT);mbSel=[];S.text='';S.picked.clear();S.pv=null;S.pvn=0;$('#hq').value='';$('#q').value='';$$('#chips .chip').forEach(b=>b.setAttribute('aria-pressed','false'));$('#hwords').innerHTML='';hzUpdate();$('#hhint').textContent='Cleared. Start fresh: how do you want to feel?';$('#hq').focus()}
+$('#hclear').addEventListener('click',clearAll);
+// parallax (laptop pointer only)
+$('#hz').addEventListener('pointermove',e=>{if(reduce||e.pointerType!=='mouse')return;const r=$('#hz').getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$('.hbg').style.transform=`translate(${(-x*18).toFixed(1)}px,${(-y*14).toFixed(1)}px)`});
+$('#hz').addEventListener('pointerleave',()=>{$('.hbg').style.transform=''});
+// picture path: one mood board, pick up to 3
+const MB=[0,4,2,1,6,5,7,11,10],MBMAX=3;let mbSel=[],mbPrev=null;
+function mbApply(){S.pv=mbSel.length?D.map((d,j)=>mbSel.reduce((a,k)=>a+M[k].v[j],0)):null;S.pvn=mbSel.length;hzUpdate();
+  $$('#ppg .ppc').forEach(c=>{const i=mbSel.indexOf(+c.dataset.k);c.setAttribute('aria-pressed',i>=0);c.querySelector('.no').textContent=i>=0?i+1:''});
+  $('#ppg').classList.toggle('full',mbSel.length>=MBMAX);
+  $('#ppn').textContent=`${mbSel.length} of ${MBMAX} picked`;$('#ppDone').disabled=!mbSel.length;
+  const I=norm(parse(S.text));$('#ppsub').innerHTML=mbSel.length&&I?`Feels like: <b>${top(I,2).map(d=>NAME[d]).join(' + ')}</b>`:'Real moments from Trepic creators. Go with your gut.'}
+function ppShow(){$('#ppg').innerHTML=MB.map((k,j)=>`<button type="button" class="ppc" data-k="${k}" aria-pressed="false" aria-label="${esc(M[k].t)} by ${esc(M[k].c)}"><div style="${bgi(M[k].i,M[k].g)}"></div><i class="no" aria-hidden="true"></i><span>${esc(M[k].c)} · ${esc(M[k].p)}</span></button>`).join('');
+  $$('#ppg .ppc').forEach(c=>c.addEventListener('click',()=>mbToggle(+c.dataset.k)));mbApply()}
+function mbToggle(k){const i=mbSel.indexOf(k);if(i>=0)mbSel.splice(i,1);else if(mbSel.length<MBMAX)mbSel.push(k);else{const g=$('#ppg');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');$('#ppsub').textContent='Up to 3. Tap a picked photo to swap it out.';return}mbApply()}
+function ppPlace(){const pp=$('#pp');if($('#app').classList.contains('desk')){if(pp.parentElement!==$('#hz'))$('#hz').appendChild(pp);pp.classList.remove('ppm');pp.style.top=pp.style.bottom='';return}if(pp.parentElement!==$('#phone'))$('#phone').appendChild(pp);pp.classList.add('ppm');pp.style.top=$('.ph-top').offsetHeight+($('#rmini').offsetHeight||0)+'px';pp.style.bottom=$('.ph-nav').offsetHeight+'px';pp.scrollTop=0}
+function ppOpen(){mbPrev={pv:S.pv,pvn:S.pvn,sel:mbSel.slice()};ppPlace();$('#pp').hidden=false;if($('#app').classList.contains('desk'))$('#hz').scrollIntoView({block:'start',behavior:'auto'});ghostStop();ppShow();setTimeout(()=>$('#ppg .ppc').focus({preventScroll:true}),50)}
+function ppClose(){if(mbPrev){S.pv=mbPrev.pv;S.pvn=mbPrev.pvn;mbSel=mbPrev.sel}$('#pp').hidden=true;hzUpdate();$('#hpic').focus()}
+$('#ppDone').addEventListener('click',()=>{if(!mbSel.length)return;mbPrev=null;$('#pp').hidden=true;reveal()});
+$('#hpic').addEventListener('click',ppOpen);$('#ppx').addEventListener('click',ppClose);
+// peak: the reveal
+function reveal(){const I=norm(parse(S.text));if(!I)return;ghostStop();
+  $('#rvt').textContent=hearsLine(I);
+  const H=hits(S.text);
+  $('#rvw').textContent=H.length?('From your words: '+H.map(h=>'“'+h[0]+'”').join(', ')+(S.pvn?` and ${S.pvn} photo${S.pvn>1?'s':''}`:'')):(S.pvn?`From the ${S.pvn} photo${S.pvn>1?'s':''} you picked`:'From the feelings you tapped');
+  $('#rvb').innerHTML=top(I,4).map((d,k)=>`<span style="animation-delay:${.25+k*.12}s">${NAME[d]} ${Math.round(I[d]*100)}</span>`).join('');
+  $('#rv').hidden=false;$('#hz').scrollIntoView({block:'center',behavior:'auto'});setTimeout(()=>$('#rvOk').focus({preventScroll:true}),60)}
+$('#hgo').addEventListener('click',()=>{if(hasFeeling())reveal()});
+$('#rvOk').addEventListener('click',()=>{$('#rv').hidden=true;go('fix')});
+$('#rvNo').addEventListener('click',()=>{$('#rv').hidden=true;$('#hq').focus()});
+document.addEventListener('keydown',e=>{if(S.screen!=='feel')return;if(!$('#pp').hidden){if(/^[1-9]$/.test(e.key)){const c=$$('#ppg .ppc')[+e.key-1];if(c)mbToggle(+c.dataset.k)}if(e.key==='Escape')ppClose()}else if(!$('#rv').hidden&&e.key==='Escape'){$('#rv').hidden=true;$('#hq').focus()}});
+
+/* fix */
+function seg(id,arr,key){$(id).innerHTML=arr.map(a=>`<button type="button" data-v="${a[0]}" aria-pressed="${S[key]===a[0]}">${a[1]}<small>${a[2]}</small></button>`).join('');
+  $$(id+' button').forEach(b=>b.addEventListener('click',()=>{S[key]=b.dataset.v;$$(id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));side()}))}
+/* calendar UI (search + stay) */
+const CAL={fix:{month:0,pend:null,msg:''},stay:{month:0,pend:null,msg:'',key:null}};
+const FN=[2,3,4,5,7];
+function calMaxMonth(){return $('#app').classList.contains('desk')?2:3}
+function calDraw(which){const el=$(which==='fix'?'#cal':'#scal');if(!el)return;const st=CAL[which];const stay=which==='stay';const m=stay?M[S.sel]:null;
+  const ci=stay?S.sci:S.ci,n=stay?S.sn:S.n;const desk=$('#app').classList.contains('desk');const mx=calMaxMonth();
+  st.month=Math.max(0,Math.min(st.month,mx));const first=st.month,months=desk?[first,first+1]:[first];
+  let ST=null;if(stay){const v=[];for(let i=0;i<DAYS;i++)if(avail(m,i))v.push(nightly(m,i));ST=terc(v)}
+  const showSel=st.pend===null&&!(which==='fix'&&S.flex);
+  const mh=mo=>{const startI=Math.round((new Date(YR,mo,1)-new Date(YR,0,1))/864e5),dim=new Date(YR,mo+1,0).getDate(),pad=new Date(YR,mo,1).getDay();
+    let h=`<div class="calm"><h4>${new Date(YR,mo,1).toLocaleDateString('en-US',{month:'long',year:'numeric'})}</h4><div class="calg">${['S','M','T','W','T','F','S'].map(d=>`<span class="wd" aria-hidden="true">${d}</span>`).join('')}${'<span></span>'.repeat(pad)}`;
+    for(let d=1;d<=dim;d++){const i=startI+d-1;if(i>=DAYS)break;const so=stay&&!avail(m,i);const pr=stay&&!so?nightly(m,i):null;const lv=so?'so':(stay?lvl(pr,ST):lvl(MIDX[i],MT));
+      const sel=showSel?(i===ci?' ss':i===ci+n?' se':(i>ci&&i<ci+n?' in':'')):'';const pend=st.pend===i?' pend':'';
+      const lab=`${fD(i,{weekday:'long',month:'long',day:'numeric'})}${pr?`, about ${usd(pr)} a night`:''}, ${so?'sold out':LVN[lv]}${sel===' ss'?', check-in':sel===' se'?', check-out':''}`;
+      h+=`<button type="button" class="cd ${lv}${sel}${pend}" data-i="${i}" aria-label="${lab}"><b>${d}</b>${stay?`<small>${so?'full':kfmt(pr)}</small>`:''}</button>`}
+    return h+'</div></div>'};
+  const head=st.pend!==null?'Now tap your check-out day':`Tap check-in, then check-out · up to ${MAXN} nights`;
+  const sum=stay?'':`<div class="calsum"><span>${st.pend!==null?'Check-in '+fD(st.pend,{weekday:'short',month:'short',day:'numeric'})+' · now tap check-out':(S.flex?'Flexible dates: Tria picks the dates':rLong(ci,n))}</span><b>${S.flex||st.pend!==null?'':nn(n)}</b></div>`;
+  el.innerHTML=`<div class="calh"><button type="button" data-nav="-1" aria-label="Previous month" ${first<=0?'disabled':''}>‹</button><span>${head}</span><button type="button" data-nav="1" aria-label="Next month" ${first>=mx?'disabled':''}>›</button></div><div class="calms">${months.map(mh).join('')}</div><div class="calk"><span><i style="background:#E2EEDA"></i>Lower</span><span><i style="background:#F3EAD7"></i>Typical</span><span><i style="background:#F4DCCF"></i>Higher</span>${stay?'<span><i style="background:repeating-linear-gradient(135deg,#efebe4,#efebe4 3px,#e0dad0 3px,#e0dad0 6px)"></i>Sold out</span>':''}<span>${stay?'· est. price per night':'· typical prices across all stays'}</span></div>${sum}`;
+  if(which==='fix')el.classList.toggle('off',S.flex);
+  calTip(which)}
+function calTip(which){const t=$(which==='fix'?'#caltip':'#scaltip');const st=CAL[which];
+  if(st.msg){t.className='caltip warn';t.textContent=st.msg;return}t.className='caltip';
+  if(which==='fix'){if(S.flex||st.pend!==null){t.textContent='';return}const sc=ci=>{let a=0;for(let i=ci;i<ci+S.n;i++)a+=MIDX[i];return a/S.n};const base=sc(S.ci);let best=null;
+    for(let d=-3;d<=3;d++){const c=S.ci+d;if(!d||c<0||c+S.n>DAYS-1)continue;const v=sc(c);if(!best||v<best.v)best={c,v}}
+    const save=best?Math.round((1-best.v/base)*100):0;
+    if(best&&save>=4){t.innerHTML=`<span>Starting ${fD(best.c,{weekday:'short',month:'short',day:'numeric'})} instead is typically about ${save}% lower for the same ${nn(S.n)} (est.).</span><button type="button" id="tipFix">Use these dates</button>`;$('#tipFix').addEventListener('click',()=>{S.ci=best.c;CAL.fix.month=monthOf(S.ci);calDraw('fix');side()})}
+    else t.textContent=`Good timing: ${LVN[lvl(base,MT)]} for these dates across all stays (est.).`;return}
+  if(st.pend!==null){t.textContent='';return}
+  const m=M[S.sel],cur=cost(m,S.sci,S.sn);let best=null;for(let d=-3;d<=3;d++){const c=S.sci+d;if(!d||c<0||c+S.sn>DAYS-1)continue;const v=cost(m,c,S.sn);if(v.ok&&(!best||v.total<best.total))best={c,...v}}
+  if(cur.ok&&best&&cur.total-best.total>=Math.max(20,cur.total*.03)){t.innerHTML=`<span>Save about ${usd(cur.total-best.total)} (est.) by staying ${rShort(best.c,S.sn)} instead.</span><button type="button" id="tipStay">Use these dates</button>`;$('#tipStay').addEventListener('click',()=>{S.sci=best.c;S.room=0;S.shared=false;CAL.stay.month=monthOf(S.sci);rStay();side()})}
+  else t.textContent=cur.ok?`About ${usd(cur.avg)} a night on average for these dates (est.).`:''}
+function calPick(which,i){const st=CAL[which];const stay=which==='stay';st.msg='';const short=x=>fD(x,{weekday:'short',month:'short',day:'numeric'});
+  if(st.pend===null||i<=st.pend){
+    if(i>=DAYS-1){st.msg='Pick a check-in on or before Apr 29, 2027.';st.pend=null;calDraw(which);return}
+    if(stay&&!avail(M[S.sel],i)){st.msg=`${short(i)} is sold out here. Pick a check-in around it.`;st.pend=null;calDraw(which);return}
+    st.pend=i;calDraw(which);return}
+  const n=i-st.pend;if(n>MAXN){st.msg=`Up to ${MAXN} nights in this demo. Pick an earlier check-out.`;calDraw(which);return}
+  if(stay){const c=cost(M[S.sel],st.pend,n);if(!c.ok){st.msg=`${short(c.bad)} is sold out here, so those dates don't work. Try dates around it.`;st.pend=null;calDraw(which);return}
+    S.sci=st.pend;S.sn=n;st.pend=null;S.room=0;S.shared=false;rStay();side();return}
+  S.ci=st.pend;S.n=n;S.flex=false;st.pend=null;flexUI();calDraw('fix');side()}
+function calWire(which){const el=$(which==='fix'?'#cal':'#scal');
+  el.addEventListener('click',e=>{const nv=e.target.closest('[data-nav]');if(nv){if(nv.disabled)return;CAL[which].month+= +nv.dataset.nav;calDraw(which);return}const b=e.target.closest('[data-i]');if(b)calPick(which,+b.dataset.i)});
+  el.addEventListener('mouseover',e=>{const st=CAL[which];if(st.pend===null)return;const b=e.target.closest('[data-i]');if(!b)return;const h=+b.dataset.i;el.querySelectorAll('[data-i]').forEach(c=>{const i=+c.dataset.i;c.classList.toggle('hv',i>st.pend&&i<=h&&h-st.pend<=MAXN)})});
+  el.addEventListener('keydown',e=>{if(e.key==='Escape'&&CAL[which].pend!==null){CAL[which].pend=null;calDraw(which)}})}
+calWire('fix');calWire('stay');
+window.__t={M,MIDX,MT,DAYS,nightly,avail,cost,bestStart,lvl,CAL,calPick,monthOf,rooms:m=>rooms(m),get S(){return S}}; // test hook (harmless)
+function flexUI(){$('#flex').setAttribute('aria-checked',S.flex);$('#flexn').hidden=!S.flex;$$('#flexn button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.n===S.fn))}
+$('#flexn').insertAdjacentHTML('beforeend',FN.map(n=>`<button type="button" data-n="${n}" aria-pressed="false">${n===7?'A week':nn(n)}</button>`).join(''));
+$$('#flexn button').forEach(b=>b.addEventListener('click',()=>{S.fn=+b.dataset.n;flexUI();side()}));
+$('#flex').addEventListener('click',()=>{S.flex=!S.flex;CAL.fix.pend=null;CAL.fix.msg='';flexUI();calDraw('fix');side()});
+function rFix(){CAL.fix.month=Math.min(monthOf(S.ci),3);CAL.fix.pend=null;CAL.fix.msg='';flexUI();calDraw('fix');S.base=norm(parse(S.text));$('#fixline').textContent=`“${hearsLine(S.base)}” Got it. Before I look: what can't move?`;seg('#who',WHO,'who');seg('#bud',BUD,'bud')}
+$('#toRead').addEventListener('click',()=>go('read'));
+
+/* read */
+let rt=[];
+function rRead(){
+  rt.forEach(clearTimeout);rt=[];
+  S.intent=withWho(S.base);S.opts=pickThree();
+  const st=['Turning your words into a feeling profile',`Applying what's fixed: ${WHO.find(w=>w[0]===S.who)[1].toLowerCase()}, ${S.bud==='any'?'any budget':BUD.find(b=>b[0]===S.bud)[5]}, ${S.flex?'flexible dates, '+nn(S.fn):rShort(S.ci,S.n)}`,`Looking at ${M.length} creator moments: light, scale, water, people, time of day`,'Checking each against the creator\'s own words','Checking availability and estimated price for each stay'];
+  $('#rsteps').innerHTML=st.map(x=>`<div class="rstep"><i></i>${esc(x)}</div>`).join('');
+  $('#scan').innerHTML=M.map(m=>`<div style="${bgi(m.i,m.g)}"></div>`).join('');
+  const rs=$$('#rsteps .rstep'),sc=$$('#scan div'),dt=reduce?50:560;
+  rs.forEach((r,k)=>rt.push(setTimeout(()=>{if(k)rs[k-1].className='rstep done';r.className='rstep run'},k*dt)));
+  sc.forEach((d,k)=>rt.push(setTimeout(()=>d.classList.add('lit'),dt*2+k*(dt*2/sc.length))));
+  rt.push(setTimeout(()=>{rs[rs.length-1].className='rstep done';rt.push(setTimeout(()=>{if(S.screen==='read'){S.hist=S.hist.filter(h=>h!=='read');go('results',true)}},dt*.6))},rs.length*dt));
+}
+
+/* results */
+const ibars=(I,m)=>D.filter((d,j)=>m||I[d]>0).map(d=>[d,D.indexOf(d)]).map(([d,j])=>`<div class="bar"><span>${NAME[d]}</span><div class="track"><span class="${m?'you':''}" style="width:${Math.round(I[d]*100)}%"></span>${m?`<span style="width:${Math.round(m.v[j]*100)}%;height:2px;top:1.5px"></span>`:''}</div><b>${Math.round((m?m.v[j]:I[d])*100)}</b></div>`).join('');
+function flags(m,out,weak,free){const s=m.s,f=[];
+  f.push(free?'<span class="flag good">Free cancellation</span>':'<span class="flag warn">Non-refundable</span>');
+  if(s.rv<30)f.push(`<span class="flag warn">Only ${s.rv} reviews</span>`);
+  if(s.x)f.push('<span class="flag warn">Nearby stay</span>');
+  if(out)f.push('<span class="flag warn">Outside your budget</span>');
+  if(weak)f.push('<span class="flag warn">Weaker match</span>');
+  if(s.adults)f.push('<span class="flag">Adults only</span>');
+  return f.join('')}
+function whyOne(m){const t=D.map((d,j)=>[d,m.v[j]*S.intent[d]]).sort((a,b)=>b[1]-a[1]);return `<b style="font-weight:500;color:var(--gold)">${NAME[t[0][0]]}${t[1][1]>.2?' + '+NAME[t[1][0]]:''}</b> · ${esc(m.see.charAt(0).toUpperCase()+m.see.slice(1))}.`}
+function rResults(){
+  $('#hears').textContent=hearsLine(S.intent);
+  $('#ibars').innerHTML=ibars(S.intent);
+  $('#relax').innerHTML=`<p class="datew">${S.flex?`Flexible: best-value ${nn(S.fn)} for each place`:'Dates: '+rLong(S.ci,S.n)+' · '+nn(S.n)} · prices are estimates</p>`+(S.soldNote?`<div class="relax">${esc(S.soldNote)}</div>`:'')+(S.relaxed?`<div class="relax">${esc(S.relaxed)}</div>`:'')+(S.famNote?`<div class="relax">${esc(S.famNote)}</div>`:'');
+  const old=new Map($$('#opts .opt').map(c=>[c.dataset.id,c.getBoundingClientRect()]));
+  if(!S.opts.length){$('#opts').innerHTML=`<div class="relax" style="padding:16px"><b>Every stay that fits is full on ${rShort(S.ci,S.n)}.</b><br>Go back to pick other dates, or let Tria find the best dates for each place.<div style="margin-top:10px"><button type="button" class="btn" id="goFlex">Try flexible dates</button></div></div>`;$('#goFlex').addEventListener('click',()=>{S.flex=true;S.fn=S.n<=7?S.n:7;if(!FN.includes(S.fn))S.fn=3;S.opts=pickThree();rResults();side()});return}
+  $('#opts').innerHTML=S.opts.map((r,k)=>{const m=r.m;return `<button class="opt" type="button" data-id="${m.id}"><div class="pic"><div style="${bgi(m.i,m.g)}"></div><span class="rk">${k+1}</span><span class="fit">${r.f}% feel fit</span><span class="live">PREVIEW</span></div><div class="bd"><div class="t">${esc(m.t)}</div><div class="who">${esc(m.c)} · ${esc(m.p)}</div><div class="why">${whyOne(m)}</div><div class="stay"><span>${esc(m.s.n)}<small>${esc(m.s.l.split(' · ')[0])} · <span style="white-space:nowrap">★ ${m.s.r.toFixed(1)}</span></small></span><span style="text-align:right"><b>${usd(r.total)}</b><small>${rShort(r.ci,r.n)} · ~${usd(r.p)}/night est.</small></span></div><div>${flags(m,r.out,r.weak,r.free)}${S.flex?'<span class="flag good">Best value: '+rShort(r.ci,r.n)+'</span>':''}</div></div></button>`}).join('');
+  $$('#opts .opt').forEach(c=>{const o=old.get(c.dataset.id);if(o&&!reduce){const n=c.getBoundingClientRect();c.style.transition='none';c.style.transform=`translate(0,${o.top-n.top}px)`;requestAnimationFrame(()=>{c.style.transition='';c.style.transform=''})}
+    c.addEventListener('click',()=>{S.sel=+c.dataset.id;const o=S.opts.find(x=>x.m.id===S.sel);S.sci=o?o.ci:S.ci;S.sn=o?o.n:S.n;CAL.stay.key=null;S.room=0;S.shared=false;go('moment')})});
+  // preload stays
+  S.opts.forEach(r=>{const im=new Image();im.src=r.m.s.i});
+}
+const NUD=[['calm','Calmer'],['thrill','More adventure'],['romance','More romantic'],['awe','More epic'],['joy','More playful'],['wonder','More magical']];
+$('#nudge').innerHTML=NUD.map(n=>`<button type="button" data-n="${n[0]}">${n[1]}</button>`).join('');
+$$('#nudge button').forEach(b=>b.addEventListener('click',()=>{const d=b.dataset.n;const v={...S.intent};v[d]+=.6;if(d==='calm'){v.thrill*=.4;v.joy*=.7}if(d==='thrill'){v.calm*=.6;v.restore*=.6}const before=S.opts.map(r=>r.m.id).join();S.intent=norm(v);S.opts=pickThree();const same=before===S.opts.map(r=>r.m.id).join();$('#note').textContent=same?`Tria adjusted toward more ${NAME[d].toLowerCase()}. These three still fit best within what's fixed; loosen the budget to see others.`:`Tria adjusted: more ${NAME[d].toLowerCase()}. The list changed. In the live app this becomes part of your feel profile.`;rResults();side()}));
+
+/* moment */
+function rMoment(){const m=M[S.sel];const r=S.opts.find(o=>o.m===m)||{f:fit(S.intent,m)};
+  $('#mimg').setAttribute('style',bgi(m.i,m.g));
+  $('#mwho').textContent=`${m.c} · ${m.p} · ${r.f}% feel fit`;$('#mt').textContent=m.t;
+  $('#mq').textContent=m.w?`“${m.w}”`:'Posted without words. Tria reads the photo only and keeps every claim to what is visible.';
+  const lack=D.filter((d,j)=>S.intent[d]>=.6&&m.v[j]<.35);
+  const li=[`<li><b>In the photo:</b> ${esc(m.see)}.</li>`];
+  if(m.w)li.push(`<li><b>In ${esc(m.c)}'s words:</b> the quote above backs the match up, so it doesn't rest on the picture alone.</li>`);
+  li.push(`<li><b>What you'd do:</b> ${esc(m.d)}</li>`);
+  if(lack.length)li.push(`<li><b>Less of:</b> ${lack.map(d=>NAME[d].toLowerCase()).join(', ')}. Tria says so instead of overselling.</li>`);
+  $('#mwhy').innerHTML=li.join('');$('#mbars').innerHTML=ibars(S.intent,m);
+  $('#mstay').innerHTML=`<div class="staycard"><div class="p" style="${bgi(m.s.i)}"></div><div><b>${esc(m.s.n)}</b><span>${esc(m.s.l)}</span><br><span class="score"><b>${m.s.r.toFixed(1)}</b>${m.s.rv.toLocaleString('en-US')} reviews</span> <span>· ~${usd(cost(m,S.sci,S.sn).avg||m.s.p)}/night est. · ${rShort(S.sci,S.sn)}</span>${m.s.x?`<p class="small" style="margin:6px 0 0;color:var(--warn)">${esc(m.s.x)}</p>`:''}</div></div>`}
+
+/* stay */
+function rooms(m){const c=cost(m,S.sci,S.sn);const avg=c.ok?c.avg:m.s.p;return m.s.rooms?m.s.rooms.map(r=>[r[0],Math.round(r[1]*avg/m.s.rooms[0][1])]):[['Best available room',Math.round(avg)]]}
+const freeNow=m=>freeAt(m,S.sci);
+function rStay(){const m=M[S.sel],s=m.s;const g=s.gal||[];
+  $('#sgal').innerHTML=`<div style="${bgi(s.i)}"></div><div style="${bgi(g[0]||m.i,m.g)}"></div><div style="${bgi(g[1]||m.i,m.g)};${g[1]?'':'background-position:30% 70%'}"></div>`;
+  $('#sn').textContent=s.n;
+  $('#smeta').innerHTML=`<span class="score"><b>${s.r.toFixed(1)}</b>${s.rv.toLocaleString('en-US')} reviews</span> <span class="small">· ${esc(s.l)}</span><div>${flags(m,(S.opts.find(o=>o.m===m)||{}).out,false,freeNow(m))}</div>`;
+  if(CAL.stay.key!==S.sel){CAL.stay.key=S.sel;CAL.stay.month=Math.min(monthOf(S.sci),3);CAL.stay.pend=null;CAL.stay.msg=''}calDraw('stay');
+  const R=rooms(m);if(S.room>=R.length)S.room=0;
+  $('#rlab').textContent=R.length>1?`CHOOSE A ROOM · ${R.length} SHOWN`:'YOUR ROOM';
+  $('#rooms').innerHTML=R.map((x,k)=>`<button type="button" class="room" data-k="${k}" aria-pressed="${k===S.room}"><span>${esc(x[0])}<small>${freeNow(m)?'Free cancellation':'Non-refundable'} · ${nn(S.sn)}</small></span><b>~${usd(x[1])}<small style="text-align:right">/night est.</small></b></button>`).join('')+'<p class="small">Prices are estimates for this demo. The live app shows Trepic\'s real-time rate for every room and date.</p>';
+  const sum=()=>{const r=R[S.room];$('#ssum').innerHTML=`<div><span>${esc(r[0])}</span></div><div><span>~${usd(r[1])} × ${nn(S.sn)}</span><span>${usd(r[1]*S.sn)}</span></div><div><span>Dates</span><span>${rShort(S.sci,S.sn)}</span></div><div><span>Cancellation</span><span style="color:${freeNow(m)?'var(--ok)':'var(--warn)'}">${freeNow(m)?'Free':'Non-refundable'}</span></div><div class="tot"><span>Est. total before taxes</span><span>${usd(r[1]*S.sn)}</span></div>`};sum();
+  $$('#rooms .room').forEach(b=>b.addEventListener('click',()=>{S.room=+b.dataset.k;$$('#rooms .room').forEach(x=>x.setAttribute('aria-pressed',x===b));sum();side()}));
+  shareUI();}
+function shareUI(){const sh=$('#share');sh.classList.toggle('ok',S.shared);
+  $('#sharetx').textContent=S.shared?`${S.partner} is in for ${rShort(S.sci,S.sn)}. Dates confirmed.`:(S.who==='solo'?'Want a second opinion? Send it to a friend before you book.':'Travelling with someone? Check they\'re in before you book.');
+  $('#shareBtn').hidden=S.shared}
+$('#shareBtn').addEventListener('click',()=>{$('#smodal').classList.add('on');$('#pname').focus()});
+$('#shareX').addEventListener('click',()=>$('#smodal').classList.remove('on'));
+let shT;
+$('#shareGo').addEventListener('click',()=>{S.partner=($('#pname').value.trim()||'Sam').slice(0,30);$('#smodal').classList.remove('on');$('#sharetx').textContent=`Sent to ${S.partner} (demo). Waiting for a reply…`;$('#shareBtn').hidden=true;clearTimeout(shT);shT=setTimeout(()=>{if(S.screen!=='stay'&&S.screen!=='pay')return;S.shared=true;shareUI();side()},reduce?50:1600)});
+$('#toPay').addEventListener('click',()=>go('pay'));
+
+/* pay */
+function rPay(){const m=M[S.sel],s=m.s,R=rooms(m),room=R[S.room];const sub=room[1]*S.sn;
+  $('#pstay').innerHTML=`<div class="p" style="${bgi(s.i)}"></div><div><b>${esc(s.n)}</b><span>${esc(room[0])}</span><br><span>${rLong(S.sci,S.sn)} · ${nn(S.sn)} · 2 adults</span></div>`;
+  $('#prow').innerHTML=`<div><span>~${usd(room[1])} × ${nn(S.sn)}</span><span>${usd(sub)}</span></div><div><span>Taxes and fees</span><span>Shown by the hotel at booking</span></div><div><span>Cancellation</span><span style="color:${freeNow(m)?'var(--ok)':'var(--warn)'}">${freeNow(m)?'Free cancellation':'Non-refundable'}</span></div><div class="tot"><span>Est. total before taxes</span><span>${usd(sub)}</span></div><p class="small" style="margin:6px 0 0">Prices are estimates for this demo. The hotel confirms the final price at booking.</p>`;
+  $('#agree').checked=false;$('#confirm').disabled=true;
+  $('#agreetx').textContent=freeNow(m)?'I\'ve checked the dates, the total and the cancellation policy.':'I understand this rate is non-refundable, and I\'ve checked the dates and the total.';}
+$('#agree').addEventListener('change',e=>$('#confirm').disabled=!e.target.checked);
+$('#confirm').addEventListener('click',()=>{if(!$('#agree').checked)return;S.ref='TRP-DEMO-'+Math.random().toString(36).slice(2,6).toUpperCase();S.hist=[];go('done',false)});
+
+/* done */
+function rDone(){const m=M[S.sel],s=m.s,room=rooms(m)[S.room];const nm=($('#gname').value.trim()||'Alex').split(' ')[0];
+  $('#dimg').setAttribute('style',bgi(m.i,m.g));
+  $('#dsum').textContent=`${nm}, you're staying at ${s.n}, ${room[0].toLowerCase()==='best available room'?'':room[0]+', '}${rLong(S.sci,S.sn)} (${nn(S.sn)}). About ${usd(room[1]*S.sn)} before taxes (est.).`;
+  $('#dref').textContent=S.ref;
+  $('#dtl').innerHTML=[`Inspired by “${esc(m.t)}” · ${esc(m.c)}`,`You asked to feel: ${esc(hearsLine(S.intent).replace(/^Mostly /,'').replace(/\.$/,''))}`,S.shared?`${esc(S.partner)} confirmed the dates`:'Dates confirmed',`Booked ${esc(s.n)}`,'After the trip: log your own moments, and they inspire the next traveler'].map(x=>`<li>${x}</li>`).join('');
+  $('#dearn').innerHTML=`<b>${esc(m.c)}</b> earns from this booking because their moment inspired it. That's the Trepic loop: real stories lead to bookings, and creators share in the value.`;}
+const restart=()=>{clearTimeout(tT);mbSel=[];ghostStop();$('#pp').hidden=true;$('#rv').hidden=true;fresh();$('#q').value='';$('#hq').value='';$$('#chips .chip').forEach(b=>b.setAttribute('aria-pressed','false'));$('#note').textContent='';clearTimeout(shT);rt.forEach(clearTimeout);go('welcome',false)};
+$('#restart').addEventListener('click',restart);$('#restart2').addEventListener('click',restart);
+
+
+/* ---------- The Route: the journey as a path ---------- */
+const STOPS=[['welcome','Inspired'],['feel','Feel'],['fix','Frame'],['read','Tria reads'],['results','Choose'],['moment','Proof'],['stay','Stay'],['pay','Confirm'],['done','Go']];
+const RT={};
+function curve(P){let d=`M${P[0][0]},${P[0][1]}`;for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];d+=` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}return d}
+function routeSVG(el,mode,cur){const N=STOPS.length;let W,H,P;
+  if(mode==='h'){W=Math.max(320,el.clientWidth);H=86;const pad=26;P=STOPS.map((_,i)=>[pad+i*(W-2*pad)/(N-1),34+9*Math.sin(i*1.25)])}
+  else if(mode==='v'){W=Math.max(200,el.clientWidth);H=N*46;P=STOPS.map((_,i)=>[18+8*Math.sin(i*1.25),16+i*46])}
+  else{W=Math.max(240,el.clientWidth);H=30;const pad=12;P=STOPS.map((_,i)=>[pad+i*(W-2*pad)/(N-1),15+4*Math.sin(i*1.25)])}
+  const key=el.id,prev=RT[key]||{cur:-1};const big=mode!=='m';
+  let h=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path class="rt-base" d="${curve(P)}"/>`;
+  if(cur>0)h+=`<path class="rt-ink" d="${curve(P.slice(0,cur+1))}"/>`;
+  P.forEach((p,i)=>{const last=i===N-1;
+    if(i<cur||(i===0)){const pop=i===cur-1&&prev.cur===cur-1&&!reduce?' pop':'';h+=`<g class="rt-stamp${pop}"><circle cx="${p[0]}" cy="${p[1]}" r="${big?10:6.5}"/><circle class="in" cx="${p[0]}" cy="${p[1]}" r="${big?6.5:4}"/>${big?`<path d="M${p[0]-3},${p[1]} l2.2,2.3 l4,-4.4"/>`:''}</g>`}
+    else if(last)h+=`<g class="rt-flag${i===cur?' on':''}"><path d="M${p[0]-1},${p[1]+(big?9:5)} L${p[0]-1},${p[1]-(big?10:6)} L${p[0]+(big?9:6)},${p[1]-(big?6:3.5)} L${p[0]-1},${p[1]-(big?2:1)}"/></g>`;
+    else if(i!==cur)h+=`<circle class="rt-dot" cx="${p[0]}" cy="${p[1]}" r="${big?3.2:2.4}"/>`;
+    if(big){const lc=i===cur?'cur':(i<cur||i===0?'done':'');if(mode==='h')h+=`<text class="rt-lab ${lc}" x="${p[0]}" y="${p[1]+(i%2?-17:26)}" text-anchor="middle">${STOPS[i][1]}</text>`;else h+=`<text class="rt-lab ${lc}" x="${p[0]+20}" y="${p[1]+4}">${STOPS[i][1]}</text>`}});
+  const pc=P[cur],pp=P[prev.cur>=0?prev.cur:cur];
+  h+=`<g class="rt-mark" style="transform:translate(${pp[0]}px,${pp[1]}px)"><circle class="halo" r="${big?16:10}"/><circle class="body" r="${big?9:6}"/><path class="needle" d="M0,${big?-6.5:-4.2} L${big?2.4:1.6},0 L0,${big?6.5:4.2} L${big?-2.4:-1.6},0 Z" transform="rotate(35)"/></g></svg>`;
+  el.innerHTML=h;
+  const ink=el.querySelector('.rt-ink');if(ink){const L=ink.getTotalLength();const pl=prev.len&&prev.len<L&&!reduce?prev.len:L;ink.style.strokeDasharray=L;ink.style.strokeDashoffset=L-pl;requestAnimationFrame(()=>requestAnimationFrame(()=>{ink.style.strokeDashoffset=0}));RT[key]={cur,len:L}}else RT[key]={cur,len:0};
+  const mk=el.querySelector('.rt-mark');requestAnimationFrame(()=>requestAnimationFrame(()=>{mk.style.transform=`translate(${pc[0]}px,${pc[1]}px)`}));
+}
+function routeDraw(){const cur=Math.max(0,STOPS.findIndex(x=>x[0]===S.screen));const desk=$('#app').classList.contains('desk');
+  const r=$('#route');if(r.offsetParent)routeSVG(r,desk?'h':'v',cur);
+  const m=$('#rmini');if(m.offsetParent){routeSVG(m,'m',cur);m.insertAdjacentHTML('beforeend',`<div class="rmt"><span>Stop ${cur+1} of ${STOPS.length}</span><b>${STOPS[cur][1]}</b></div>`)}
+  const left=STOPS.length-1-cur;$('#rcount').innerHTML=cur===STOPS.length-1?'<b>You made it.</b> Every stop stamped.':`Stop <b>${cur+1} of ${STOPS.length}</b> · ${STOPS[cur][1]} · ${left} to go`}
+let rdT;addEventListener('resize',()=>{clearTimeout(rdT);rdT=setTimeout(()=>{if(innerWidth<760&&$('#app').classList.contains('desk'))setDev('phone');Object.keys(RT).forEach(k=>delete RT[k]);routeDraw()},150)});
+
+/* ---------- behind the scenes (for investors) ---------- */
+function side(){const s=S.screen;const W={
+ welcome:['Behind the scenes','The investor is the traveler now. Everything that follows runs on real Trepic data: 12 creator moments from the closed beta, and the real stay behind each one with Trepic\'s live rate, rating and cancellation policy for 14–17 Jan 2027.',''],
+ feel:['Start with a feeling','<span class="big">59%</span><br>of travelers have no destination in mind when they decide to travel. So the first question isn\'t “where?”. As they type, Tria shows what it understood and a real moment that matches, live.','Expedia Group &amp; Luth Research, 2023 · Ring layout follows Russell\'s circumplex model of affect (1980)'],
+ fix:['Gates before dreams','People rule trips out on cost and dates; they don\'t dream about them. Those who start unsure about cost book <b style="color:#fff">52%</b> of the time vs <b style="color:#fff">75%</b>. So Tria asks what\'s fixed, then never shows what\'s out of reach. The calendar takes any dates and colours each day by typical price (Hopper-style), with a nudge when shifting a day or two saves money; “flexible” lets Tria find the best-value dates per place. Prices here are estimates modelled on Trepic rates.','YouGov, The travel decision journey 2027'],
+ read:['What Tria is doing','A language model turns the sentence into a blend of eight feelings. A vision-language model has already read each creator photo. Every match must be supported by the photo or the creator\'s words.','In this prototype the photo readings were prepared in advance; in the product they run when a moment is posted.'],
+ results:['Three, not thirty','Ranked by how strongly each moment carries the whole feeling, after your limits. Every option shows the honest total and its trade-offs: refund policy, few reviews, distance.',`Feel fit = how much of what you asked for this moment carries. Top fit right now: ${S.opts[0]?S.opts[0].f+'%':'–'}.`],
+ moment:['Proof from a real person','The reason to trust it is a traveler who was there, in their own words, not an ad. Tria also says what the moment has less of.',''],
+ stay:['Coordination closes bookings','The final trigger to book is confirmed dates (28%) or the other people being ready (15%), more than cost (12%). One tap asks your travel partner.','YouGov, The travel decision journey 2027'],
+ pay:['You decide, not the AI','<span class="big">66%</span><br>wouldn\'t trust an AI assistant to book for them. Tria suggests; the traveler confirms, with the total and the cancellation policy in plain view.','Expedia Group, The AI Trust Gap, Apr 2026'],
+ done:['The Trepic loop','The creator whose moment inspired the trip earns from the booking. The booking teaches the Feel Engine which feelings convert. More creators, better matches, more bookings.','']}[s];
+ $('#why').innerHTML=`<div class="k">BEHIND THE SCENES</div><h3>${W[0]}</h3><p>${W[1]}</p>${W[2]?`<p class="src">${W[2]}</p>`:''}`}
+
+/* ---------- presenter notes ---------- */
+const NOTES={concept:['The idea','Walk the plates top to bottom: the shift (59%, 81%, 76%), the problem (303 minutes, 141 pages), how people decide (gate, fit, confidence, commit), the six rules, why it\'s different, why Trepic wins. Then click “Try it as a traveler”.'],
+welcome:['Hand it over','Give the investor the mouse. Say: you\'re planning your next trip, but you don\'t know where yet.'],
+feel:['The Feeling Horizon','Let them type. As they type, Tria underlines the feeling words, the ring glows, and the photo behind them changes to a real creator moment that matches. If they freeze, tap “Pick a picture”: three quick this-or-that choices. Then “That\'s how I want to feel” shows the reveal. Fallback: “Classic view” bottom right.'],
+fix:['What\'s fixed','Point out: budget and dates are gates, not wishes. Pick any check-in and check-out: green days are cheaper, terracotta pricier. Show the “Use these dates” nudge, or flip “My dates are flexible” and pick a trip length. “With family” hides adults-only stays.'],
+read:['Reading','Narrate the steps. Mention the prepared photo readings honestly if asked.'],
+results:['Three options','Hover for motion. Point to the honest flags. Tap a nudge (“Calmer”) to show it re-ranks.'],
+moment:['Proof','Read the creator\'s quote aloud. Point to “Less of”.'],
+stay:['The stay','The calendar shows this stay\'s estimated price for every night; striped days are weekends Trepic showed as full. Try a range across a full day to show the guard. Rating is real from Trepic. On Azulik (Kimi\'s own moment) there are real room types. Tap “Ask them” to show coordination.'],
+pay:['Confirm','Stress: AI never books alone. Demo mode, nothing charged.'],
+done:['Close','The creator earns. That\'s the flywheel. Then: questions.']};
+function note(){const v=$('#app').classList.contains('on')?S.screen:'concept';const n=NOTES[v];if(!n)return;$('#nh').textContent=n[0];$('#nb').innerHTML=`<p>${esc(n[1])}</p>`}
+const tog=()=>$('#notes').classList.toggle('on');
+$('#nbtn').addEventListener('click',tog);
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='n'||e.key==='N')tog();if(e.key==='Escape')$('#smodal').classList.remove('on')});
+
+/* device toggle */
+function setDev(d){if(typeof ppClose==='function'&&!$('#pp').hidden)ppClose();$('#app').classList.toggle('desk',d==='desk');Object.keys(RT).forEach(k=>delete RT[k]);setTimeout(routeDraw,0);if(typeof calDraw==='function'&&S){if(S.screen==='fix')calDraw('fix');if(S.screen==='stay'&&S.sel!=null)calDraw('stay')}$$('#dev button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dev===d));try{localStorage.setItem('trepicDev',d)}catch(e){}}
+$$('#dev button').forEach(b=>b.addEventListener('click',()=>{setDev(b.dataset.dev);if(S.screen==='results')rResults()}));
+{let d=null;try{d=localStorage.getItem('trepicDev')}catch(e){}setDev(innerWidth<760?'phone':(d||'desk'))}
+route();go('welcome',false);
+setTimeout(()=>{window.__pre=[];M.forEach(m=>[m.i,m.s.i,...(m.s.gal||[])].forEach(u=>{const im=new Image();im.src=u;window.__pre.push(im)}))},1200);
+}
+</script>
+</body>
+</html>
