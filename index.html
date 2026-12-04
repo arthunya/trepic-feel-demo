@@ -1307,18 +1307,20 @@ const PH={escape:'space away from everyday life',challenge:'something that reall
 const EMO=[[/\b(quiet|calm|peace\w*|still\w*|serene|silence|tranquil)\b|สงบ|เงียบ/i,'Serenity'],[/\b(slow\w*|unhurried|no rush|nowhere to be)\b|ช้า/i,'Unhurried'],[/\b(breathe|rest|recharge\w*|restore\w*|heal\w*|recover\w*|reset)\b|burn(t|ed)? ?out|พักผ่อน/i,'Restored'],[/\b(cozy|cosy|warm)\b/i,'Cozy'],[/\b(romantic|romance|love|honeymoon|anniversary)\b|two of us|โรแมนติก/i,'Romance'],[/\b(together|family|friends|reunion)\b|ครอบครัว/i,'Togetherness'],[/\b(alive|adrenaline|thrill\w*|rush)\b|ตื่นเต้น/i,'Aliveness'],[/\b(proud|achieve\w*|summit|finish)\b/i,'Pride'],[/\b(free|freedom|carefree)\b|อิสระ/i,'Freedom'],[/\b(fun|laugh\w*|play\w*)\b|สนุก/i,'Playful'],[/\b(happy|joy\w*|celebrat\w*)\b|มีความสุข/i,'Joy'],[/\b(magic\w*|fairy\w*|enchant\w*)\b/i,'Enchantment'],[/\b(awe|small|huge|vast|epic|breathtaking|majestic)\b|ยิ่งใหญ่/i,'Awe'],[/\b(ancient|history|historic|another world|another era)\b/i,'Transported'],[/\b(reflect\w*|think|journal\w*|myself|purpose)\b/i,'Reflection'],[/\b(inspir\w*|creative|new|ideas?)\b|แรงบันดาลใจ/i,'Inspiration'],[/\b(curious|learn\w*|explore)\b/i,'Curiosity'],[/\b(spiritual|sacred|soul\w*)\b/i,'Spirituality']];
 const EMOD={challenge:'Aliveness',meaning:'Reflection',connection:'Togetherness',wonder:'Awe',newb:'Inspiration',healing:'Restored',joy:'Joy'};
 function feelings(I){const out=[];EMO.forEach(([re,w])=>{if(re.test(S.text)&&!out.includes(w))out.push(w)});top(I,3).forEach(d=>{const w=EMOD[d];if(w&&I[d]>=.35&&!out.includes(w))out.push(w)});return out.slice(0,3)}
+// analytics: which feelings people ask for. Raw text is NOT sent unless CAPTURE_TEXT is true (it may hold personal details).
+// feeling_revealed = every time Tria shows its reading; feeling_confirmed = the person tapped "That's me" (their final answer).
+function feelEvent(name){try{if(!window.posthog)return;const I=norm(parse(S.text));if(!I)return;const tp=top(I,3).filter(d=>I[d]>=.35);posthog.capture(name,{primary_motivation:NAME[tp[0]]||null,motivations:tp.map(d=>NAME[d]),emotions:feelings(I),tapped:[...S.picked].map(d=>NAME[d]),photos_picked:S.pvn||0,typed:!!S.text,text_chars:(S.text||'').length,text:CAPTURE_TEXT?S.text:undefined})}catch(e){}}
 function reveal(){const I=norm(parse(S.text));if(!I)return;ghostStop();
   const H=hits(S.text);
   $('#rvw').innerHTML=H.length?('I heard: '+H.map(h=>'<b>“'+esc(h[0])+'”</b>').join(' · ')+(S.pvn?` and ${S.pvn} photo${S.pvn>1?'s':''}`:'')):(S.pvn?`I looked at the ${S.pvn} photo${S.pvn>1?'s':''} you picked`:'I heard the feelings you tapped');
   $('#rvt').textContent=hearsLine(I);
   $('#rvMot').innerHTML=top(I,3).filter(d=>I[d]>=.35).map((d,k)=>`<span class="${k?'':'p'}" style="animation-delay:${.2+k*.12}s">${ALAB[d]}</span>`).join('');
   const F=feelings(I);
-  // analytics: which feelings people ask for. Raw text is NOT sent unless CAPTURE_TEXT is set to true (it may hold personal details).
-  try{if(window.posthog){const tp=top(I,3).filter(d=>I[d]>=.35);posthog.capture('feeling_revealed',{primary_motivation:NAME[tp[0]]||null,motivations:tp.map(d=>NAME[d]),emotions:F,tapped:[...S.picked].map(d=>NAME[d]),photos_picked:S.pvn||0,typed:!!S.text,text_chars:(S.text||'').length,text:CAPTURE_TEXT?S.text:undefined})}}catch(e){}
+  feelEvent('feeling_revealed');
   $('#rvFeelRow').hidden=!F.length;$('#rvFeel').innerHTML=F.map((w,k)=>`<span style="animation-delay:${.45+k*.12}s">${w}</span>`).join('');
   rvScene();$('#rv').hidden=false;$('#rv').scrollTop=0;$('#hz').scrollIntoView({block:'center',behavior:'auto'});setTimeout(()=>$('#rvOk').focus({preventScroll:true}),60)}
 $('#hgo').addEventListener('click',()=>{if(hasFeeling())reveal()});
-$('#rvOk').addEventListener('click',()=>{$('#rv').hidden=true;go('read')});
+$('#rvOk').addEventListener('click',()=>{feelEvent('feeling_confirmed');$('#rv').hidden=true;go('read')});
 $('#rvNo').addEventListener('click',()=>{$('#rv').hidden=true;$('#hhint').textContent='Add or change a few words, or tap a feeling on the ring. Tria listens again.';$('#hq').focus()});
 document.addEventListener('keydown',e=>{if(S.screen!=='feel')return;if(!$('#pp').hidden){if(/^[1-9]$/.test(e.key)){const c=$$('#ppg .ppc')[+e.key-1];if(c)mbToggle(+c.dataset.k)}if(e.key==='Escape')ppClose()}else if(!$('#rv').hidden&&e.key==='Escape'){$('#rv').hidden=true;$('#hq').focus()}});
 
