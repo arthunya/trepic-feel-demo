@@ -501,12 +501,106 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 #app.desk .sheet{max-width:440px;border-radius:12px}
 @media(max-width:900px){#app.desk .stagebox{grid-template-columns:1fr;grid-template-areas:"steps" "frame"}#app.desk #why{display:none}#app.desk .cr,#app.desk .cm,#app.desk .cs,#app.desk .cp,#app.desk .cd{grid-template-columns:1fr}#app.desk #opts{grid-template-columns:1fr}#app.desk .cr .ca,#app.desk .cm .hero-img,#app.desk .sumcard{position:static}#app.desk [data-s=fix] .seg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.devbar{display:none}}
+/* ===== v2: logo, sound, scene, stories ===== */
+.mark{display:flex;align-items:center;letter-spacing:0}
+.mark img{display:block;height:24px;width:auto}
+.ph-top .wm{display:flex;align-items:center;letter-spacing:0}
+.ph-top .wm img{display:block;height:20px;width:auto}
+.sndb{display:none;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--mute);border-radius:99px;font-size:12.5px;padding:5px 12px;min-height:32px;margin-left:12px}
+.sndb i{font-style:normal;color:var(--gold)}
+.sndb[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#fffaf0}
+#app.desk .sndb{display:inline-flex}
+/* Tria hears: scene + moments */
+#app.desk .rv{overflow-y:auto;place-items:start center;padding:40px 40px 0;background:radial-gradient(80% 70% at 50% 30%,#1c1711,#0b0907)}
+#app.desk .rv .hacts{position:sticky;bottom:0;z-index:2;margin:18px -40px 0;padding:16px 40px 22px;background:linear-gradient(180deg,rgba(10,8,6,0),rgba(10,8,6,.96) 40%)}
+#app.desk #scWhen{grid-template-columns:repeat(4,minmax(0,1fr))}
+#app.desk .rvin{max-width:1040px;width:100%}
+.rvx{text-align:left;margin-top:22px;border-top:1px solid rgba(215,181,122,.25);padding-top:6px}
+.rvk{font-size:12px;letter-spacing:.06em;color:var(--gold2);font-weight:500;margin:16px 0 8px}
+.rvk span{color:rgba(255,255,255,.6);font-weight:300;letter-spacing:0;margin-left:6px}
+.scg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#app.desk .scg{grid-template-columns:repeat(4,minmax(0,1fr))}
+#app.desk .scg.sm{grid-template-columns:repeat(5,minmax(0,1fr))}
+.scc{position:relative;border:0;padding:0;border-radius:8px;overflow:hidden;aspect-ratio:16/10;background:#2a241d;color:#fff;text-align:left;transition:box-shadow .25s,transform .25s}
+.scg.sm .scc{aspect-ratio:16/9}
+.scc div{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 4s ease}
+.scc:hover div,.scc:focus-visible div{transform:scale(1.08)}
+.scc span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.78));font-size:14px}
+.scg.sm .scc span{font-size:13px}
+.scc[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold2);transform:scale(.98)}
+.scc[aria-pressed=true] span:after{content:" ✓";color:var(--gold2)}
+.rvrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}
+.rvref{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;padding:6px 14px;font-size:13px;min-height:36px}
+.rvref:hover{background:rgba(255,255,255,.1)}
+.rvref[hidden]{display:none}
+.rvsum{font-size:13px;color:rgba(255,255,255,.7);flex:1}
+#rvMore[hidden]{display:none}
+.mtiles{display:grid;grid-template-columns:1fr;gap:10px}
+#app.desk .mtiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mtile{border:0;padding:0;background:rgba(255,255,255,.06);border-radius:8px;overflow:hidden;color:#fff;text-align:left}
+.mtile .pic,.opt .pic,.mpic{position:relative;overflow:hidden;background:#3a3127}
+.mtile .pic{aspect-ratio:16/10}
+.mtile .pic>div,.mpic>div{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 6s ease}
+.mtile:hover .pic>div{transform:scale(1.1)}
+.pic video,.mpic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.playing video{opacity:1}
+.tg{position:absolute;left:10px;bottom:10px;font-size:11px;letter-spacing:.04em;background:rgba(10,8,6,.55);color:#fff;padding:2px 9px;border-radius:99px;z-index:1}
+.mtile .fit{position:absolute;top:10px;right:10px;background:var(--gold);color:#fff;font-size:12px;padding:3px 9px;border-radius:99px;z-index:1}
+.mtile .bd{padding:10px 12px 12px}
+.mtile .t{font:400 18px/1.15 "Cormorant Garamond",serif}
+.mtile .t i,.tli b i,.opt .mm i{font-style:normal;color:var(--gold2);font-family:Jost,sans-serif;font-size:12px;margin-right:4px}
+.mtile .who{font-size:12.5px;color:rgba(255,255,255,.65);margin-top:3px}
+/* results: stories */
+.labn{font-weight:300;letter-spacing:0;color:var(--mute)}
+.opt .mm{font-size:13.5px;margin-top:10px;padding:8px 10px;background:var(--paper);border-radius:4px}
+.opt .mm small{display:block;font-size:10.5px;letter-spacing:.06em;color:var(--gold);font-weight:500;margin-bottom:2px}
+.opt .cta{font-size:13.5px;color:var(--gold);margin-top:10px}
+#app.desk #opts .opt .cta{margin-top:auto;padding-top:10px}
+.opt .tg{opacity:1}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#app.desk .more{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mini{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px;text-align:left}
+.mini div{width:72px;height:56px;border-radius:4px;background-size:cover;background-position:center}
+.mini b{display:block;font:400 16px/1.15 "Cormorant Garamond",serif}
+.mini small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.mini:hover{border-color:var(--gold)}
+#morelab[hidden]{display:none}
+/* story page */
+.sthero{position:relative;margin:-20px -18px 0;height:300px;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
+.sthero .kbi{position:absolute;inset:0;background-size:cover;background-position:center;animation:kb 14s ease-in-out infinite alternate}
+.sthero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.1),rgba(10,8,6,.82))}
+.sthd{position:relative;z-index:1;padding:18px}
+.stk{font-size:11.5px;letter-spacing:.08em;color:var(--gold2)}
+.sthd h2{color:#fff;margin-top:6px}
+.sthd p{margin:8px 0 0;max-width:720px;color:rgba(255,255,255,.88)}
+.stlink{display:inline-block;margin-top:10px;font-size:13.5px;color:var(--gold2);text-underline-offset:4px}
+.stlink[hidden]{display:none}
+#app.desk .sthero{margin:-36px clamp(-56px,-4vw,-28px) 26px;height:min(440px,52vh)}
+#app.desk .sthd{padding:40px 56px}
+#app.desk .sthd h2{font-size:clamp(44px,4.4vw,64px)}
+#app.desk .sthd p{font-size:18px}
+.tline{display:grid;gap:8px}
+.tli{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:start;border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px;text-align:left;transition:border-color .2s,background .2s}
+.tli .th{position:relative;width:92px;height:72px;border-radius:4px;background-size:cover;background-position:center}
+.tli .th .tg{left:5px;bottom:5px;font-size:10px;padding:1px 6px}
+.tli b{display:block;font-weight:500;font-size:14.5px;line-height:1.25}
+.tli span{display:block;font-size:12px;color:var(--mute)}
+.tli em{display:inline-block;font-style:normal;font-size:11px;color:#fff;background:var(--gold);border-radius:99px;padding:1px 8px;margin-top:4px}
+.tli q{display:block;font:italic 300 15px/1.3 "Cormorant Garamond",serif;color:var(--ink);margin-top:4px}
+.tli.on{border-color:var(--gold);background:#fffaf0;box-shadow:inset 0 0 0 1px var(--gold)}
+.tli:hover{border-color:var(--gold)}
+.mpic{aspect-ratio:16/10;border-radius:8px}
+#app.desk .cm{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+#app.desk .cm .ca{position:sticky;top:130px;max-height:calc(100vh - 150px);overflow-y:auto;padding-right:4px}
+#toStayExt[hidden],#toStay[hidden]{display:none}
+#app.desk .sticky .btn.line{width:auto}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html,.scr{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="top">
-  <a class="mark" href="#concept">TREPIC</a>
+  <a class="mark" href="#concept" aria-label="Trepic, back to the idea"><img src="assets/trepic-wordmark.png" alt="Trepic" width="154" height="24"></a>
   <nav class="tabs" aria-label="Views"><a href="#concept" id="tab-concept">The idea</a><a href="#app" id="tab-app">Try it as a traveler</a></nav>
 </header>
 
@@ -516,7 +610,7 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
     <div class="bg" id="cbg"></div>
     <div class="in">
       <h1>Travel that starts with <em>a feeling.</em></h1>
-      <p class="lede">Trepic Feel Engine: tell us how you want your next trip to feel. Trepic finds three real moments from creators who have been there, explains why each fits, and lets you book the stay behind it.</p>
+      <p class="lede">Trepic Feel Engine: tell us how you want your next trip to feel. Trepic finds three real stories from creators who have been there, shows the moment that fits, explains why, and lets you book the stay behind it.</p>
       <div class="go"><a class="btn" href="#app">Try it as a traveler →</a><a class="btn line" style="border-color:rgba(255,255,255,.6);color:#fff" href="#c-shift">Why now</a></div>
     </div>
     <div class="credit" id="ccredit"></div>
@@ -550,15 +644,15 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
   <section class="plate paper" id="c-journey">
     <div class="in">
       <div class="pno">iii. How people actually decide</div>
-      <h2>A feeling opens the door. <em>Cost, dates and people</em> close the deal.</h2>
+      <h2>A feeling opens the door. <em>A real story</em> makes you want to go.</h2>
       <div class="journey">
-        <div><span class="k">GATE</span><b>Can I?</b><p>Cost, dates, time off. Used to rule things out, not to dream.</p></div>
-        <div class="hi"><span class="k">FIT</span><b>Will it feel right?</b><p>The mood, the kind of experience, the season. This is where Trepic starts.</p></div>
-        <div><span class="k">CONFIDENCE</span><b>Can I trust it?</b><p>A real person who went, honest trade-offs, flexible cancellation.</p></div>
-        <div><span class="k">COMMIT</span><b>Are we all in?</b><p>Dates confirmed, the people you travel with ready.</p></div>
+        <div class="hi"><span class="k">FEEL</span><b>Why go?</b><p>Escape, wonder, connection, a new beginning. This is where Trepic starts.</p></div>
+        <div class="hi"><span class="k">SCENE</span><b>Where does it feel like that?</b><p>Sea or mountains, sunrise or after dark. Same feeling, different places.</p></div>
+        <div><span class="k">CONFIDENCE</span><b>Can I trust it?</b><p>A real person who went, in their own words, with the moment that matched.</p></div>
+        <div><span class="k">COMMIT</span><b>Can we make it happen?</b><p>Cost, dates and the people you travel with. Later, when you're ready, not before.</p></div>
       </div>
       <div class="callout">
-        <div><b>52% vs 75%</b>People who start out unsure about cost book far less often. So Trepic shows the honest total up front.<br><span class="small">YouGov, The travel decision journey 2027 (fieldwork Aug–Sep 2026)</span></div>
+        <div><b>52% vs 75%</b>People who start out unsure about cost book far less often. So when you reach the stay, Trepic shows the honest total and the cancellation policy.<br><span class="small">YouGov, The travel decision journey 2027 (fieldwork Aug–Sep 2026)</span></div>
         <div><b>28% · 15% · 12%</b>The final trigger to book: confirmed dates, other people being ready, then cost. So Trepic makes it easy to agree with your travel partner.<br><span class="small">YouGov, The travel decision journey 2027</span></div>
       </div>
     </div>
@@ -569,11 +663,11 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
       <div class="pno">iv. What we built from this</div>
       <h2>Six rules behind <em>the Feel Engine.</em></h2>
       <div class="prin">
-        <div><b>Start with a feeling</b><span>Say it like you would to a friend. Tria turns it into a blend of the eight feelings Trepic already uses.</span><small>Booking.com 2027: 81%</small></div>
-        <div><b>Ask what's fixed</b><span>Who's coming, the budget, the dates. Gates go first, so nothing shown is out of reach.</span><small>YouGov 2027: cost and dates gate the trip</small></div>
-        <div><b>Three, not thirty</b><span>Three ranked options. Fewer choices, easier decisions.</span><small>Choice-overload research, Iyengar &amp; Lepper (2000)</small></div>
+        <div><b>Start with a feeling</b><span>Say it like you would to a friend. Tria turns it into a blend of eight travel motivations, from Escape to Joy.</span><small>Booking.com 2027: 81%</small></div>
+        <div><b>Refine the scene</b><span>Same feeling, different places: sea or mountains, sunrise or after dark. Optional, and it only re-ranks.</span><small>Push–pull motivation, Dann (1977), Crompton (1979)</small></div>
+        <div><b>Three stories, not thirty results</b><span>Three ranked creator stories, each with the moment that matched. Fewer choices, easier decisions.</span><small>Choice-overload research, Iyengar &amp; Lepper (2000)</small></div>
         <div><b>Proof from a real person</b><span>Every option is a creator's real moment, in their words. No invented details.</span><small>Trepic's creator rule</small></div>
-        <div><b>Honest cost and trade-offs</b><span>Total for the stay, refund policy, few reviews, distance. Said plainly.</span><small>YouGov 2027: 52% vs 75%</small></div>
+        <div><b>Honest cost, when it matters</b><span>Inspiration first. At the stay: the total, refund policy, few reviews, distance. Said plainly.</span><small>YouGov 2027: 52% vs 75%</small></div>
         <div><b>You decide, AI never books alone</b><span>Tria suggests. The traveler, and their partner, confirm.</span><small>Expedia 2026: 66% won't let AI book for them</small></div>
       </div>
     </div>
@@ -585,9 +679,9 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
       <h2>Not a mood filter. <em>A match you can trust.</em></h2>
       <div class="vs">
         <div><h3>Typical travel search</h3><ul><li>Starts from a place name or a price</li><li>Mood, if any, is a single tag</li><li>Hundreds of results, no reason given</li><li>Hotel photos from the hotel</li><li>Stops at the room</li></ul></div>
-        <div class="us"><h3>Trepic Feel Engine</h3><ul><li>Starts from how you want to feel, in your words</li><li>Blends feelings, then applies your real limits</li><li>Three options, each with a fit score and a reason</li><li>Proof from a creator who was there</li><li>Book the stay behind the moment; the creator earns</li></ul></div>
+        <div class="us"><h3>Trepic Feel Engine</h3><ul><li>Starts from how you want to feel, in your words</li><li>Blends motivations, then the scene you picture</li><li>Three creator stories, each with a fit score and a reason</li><li>Proof from a creator who was there</li><li>Book the stay behind the moment; the creator earns</li></ul></div>
       </div>
-      <p class="small" style="margin-top:16px">Already live in the Trepic beta: Tria turns a sentence into feeling tags. The Feel Engine is the next layer: it ranks, explains, applies your limits and leads to the booking.</p>
+      <p class="small" style="margin-top:16px">Already live in the Trepic beta: Tria turns a sentence into feeling tags. The Feel Engine is the next layer: it ranks whole stories, explains, and leads to the stay behind the moment.</p>
     </div>
   </section>
 
@@ -604,7 +698,7 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
       </div>
       <div class="road">
         <div class="stage"><small>Stage 1 · live in the beta</small><h3>Feelings as tags</h3><p>Tria turns a sentence into feeling tags and returns stories and stays.</p></div>
-        <div class="stage now"><small>Stage 2 · this prototype</small><h3>Feel fit to booking</h3><p>Ranks by the whole feeling, applies real limits, explains, and books the stay behind the moment.</p></div>
+        <div class="stage now"><small>Stage 2 · this prototype</small><h3>Feel fit to booking</h3><p>Ranks whole creator stories by the feeling and the scene, explains, and leads to the stay behind the moment.</p></div>
         <div class="stage"><small>Stage 3 · next</small><h3>A personal feel profile</h3><p>Learns from saves and bookings, adds video moments, tested with real users first.</p></div>
       </div>
       <p class="small" style="margin-top:12px">Stage timing to be confirmed. Open question we will test first: there is little public research on the words people use to describe a travel feeling.</p>
@@ -633,7 +727,7 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
     </div>
 
     <div class="phone" id="phone">
-      <div class="ph-top"><button class="back" id="back" aria-label="Back" hidden>‹</button><span class="wm">TREPIC</span><span class="webnav" aria-hidden="true"><span class="on">Explore</span><span>Following</span><span>Saved</span><span>Alerts</span><span class="av">A</span></span><span class="sp" style="width:36px"></span></div>
+      <div class="ph-top"><button class="back" id="back" aria-label="Back" hidden>‹</button><span class="wm"><img src="assets/trepic-wordmark.png" alt="Trepic" width="128" height="20"></span><button type="button" class="sndb" id="sndb" aria-pressed="false"></button><span class="webnav" aria-hidden="true"><span class="on">Explore</span><span>Following</span><span>Saved</span><span>Alerts</span><span class="av">A</span></span><span class="sp" style="width:36px"></span></div>
       <div class="rmini" id="rmini" aria-hidden="true"></div>
       <div class="scr" id="scr">
 
@@ -681,6 +775,17 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
                 <h2 class="rvt" id="rvt"></h2>
                 <div class="rvw" id="rvw"></div>
                 <div class="rvb" id="rvb"></div>
+                <div class="rvx">
+                  <div class="rvk">WHERE DO YOU PICTURE IT? <span>Optional. The same feeling can live in many places.</span></div>
+                  <div class="scg" id="scWhere"></div>
+                  <div class="rvrow"><button type="button" class="rvref" id="rvRef" aria-expanded="false" aria-controls="rvMore">Refine the scene +</button><span class="rvsum" id="rvSum" aria-live="polite"></span><button type="button" class="rvref" id="rvSur" hidden>Surprise me</button></div>
+                  <div id="rvMore" hidden>
+                    <div class="rvk">WHEN?</div><div class="scg sm" id="scWhen"></div>
+                    <div class="rvk">ATMOSPHERE? <span>Up to two</span></div><div class="scg sm" id="scAtm"></div>
+                  </div>
+                  <div class="rvk">MOMENTS THAT ALREADY FEEL LIKE THIS</div>
+                  <div class="mtiles" id="rvTiles"></div>
+                </div>
                 <div class="hacts" style="justify-content:center"><button type="button" class="btn" id="rvOk">That's me →</button><button type="button" class="btn line" id="rvNo" style="color:#fff;border-color:rgba(255,255,255,.5)">Not quite</button></div>
               </div>
             </div>
@@ -727,19 +832,25 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
           <div class="bars" id="ibars"></div>
           <div id="relax"></div>
           </div><div class="cb">
-          <div class="lab" style="margin-top:18px">YOUR THREE</div>
+          <div class="lab" style="margin-top:18px">YOUR THREE <span class="labn">· creator stories, ranked by feel fit</span></div>
           <div id="opts"></div>
           <div class="lab">NOT QUITE? NUDGE IT</div>
           <div class="nudge" id="nudge"></div>
           <div class="note" id="note" aria-live="polite"></div>
+          <div class="lab" id="morelab">MORE THAT FIT</div>
+          <div class="more" id="more"></div>
           </div></div>
         </section>
 
         <section class="screen" data-s="moment">
+          <div class="sthero"><div class="kbi" id="mimg"></div><div class="sthd"><div class="stk" id="stk"></div><h2 id="stt"></h2><p id="sts"></p><a id="stlink" class="stlink" target="_blank" rel="noopener">Open the full story on Trepic ↗</a></div></div>
           <div class="cols cm"><div class="ca">
-          <div class="hero-img"><div class="kbi" id="mimg"></div><span class="live">MOTION PREVIEW</span></div>
+          <div class="lab">THE STORY · <span id="stn"></span></div>
+          <div class="tline" id="tline"></div>
           </div><div class="cb">
-          <div class="small" style="margin-top:14px" id="mwho"></div>
+          <div class="lab" id="mlab" style="margin-top:0">THE MOMENT THAT MATCHED YOU</div>
+          <div class="mpic" id="mpic"></div>
+          <div class="small" style="margin-top:12px" id="mwho"></div>
           <h2 id="mt" style="font-size:30px;margin-top:4px"></h2>
           <p class="quote" id="mq"></p>
           <div class="lab">WHY THIS MATCHES YOU</div>
@@ -748,7 +859,7 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
           <div class="bars" id="mbars"></div>
           <div class="lab">THE STAY BEHIND THIS MOMENT</div>
           <div id="mstay"></div>
-          <div class="sticky"><button class="btn wide" data-go="stay" type="button">See the stay</button></div>
+          <div class="sticky"><button class="btn wide" id="toStay" data-go="stay" type="button">See the stay</button><a class="btn line wide" id="toStayExt" target="_blank" rel="noopener" hidden>See this stay on Trepic ↗</a></div>
           </div></div>
         </section>
 
@@ -820,23 +931,26 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 {
 const SB='https://dmrsbltvzcianmciabsn.supabase.co/storage/v1/object/public/experience-media/';
 const CU='https://static.cupid.travel/hotels/';
-const D=['calm','awe','thrill','romance','freedom','wonder','restore','joy'];
-const NAME={calm:'Serene',awe:'Awestruck',thrill:'Exhilarated',romance:'Romantic',freedom:'Free',wonder:'Enchanted',restore:'Restored',joy:'Joyful'};
-// v order: calm, awe, thrill, romance, freedom, wonder, restore, joy
+// Kimi's seven travel motivations + Joy. The ring shows these words; Tria speaks in the feeling each one gives.
+const D=['escape','challenge','meaning','connection','wonder','newb','healing','joy'];
+const NAME={escape:'Escape',challenge:'Challenge',meaning:'Meaning',connection:'Connection',wonder:'Wonder',newb:'New Beginnings',healing:'Healing',joy:'Joy'};
+const ALAB={...NAME,healing:'Healing & Wellness'};
+const FEEL={escape:'Transported',challenge:'Alive',meaning:'Reflective',connection:'Connected',wonder:'Awestruck',newb:'Inspired',healing:'Restored',joy:'Joyful'};
+// v order: escape, challenge, meaning, connection, wonder, new beginnings, healing, joy
 // stay: n name, l location, r rating, rv reviews, p avg nightly USD, f free cancellation, i image, x extra honest note, adults adults-only
 const M=[
-{t:'Icebergs at Jökulsárlón at first light',c:'Lena Hoffman',p:'Jökulsárlón, Iceland',w:'Blue ice drifting out to sea, the lagoon like glass. Cross the road to Diamond Beach afterwards, where the icebergs wash up on black sand.',i:SB+'38b6e8a1-f772-41d3-afb6-05f549d9c91b/blog-113-1796090697443.jpg',v:[.9,.85,.05,.3,.3,.6,.5,.2],see:'mirror-still water, ice low on the horizon, pink and violet dawn light, nobody in frame',d:'A first-light walk at the glacier lagoon, then Diamond Beach across the road.',g:'#6d6a8a',s:{n:'Ekra Glacier Lagoon',l:'Gerdi, Iceland · 5.7 mi from the lagoon area',r:8.8,rv:721,p:302,f:false,i:CU+'214541591.jpg'}},
-{t:'Lighthouse sunset on the Ayrshire coast',c:'Lena Hoffman',p:'Turnberry, Scotland',w:'The lighthouse sits right on the links, with Ailsa Craig out in the firth. Walked the coast path at dusk and had the whole shoreline to myself.',i:SB+'38b6e8a1-f772-41d3-afb6-05f549d9c91b/blog-253-1796090696066.jpg',v:[.8,.5,.05,.6,.6,.3,.5,.2],see:'a wide dusk horizon, a band of orange over the sea, an empty headland',d:'A dusk walk on the coast path with the shoreline to yourself.',g:'#7a5a4a',s:{n:'Turnberry Apartment – Ailsa Gem',l:'Turnberry, UK · 0.3 mi from center',r:9.9,rv:18,p:341,f:true,i:CU+'575381752.jpg'}},
-{t:'Stillness at Amangiri',c:'Yuki Tanaka',p:'Canyon Point, Utah',w:"Concrete and sandstone, so quiet you can hear the wind move across the mesa. The pool wraps around a rock that's millions of years old.",i:SB+'959a420f-9635-4103-97e5-1f2f0315ba3b/blog-361-1796090689667.jpg',v:[.95,.8,.1,.4,.3,.5,.8,.1],see:'ancient sandstone rising out of a still turquoise pool, clean lines, nobody in frame',d:'Desert quiet, then Lower Antelope Canyon in the morning light.',g:'#9b8a76',s:{n:'Canyons Boutique Hotel',l:'Kanab, Utah',r:9.2,rv:490,p:91,f:true,i:CU+'297595397.jpg',x:'Amangiri itself had no rate in Trepic for these dates, so this is the nearest well-rated stay in Kanab, a drive away.'}},
-{t:'Home in the jungle',c:'Bea Albero',p:'Bali, Indonesia',w:'',i:SB+'d96ed1a8-cdc8-4395-8ad3-9feba1829be9/1795936626669-d239d9c6-db20-4561-ac2e-8647613f22ef.jpg',v:[.8,.2,0,.7,.3,.3,.9,.3],see:'a bath beside an open window, palms right outside, soft daylight',d:'A slow stay in a jungle resort near Ubud.',g:'#8a8f7a',s:{n:'The Kayon Jungle Resort',l:'Ubud, Indonesia · 5.9 mi from center',r:10,rv:746,p:455,f:true,i:CU+'163226397.jpg'}},
-{t:'Island Hopping in the Maldivian Sky',c:'Mini Me and We',p:'Maldives',w:'My daughter and I embarked on an unforgettable seaplane adventure, soaring above the breathtaking Maldivian atolls.',i:SB+'22f7ad4a-3e9c-4b89-b09c-cb1622f7088d/1791243665916.jpg',v:[.2,.9,.8,.2,.85,.6,.1,.7],see:'a seaplane window: red engine and propeller, atolls scattered across deep blue',d:'A seaplane hop between atolls.',g:'#2f6c96',s:{n:'Constance Halaveli',l:'Bathala, Maldives',r:9.8,rv:256,p:1486,f:true,i:CU+'33381457.jpg'}},
-{t:'A swim to cool off',c:'Bea Albero',p:'Ubud, Bali',w:'',i:SB+'d96ed1a8-cdc8-4395-8ad3-9feba1829be9/1795936631125-b6050273-a6de-48b3-a0e3-b54e9d50bf20.jpg',v:[.5,.3,.4,.2,.8,.4,.7,.8],see:'half underwater, a swimmer gliding through clear water, palms on the waterline',d:'Long afternoon swims in Ubud.',g:'#3b9bb0',s:{n:'Bambu Indah Resort',l:'Ubud, Indonesia · 1.7 mi from center',r:10,rv:204,p:367,f:false,i:CU+'ex_683ce2f0_z.jpg'}},
-{t:"Ronda's Ancient Rhythms and Stunning Heights",c:'Clarice',p:'Ronda, Spain',w:'',i:SB+'5ec77641-9d40-4b06-9576-a258769ad889/1795366434260-0ae8d75e-8e65-472d-8151-f548c0a7f00d.jpg',v:[.3,.95,.6,.5,.4,.8,.2,.3],see:'a stone bridge spanning a deep gorge, sheer cliffs, a town built on the edge',d:'Seven stops through an old town on a cliff.',g:'#9a7a52',s:{n:'La Marabulla',l:'Ronda, Spain · 1.5 mi from center',r:10,rv:29,p:297,f:true,i:CU+'503397009.jpg'}},
-{t:"Immersed in nature's embrace, a sanctuary found.",c:'Kimberli',p:'Azulik, Tulum',w:"Immersed in nature's embrace, a sanctuary found.",i:SB+'dcb4c7b0-c4f1-45ec-af18-ab2ea5d11401/1778080357768.jpg',v:[.7,.6,.05,.6,.2,.95,.7,.3],see:'woven wood and vine architecture, curved organic forms, filtered daylight',d:'A stay inside hand-built treehouse architecture by the sea.',g:'#8a6a48',s:{n:'Azulik – Adults Only',l:'Tulum, Mexico',r:8.6,rv:610,p:505,f:false,i:CU+'528524443.jpg',adults:true,gal:[CU+'357276682.jpg',CU+'400789647.jpg'],rooms:[['Villa (Jungle Villa)',505],['Villa (Mayan Villa)',525],['Villa (Aztec Villa)',556],['Villa with Terrace',665],['Villa (Sea Villa)',688],['Villa with outdoor tub',731],['Villa (Sky Villa)',867]]}},
-{t:'Mornings in Ubud',c:'Bea Albero',p:'Ubud, Bali',w:'',i:SB+'d96ed1a8-cdc8-4395-8ad3-9feba1829be9/1795936630157-0e677296-e62b-4d3f-b245-4456cec78615.jpg',v:[.8,.5,.05,.3,.4,.4,.9,.5],see:'sun flaring through palms, a green field, a mountain in morning haze',d:'Slow mornings in Ubud.',g:'#6f8a5a',s:{n:'Abipraya Ubud',l:'Ubud, Indonesia · 0.2 mi from center',r:10,rv:1666,p:64,f:true,i:CU+'198729639.jpg'}},
-{t:'Candlelight Concerts in San Jose',c:'Alex',p:'San Jose, California',w:'',i:SB+'acc32049-41b8-4080-8731-af79804709ff/1795843148573-766ed491-db00-403c-a917-e1fb9932c663.jpg',v:[.6,.7,.1,.85,.1,.8,.4,.4],see:'a painted dome and gilded arches, warm points of light, evening',d:'A candlelit concert in a historic church, close to home.',g:'#7a5a2e',s:{n:'TownePlace Suites by Marriott San Jose Downtown',l:'San Jose, CA · 1.1 mi from center',r:10,rv:104,p:511,f:false,i:CU+'ex_a547a79b_z.jpg'}},
-{t:'A Sleigh Ride',c:'Clarice',p:'Leavenworth, Washington',w:'Over the river and through the wood to Icicle Outfitters and Guides! I had to restrain myself from belting out a verse of Jingle Bells!',i:SB+'5ec77641-9d40-4b06-9576-a258769ad889/1795621427521-0815aba0-2846-4221-a6aa-feccabe85412.jpg',v:[.4,.5,.3,.5,.4,.8,.3,.9],see:'snow-dusted pines on steep slopes, crisp winter light',d:'A sleigh ride with a local outfitter.',g:'#8a95a0',s:{n:'Icicle Village Resort',l:'Leavenworth, WA · 0.7 mi from center',r:8.8,rv:1576,p:395,f:true,i:CU+'228770434.jpg'}},
-{t:'Uluwatu, Pool to Ocean',c:'Bea Albero',p:'Uluwatu, Bali',w:'',i:SB+'d96ed1a8-cdc8-4395-8ad3-9feba1829be9/1795936633713-2e326dec-f67b-493e-8c5d-fcdac12d7b4c.jpg',v:[.6,.5,.3,.6,.8,.2,.7,.6],see:'white surf breaking beyond a row of palms, bright open sea',d:'Clifftop days, from the pool to the ocean.',g:'#3a8aa0',s:{n:'Seascape Resort & Spa Uluwatu',l:'Pecatu, Indonesia · 2.0 mi from center',r:10,rv:6,p:140,f:true,i:CU+'ex_7ccb2020_z.jpg'}}
+{t:'Icebergs at Jökulsárlón at first light',c:'Lena Hoffman',p:'Jökulsárlón, Iceland',w:'Blue ice drifting out to sea, the lagoon like glass. Cross the road to Diamond Beach afterwards, where the icebergs wash up on black sand.',i:SB+'38b6e8a1-f772-41d3-afb6-05f549d9c91b/blog-113-1796090697443.jpg',v:[.7,.1,.5,.1,.95,.4,.5,.2],wh:'sea',tm:'sunrise',at:['vast'],see:'mirror-still water, ice low on the horizon, pink and violet dawn light, nobody in frame',d:'A first-light walk at the glacier lagoon, then Diamond Beach across the road.',g:'#6d6a8a',s:{n:'Ekra Glacier Lagoon',l:'Gerdi, Iceland · 5.7 mi from the lagoon area',r:8.8,rv:721,p:302,f:false,i:CU+'214541591.jpg'}},
+{t:'Lighthouse sunset on the Ayrshire coast',c:'Lena Hoffman',p:'Turnberry, Scotland',w:'The lighthouse sits right on the links, with Ailsa Craig out in the firth. Walked the coast path at dusk and had the whole shoreline to myself.',i:SB+'38b6e8a1-f772-41d3-afb6-05f549d9c91b/blog-253-1796090696066.jpg',v:[.8,.1,.6,.3,.6,.5,.5,.2],wh:'sea',tm:'golden',at:['vast'],see:'a wide dusk horizon, a band of orange over the sea, an empty headland',d:'A dusk walk on the coast path with the shoreline to yourself.',g:'#7a5a4a',s:{n:'Turnberry Apartment – Ailsa Gem',l:'Turnberry, UK · 0.3 mi from center',r:9.9,rv:18,p:341,f:true,i:CU+'575381752.jpg'}},
+{t:'Stillness at Amangiri',c:'Yuki Tanaka',p:'Canyon Point, Utah',w:"Concrete and sandstone, so quiet you can hear the wind move across the mesa. The pool wraps around a rock that's millions of years old.",i:SB+'959a420f-9635-4103-97e5-1f2f0315ba3b/blog-361-1796090689667.jpg',v:[.85,.1,.6,.2,.8,.3,.8,.1],wh:'',tm:'day',at:['warm','vast'],see:'ancient sandstone rising out of a still turquoise pool, clean lines, nobody in frame',d:'Desert quiet, then Lower Antelope Canyon in the morning light.',g:'#9b8a76',s:{n:'Canyons Boutique Hotel',l:'Kanab, Utah',r:9.2,rv:490,p:91,f:true,i:CU+'297595397.jpg',x:'Amangiri itself had no rate in Trepic for these dates, so this is the nearest well-rated stay in Kanab, a drive away.'}},
+{t:'Home in the jungle',c:'Bea Albero',p:'Bali, Indonesia',w:'',i:SB+'d96ed1a8-cdc8-4395-8ad3-9feba1829be9/1795936626669-d239d9c6-db20-4561-ac2e-8647613f22ef.jpg',v:[.8,0,.3,.6,.3,.2,.9,.3],wh:'forest',tm:'day',at:['intimate','warm'],see:'a bath beside an open window, palms right outside, soft daylight',d:'A slow stay in a jungle resort near Ubud.',g:'#8a8f7a',s:{n:'The Kayon Jungle Resort',l:'Ubud, Indonesia · 5.9 mi from center',r:10,rv:746,p:455,f:true,i:CU+'163226397.jpg'}},
+{t:'Island Hopping in the Maldivian Sky',c:'Mini Me and We',p:'Maldives',w:'My daughter and I embarked on an unforgettable seaplane adventure, soaring above the breathtaking Maldivian atolls.',i:SB+'22f7ad4a-3e9c-4b89-b09c-cb1622f7088d/1791243665916.jpg',v:[.6,.5,.2,.6,.9,.3,.1,.8],wh:'sea',tm:'day',at:['vast','warm'],see:'a seaplane window: red engine and propeller, atolls scattered across deep blue',d:'A seaplane hop between atolls.',g:'#2f6c96',s:{n:'Constance Halaveli',l:'Bathala, Maldives',r:9.8,rv:256,p:1486,f:true,i:CU+'33381457.jpg'}},
+{t:'A swim to cool off',c:'Bea Albero',p:'Ubud, Bali',w:'',i:SB+'d96ed1a8-cdc8-4395-8ad3-9feba1829be9/1795936631125-b6050273-a6de-48b3-a0e3-b54e9d50bf20.jpg',v:[.6,.2,.1,.2,.3,.2,.7,.8],wh:'forest',tm:'day',at:['warm'],see:'half underwater, a swimmer gliding through clear water, palms on the waterline',d:'Long afternoon swims in Ubud.',g:'#3b9bb0',s:{n:'Bambu Indah Resort',l:'Ubud, Indonesia · 1.7 mi from center',r:10,rv:204,p:367,f:false,i:CU+'ex_683ce2f0_z.jpg'}},
+{t:"Ronda's Ancient Rhythms and Stunning Heights",c:'Clarice',p:'Ronda, Spain',w:'',i:SB+'5ec77641-9d40-4b06-9576-a258769ad889/1795366434260-0ae8d75e-8e65-472d-8151-f548c0a7f00d.jpg',v:[.6,.3,.6,.4,.9,.3,.2,.3],wh:'city',tm:'day',at:['vast'],see:'a stone bridge spanning a deep gorge, sheer cliffs, a town built on the edge',d:'Seven stops through an old town on a cliff.',g:'#9a7a52',s:{n:'La Marabulla',l:'Ronda, Spain · 1.5 mi from center',r:10,rv:29,p:297,f:true,i:CU+'503397009.jpg'}},
+{t:"Immersed in nature's embrace, a sanctuary found.",c:'Kimberli',p:'Azulik, Tulum',w:"Immersed in nature's embrace, a sanctuary found.",i:SB+'dcb4c7b0-c4f1-45ec-af18-ab2ea5d11401/1778080357768.jpg',v:[.9,0,.5,.6,.7,.4,.7,.3],wh:'forest',tm:'day',at:['intimate','warm'],see:'woven wood and vine architecture, curved organic forms, filtered daylight',d:'A stay inside hand-built treehouse architecture by the sea.',g:'#8a6a48',s:{n:'Azulik – Adults Only',l:'Tulum, Mexico',r:8.6,rv:610,p:505,f:false,i:CU+'528524443.jpg',adults:true,gal:[CU+'357276682.jpg',CU+'400789647.jpg'],rooms:[['Villa (Jungle Villa)',505],['Villa (Mayan Villa)',525],['Villa (Aztec Villa)',556],['Villa with Terrace',665],['Villa (Sea Villa)',688],['Villa with outdoor tub',731],['Villa (Sky Villa)',867]]}},
+{t:'Mornings in Ubud',c:'Bea Albero',p:'Ubud, Bali',w:'',i:SB+'d96ed1a8-cdc8-4395-8ad3-9feba1829be9/1795936630157-0e677296-e62b-4d3f-b245-4456cec78615.jpg',v:[.7,.1,.6,.2,.6,.5,.8,.4],wh:'forest',tm:'sunrise',at:['misty','vast'],see:'sun flaring through palms, a green field, a mountain in morning haze',d:'Slow mornings in Ubud.',g:'#6f8a5a',s:{n:'Abipraya Ubud',l:'Ubud, Indonesia · 0.2 mi from center',r:10,rv:1666,p:64,f:true,i:CU+'198729639.jpg'}},
+{t:'Candlelight Concerts in San Jose',c:'Alex',p:'San Jose, California',w:'',i:SB+'acc32049-41b8-4080-8731-af79804709ff/1795843148573-766ed491-db00-403c-a917-e1fb9932c663.jpg',v:[.5,0,.8,.7,.7,.2,.5,.3],wh:'city',tm:'night',at:['intimate'],see:'a painted dome and gilded arches, warm points of light, evening',d:'A candlelit concert in a historic church, close to home.',g:'#7a5a2e',s:{n:'TownePlace Suites by Marriott San Jose Downtown',l:'San Jose, CA · 1.1 mi from center',r:10,rv:104,p:511,f:false,i:CU+'ex_a547a79b_z.jpg'}},
+{t:'A Sleigh Ride',c:'Clarice',p:'Leavenworth, Washington',w:'Over the river and through the wood to Icicle Outfitters and Guides! I had to restrain myself from belting out a verse of Jingle Bells!',i:SB+'5ec77641-9d40-4b06-9576-a258769ad889/1795621427521-0815aba0-2846-4221-a6aa-feccabe85412.jpg',v:[.6,.2,.2,.8,.7,.1,.3,.9],wh:'mtn',tm:'day',at:['intimate'],see:'snow-dusted pines on steep slopes, crisp winter light',d:'A sleigh ride with a local outfitter.',g:'#8a95a0',s:{n:'Icicle Village Resort',l:'Leavenworth, WA · 0.7 mi from center',r:8.8,rv:1576,p:395,f:true,i:CU+'228770434.jpg'}},
+{t:'Uluwatu, Pool to Ocean',c:'Bea Albero',p:'Uluwatu, Bali',w:'',i:SB+'d96ed1a8-cdc8-4395-8ad3-9feba1829be9/1795936633713-2e326dec-f67b-493e-8c5d-fcdac12d7b4c.jpg',v:[.8,.2,.2,.5,.5,.3,.7,.6],wh:'sea',tm:'day',at:['warm','vast'],see:'white surf breaking beyond a row of palms, bright open sea',d:'Clifftop days, from the pool to the ocean.',g:'#3a8aa0',s:{n:'Seascape Resort & Spa Uluwatu',l:'Pecatu, Indonesia · 2.0 mi from center',r:10,rv:6,p:140,f:true,i:CU+'ex_7ccb2020_z.jpg'}}
 ];
 M.forEach((m,k)=>m.id=k);
 const WINS=[{k:'jan14',l:'Thu 14 – Sun 17 Jan 2027',sh:'14–17 Jan',d:'Thu 14 – Sun 17 Jan'},{k:'jan28',l:'Thu 28 – Sun 31 Jan 2027',sh:'28–31 Jan',d:'Thu 28 – Sun 31 Jan'},{k:'feb11',l:'Thu 11 – Sun 14 Feb 2027',sh:'11–14 Feb',d:'Thu 11 – Sun 14 Feb',tag:"Valentine's weekend"},{k:'feb25',l:'Thu 25 – Sun 28 Feb 2027',sh:'25–28 Feb',d:'Thu 25 – Sun 28 Feb'},{k:'mar11',l:'Thu 11 – Sun 14 Mar 2027',sh:'11–14 Mar',d:'Thu 11 – Sun 14 Mar'}];
@@ -855,6 +969,88 @@ const RATES={ // captured from Trepic hotel search on 2 Dec 2026, 2 adults, 3 ni
 11:{jan28:[138,false],feb11:[121,true],feb25:[128,true],mar11:[144,false]}};
 // rate(m,k) -> [avg nightly USD, free cancellation] or null when Trepic showed no availability for those dates
 const rate=(m,k)=>k==='jan14'?[m.s.p,m.s.f]:((RATES[m.id]||{})[k]??null);
+/* ---------- Trepic stories, moment by moment (from trepic.app, read 3 Dec 2026) ----------
+   v order: escape, challenge, meaning, connection, wonder, new beginnings, healing, joy (Kimi's 7 motivations + Joy)
+   v and the scene tags are hand-scored for this demo from each creator's words and Trepic's own vibe tags; not a trained model.
+   moment: t title, p place, q creator's own words, d what it's like, i image, vid clip (mp4), wh where (sea|mtn|forest|city), tm when (sunrise|day|golden|night), at atmosphere
+   story: id Trepic trip id (link), t, c creator, p place, sum, stay {n,l,i,h} from the story when no bookable stay is in this demo, mo moments (a number = one of the 12 bookable moments above) */
+const PXI=n=>`https://images.pexels.com/photos/${n}/pexels-photo-${n}.jpeg?auto=compress&cs=tinysrgb&w=800`;
+const TA='https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/';
+const TRP='https://trepic.app/app/trips/',TAPP='https://trepic.app';
+const uB=SB+'d96ed1a8-cdc8-4395-8ad3-9feba1829be9/',uD=SB+'fe4d1763-0b57-4852-9be6-68fefe1223f1/',uC=SB+'5ec77641-9d40-4b06-9576-a258769ad889/',uA=SB+'acc32049-41b8-4080-8731-af79804709ff/',uM=SB+'22f7ad4a-3e9c-4b89-b09c-cb1622f7088d/';
+const ST=[
+{id:'23ab3fb9-daec-4503-8bbc-19b57c049c92',t:'Lofoten, First Light',c:'Lena Hoffman',p:'Lofoten Islands, Norway',sum:'Five days at the top of Norway in the blue season: red fishing cabins, granite peaks out of the sea, and the northern lights.',
+ stay:{n:'Rostad Retro Rorbuer',l:'Reine, Lofoten',i:CU+'453894321.jpg',h:'/app/search/hotels?hotelId=lp6569c933&hotelName=Rostad+Retro+Rorbuer&destination=Reine&autorun=1'},mo:[
+ {t:'First light over Hamnøy',p:'Hamnøy, Lofoten',q:'Some views you have to stop the car for.',d:'Red and yellow cabins on the rocks, a granite wall behind them, the water so still it doubles everything.',i:PXI(1559825),v:[.7,.2,.5,.2,.9,.4,.5,.2],wh:'mtn',tm:'sunrise',at:['vast']},
+ {t:'A red rorbu on the water',p:'Reine, Lofoten',q:'Small rooms feel enormous when the view is this big.',d:'An old fisherman’s cabin on stilts, a wood stove, the sea under the floor.',i:CU+'453894321.jpg',v:[.8,0,.4,.5,.4,.3,.8,.3],wh:'sea',tm:'day',at:['intimate']},
+ {t:'Snowshoes and silence',p:'Reine, Lofoten',q:'The quiet up there is a sound of its own.',d:'Snowshoes up a valley of snow-heavy birch to a ridge with three fjords in view.',i:TA+'16/76/b1/98.jpg',v:[.7,.7,.6,.2,.8,.4,.5,.3],wh:'mtn',tm:'day',at:['vast']},
+ {t:'The aurora, finally',p:'Lofoten',q:'Worth every cold, cloudy night before it.',d:'Two nights of cloud, then green rippling over the mountains, pink at the edges.',i:PXI(1933239),v:[.6,.4,.6,.3,1,.4,.3,.5],wh:'mtn',tm:'night',at:['vast']}]},
+{id:'4a31c6f6-168d-484c-abfa-c8ca6b85564b',t:'A Lowkey Life in Bali',c:'Bea Albero',p:'Bali, Indonesia',sum:'Luxury, peace and a lot of time in the water. Bali, slowed right down.',mo:[
+ {t:'Poolside, no plans',p:'Bali, Indonesia',q:'',d:'White stone, one palm leaning over the water, nowhere to be.',i:uB+'1795936624793-4bf9d0da-a905-48f0-8ef0-c892283caf39.jpg',v:[.85,0,.2,.4,.2,.2,.9,.5],wh:'',tm:'day',at:['warm','intimate']},
+ {t:'Clear water swim',p:'Bali, Indonesia',q:'',d:'Water so clear you can see your own shadow on the sand below.',i:uB+'1795936625880-bcfc61da-ec5e-4909-a62f-631f0ba74506.jpg',v:[.7,.2,.1,.3,.5,.3,.7,.7],wh:'sea',tm:'day',at:['warm']},
+ 3]},
+{id:'d285cb9a-323c-4396-b9bd-7243c1ff4d61',t:'Mornings in Ubud',c:'Bea Albero',p:'Ubud, Bali',sum:'Mist over the rice fields, palms throwing long shadows and a volcano on the horizon.',mo:[8,5]},
+{id:'1f35ec84-2c36-4b33-8202-9cec84ba6777',t:'Uluwatu, Pool to Ocean',c:'Bea Albero',p:'Uluwatu, Bali',sum:'An infinity pool above a palm-lined beach, with the Indian Ocean rolling in.',mo:[11]},
+{id:'22f99c24-47b2-4b31-82e4-1391f0b519b9',t:'Slow Days in Malindi',c:'Bea Albero',p:'Malindi, Kenya',sum:'White sand, wooden dhows and the bluest water on Kenya’s coast.',mo:[
+ {t:'Boats and beach days',p:'Malindi, Kenya',q:'',d:'White sand, wooden fishing boats on the beach, local kids climbing in and out of them.',i:uB+'1795936622516-d7232c3d-df69-4d08-9a1a-1da5ca060700.jpg',v:[.6,.1,.3,.6,.4,.3,.5,.9],wh:'sea',tm:'day',at:['warm','lively']}]},
+{id:'58040b01-9dec-4646-a2d4-87df0cd3977b',t:'The Lobby Table That Stopped Me',c:'Darryl',p:'A resort, somewhere warm',sum:'A single moment inside a resort lobby. The kind of entrance that makes you pause before you go anywhere else.',mo:[
+ {t:'The lobby table',p:'A resort lobby',q:'',d:'Gold and blue patterned tile, a round pale-wood table, pink orchids spilling over.',i:uD+'1795887653573-218d6b20-54e4-4605-b294-ff347f2c2101.jpg',vid:uD+'1795887649134-efaf7ccd-0e3e-4215-98a5-cbcd8068099e-1795887797093-720.mp4',v:[.6,0,.4,.2,.6,.3,.6,.3],wh:'',tm:'day',at:['intimate','warm']}]},
+{id:'bffb8c8e-a8a6-48aa-98c5-0eaf65652da0',t:'Palm Trees, Water Slides, and Tía Carmen',c:'Darryl',p:'Indian Wells, California',sum:'A day at a desert resort: palm trees everywhere, a nice restaurant, and a pool with water slides.',mo:[
+ {t:'A desert oasis escape',p:'Indian Wells, California',q:'This high-end luxury resort is family-friendly and features a waterpark with 9 pools, a golf course, and a kids’ club.',d:'A grove of date palms so dense you almost lose the building behind them.',i:uD+'1795887052255-3509a437-f65e-4397-bb23-26e27a435f1f.jpg',v:[.6,.2,.1,.7,.3,.2,.6,.9],wh:'',tm:'day',at:['warm','lively']}]},
+{id:'1ba50dff-06a6-42cb-a265-86effbc47caf',t:'One Night in Indian Wells and I Already Want to Go Back',c:'Darryl',p:'Indian Wells, California',sum:'A quick overnight stay in Indian Wells. The kind of trip that has you wanting more.',mo:[
+ {t:'Desert oasis: palm trees and sunshine',p:'Indian Wells, California',q:'Every visit feels special.',d:'Terracotta walls, tall palms crowding the facade, blue sky overhead.',i:uD+'1795541983167-ec5fcfb5-3cb8-42e3-bcd8-b6cb6c774035.jpg',vid:uD+'1795542555292-23f10c8c-8c09-4771-b3c2-0d1ce2a052a2-1795542582156-720.mp4',v:[.75,0,.2,.4,.3,.3,.8,.4],wh:'',tm:'day',at:['warm','intimate']}]},
+{id:'1e826a25-369b-4f38-8066-531ff693a099',t:'Leavenworth, a Christmas Fairytale',c:'Clarice',p:'Leavenworth, Washington',sum:'A December weekend in a little Bavarian village gone all in on Christmas: pretzels, gingerbread, reindeer and schnitzel.',mo:[
+ {t:'A magical Bavarian Christmas',p:'Front Street, Leavenworth',q:'We loved it so much, we want to make Leavenworth a yearly Christmas tradition.',d:'Half-timbered buildings with twinkling lights along every roofline.',i:uC+'1795587499155-61324bb6-28e4-45a6-b696-c09fa55059d8.jpg',v:[.6,0,.3,.7,.8,.2,.2,.9],wh:'city',tm:'',at:['lively']},
+ {t:'Leavenworth Reindeer Farm',p:'Leavenworth, WA',q:'The reindeer were majestic; getting so close to one was like living a childhood fantasy.',d:'A short talk on reindeer, then meeting them up close.',i:uC+'1795587498287-be393a6b-f57e-46df-b503-62f010b9378f.jpg',v:[.4,.1,.3,.6,.8,.2,.2,.9],wh:'mtn',tm:'day',at:['intimate']},
+ 10,
+ {t:'An authentic German dinner',p:'Andreas Keller, Leavenworth',q:'',d:'Schnitzel, red cabbage and live polka music.',i:uC+'1795587499567-90a12437-5cfb-4d31-870f-c4aba21f5aed.jpg',v:[.3,0,.2,.8,.3,.1,.2,.9],wh:'city',tm:'night',at:['lively']}]},
+{id:'bcd44b2d-54de-4cd7-b237-6685ef911477',t:'Ronda, Spain, Perched on the Edge',c:'Clarice',p:'Ronda, Spain',sum:'An overnight in a white hilltop town on the rim of a gorge. Narrow streets, orange trees and one very old bullring.',mo:[
+ 6,
+ {t:'Hotel Montelirio',p:'Ronda, Spain',q:'We ate dinner on the restaurant patio one evening at sunset, and it felt like we were sitting on the edge of the world.',d:'A 15-room hotel in a 17th-century palace on the brink of the gorge.',i:uC+'1795366345389-be02d11e-dca1-4b4a-a856-43c7ab8b57b2.jpg',v:[.7,0,.5,.8,.7,.3,.5,.4],wh:'city',tm:'golden',at:['intimate','vast']},
+ {t:'Why you stay the night',p:'Ronda, Spain',q:'It’s just him and me in the intimate, quiet streets. We’re alone. And we’re alive.',d:'After dusk the day-trippers leave and the old town is yours.',i:uC+'1795366345789-b979d992-476e-49b5-a242-439b9766c5b1.jpg',v:[.7,.1,.5,.95,.6,.4,.3,.5],wh:'city',tm:'night',at:['intimate']},
+ {t:'An ancient Arab bath',p:'Ronda, Spain',q:'',d:'13th-century baths that were once the town’s meeting place.',i:uC+'1795366346952-1113239b-e853-4dfb-a4dc-322b238176c5.jpg',v:[.4,0,.8,.3,.7,.2,.4,.2],wh:'city',tm:'day',at:['intimate']}]},
+{id:'76e74cdd-ab87-4cc1-ab38-1bf90e96293d',t:'Sacred Ceilings and Candlelight in San Jose',c:'Alex',p:'San Jose, California',sum:'A night at a historic church in San Jose. Music, ornate ceilings, and the feeling of standing somewhere that took generations to build.',mo:[
+ {t:'Graceful architecture and holy adornments',p:'San Jose, California',q:'I went to a candlelit concert. It was a unique and nice experience.',d:'A painted dome in deep greens and golds, ringed with murals of saints.',i:uA+'1795211093491-57263db5-91a6-4efb-a2b9-0f696a524ade.jpg',v:[.5,0,.8,.5,.8,.2,.5,.2],wh:'city',tm:'night',at:['intimate']},
+ 9]},
+{id:'0cea9f5c-2d23-4991-a82c-06f5a72e7914',t:'Peaks to Parks, a Long Layover in Hong Kong',c:'Clarice',p:'Hong Kong',sum:'From a misty sunrise on Victoria Peak to a cable car over the sea to Lantau Island, all in one layover.',mo:[
+ {t:'Sunrise from Victoria Peak',p:'Hong Kong',q:'The world felt impossibly still, and I have never felt so intensely present in a moment.',d:'The sun breaking through cloud, fog melting off the hillsides below.',i:uC+'1795189495628-229d8817-ee30-4bcc-9337-18fc648500b9.jpg',v:[.6,.3,.7,.2,.9,.5,.5,.3],wh:'city',tm:'sunrise',at:['misty','vast']},
+ {t:'Crystal Cabin cable car',p:'Ngong Ping 360, Hong Kong',q:'We floated above the sea and the trees below, and I felt free, with my bird’s eye view.',d:'A glass-floored cable car, despite a fear of heights.',i:uC+'1795189490562-8fc4eef8-d97a-4aa8-990a-60a6fb5770a8.jpg',v:[.6,.8,.3,.3,.8,.5,.1,.6],wh:'mtn',tm:'day',at:['vast']},
+ {t:'Ngong Ping Village',p:'Lantau Island, Hong Kong',q:'',d:'A plaza opening up just below Big Buddha.',i:uC+'1795189491987-48dc69f5-1858-4816-bfc5-86bce1302a04.jpg',v:[.4,.2,.8,.2,.8,.4,.3,.3],wh:'mtn',tm:'day',at:['vast']},
+ {t:'Dim sum in the village',p:'Lantau Island, Hong Kong',q:'',d:'Dim sum and dumplings, eaten family style.',i:uC+'1795189491465-50617287-7923-427c-a620-0bbfd28c6c55.jpg',v:[.3,0,.2,.7,.2,.1,.2,.8],wh:'city',tm:'day',at:['lively']}]},
+{id:'c6b5e2ff-95d2-439c-8c4d-0e1c182c1ac2',t:'Puglia by Back Road',c:'Camille Dubois',p:'Puglia, Italy',sum:'A week on Puglia’s slow roads: white towns, olive groves older than cathedrals, and dinner at one long table.',
+ stay:{n:'Masseria Torre Coccaro',l:'Savelletri di Fasano, Italy',i:CU+'514166254.jpg',h:'/app/search/hotels?hotelId=lp7149e&hotelName=Masseria+Torre+Coccaro&destination=Savelletri+di+Fasano&autorun=1'},mo:[
+ {t:'A fortified farmhouse by the sea',p:'Savelletri, Italy',q:'Old walls make good company.',d:'A 16th-century masseria with a watchtower, lemon trees, and dinner at one long table under the vaults.',i:CU+'514166254.jpg',v:[.8,0,.5,.7,.5,.4,.7,.5],wh:'sea',tm:'',at:['intimate','warm']},
+ {t:'Learning to taste olive oil',p:'Ostuni, Italy',q:'Real flavour sometimes stings a little.',d:'Three oils in little blue glasses, warmed in your palms.',i:TA+'0b/d3/de/00.jpg',v:[.4,.2,.6,.6,.4,.4,.3,.6],wh:'',tm:'day',at:['intimate']},
+ {t:'Trulli at Alberobello, early',p:'Alberobello, Italy',q:'Arrive before the place has to perform.',d:'A hillside of white cone-roofed houses; at nine it’s just the cats and the women sweeping.',i:TA+'15/55/5a/6f.jpg',v:[.6,.1,.6,.2,.8,.3,.4,.3],wh:'city',tm:'sunrise',at:['intimate']},
+ {t:'Inside the white town',p:'Ostuni, Italy',q:'Getting lost is the point here.',d:'Whitewashed lanes climbing toward the cathedral, a terrace over the rooftops to the sea.',i:CU+'415237094.jpg',v:[.7,.1,.5,.5,.6,.5,.5,.4],wh:'city',tm:'day',at:['warm']}]},
+{id:'b5e2c79b-bdd2-49d0-a939-d20ac47c77b0',t:'Serengeti, Green Season',c:'James Okafor',p:'Serengeti, Tanzania',sum:'Green season on the Serengeti: wildflowers after the short rains, newborn wildebeest, and the plains to ourselves.',
+ stay:{n:'Four Seasons Safari Lodge Serengeti',l:'Serengeti, Tanzania',i:CU+'ex_90c9afe1_z.jpg',h:'/app/search/hotels?hotelId=lp739aa&hotelName=Four+Seasons+Safari+Lodge+Serengeti&destination=Serengeti&autorun=1'},mo:[
+ {t:'Into the crater at first light',p:'Ngorongoro Crater',q:'Some places are so full of life they feel staged. They aren’t.',d:'Down the crater wall as the mist lifts: a black rhino, sleeping lions, flamingos.',i:TA+'r/34/b3/bd/f7/caption.jpg',v:[.6,.5,.5,.2,1,.4,.2,.5],wh:'',tm:'sunrise',at:['vast','misty']},
+ {t:'The plains turn green',p:'Seronera, Serengeti',q:'The quiet is the thing you can’t photograph.',d:'Short grass full of flowers, newborns at the edge of every herd.',i:PXI(1109899),v:[.7,.2,.6,.2,.9,.5,.5,.4],wh:'',tm:'day',at:['vast']},
+ {t:'A balloon at sunrise',p:'Seronera Valley, Serengeti',q:'Seeing it from above made it bigger, not smaller.',d:'Lifting off in the dark over the herds, then breakfast on white linen.',i:TA+'07/a5/ee/f0.jpg',v:[.6,.6,.4,.4,1,.5,.2,.7],wh:'',tm:'sunrise',at:['vast']},
+ {t:'Sundowners at the lodge',p:'Central Serengeti',q:'After a week of dust, a cold drink and a view is its own kind of wild.',d:'Elephants at the waterhole while the sky turns orange, then violet.',i:CU+'ex_90c9afe1_z.jpg',v:[.8,0,.4,.6,.8,.3,.7,.5],wh:'',tm:'golden',at:['vast','warm']}]},
+{id:'cf3e76af-cf3c-435d-8075-b2a0e60b099c',t:'Lisbon, Slowly',c:'Sofia Reyes',p:'Lisbon, Portugal',sum:'Five unhurried days in Lisbon: tiled hills, custard tarts still warm, and a sail on the Tagus as the city turns pink.',
+ stay:{n:'Casa do Principe',l:'Príncipe Real, Lisbon',i:CU+'50209608.jpg',h:'/app/search/hotels?hotelId=lp80d51&hotelName=Casa+do+Principe&destination=Lisbon&autorun=1'},mo:[
+ {t:'Tram 28 up the hill',p:'Graça, Lisbon',q:'Sometimes the obvious thing is obvious because it’s good.',d:'A yellow tram squealing round corners tight enough to touch the laundry.',i:PXI(1534560),v:[.5,.1,.3,.3,.4,.4,.2,.8],wh:'city',tm:'day',at:['lively']},
+ {t:'A palace with eight rooms',p:'Príncipe Real, Lisbon',q:'A small hotel remembers how you take your coffee by the second morning.',d:'Painted ceilings, tall windows on the square, a fountain the only sound at night.',i:CU+'50209608.jpg',v:[.7,0,.4,.4,.4,.5,.8,.3],wh:'city',tm:'day',at:['intimate']},
+ {t:'Sintra’s palaces in the mist',p:'Sintra, Portugal',q:'Go early. The mist is part of the show.',d:'Pena Palace half-hidden in cloud, the terraces nearly to yourself.',i:TA+'13/63/e4/89.jpg',v:[.6,.2,.4,.2,.9,.3,.3,.4],wh:'forest',tm:'sunrise',at:['misty']},
+ {t:'Sailing the Tagus at golden hour',p:'Tagus River, Lisbon',q:'Every city looks kinder from the water.',d:'Drifting on a small sailboat while the city turns pink, then gold.',i:TA+'09/90/5e/99.jpg',v:[.8,.1,.5,.6,.6,.5,.7,.5],wh:'sea',tm:'golden',at:['warm']}]},
+{id:'b79d41c0-d6a5-4b04-b432-7a5ffdce5b8f',t:'Feet up, ocean out the window',c:'Mini Me and We',p:'Hawaii',sum:'Three days at a beachfront house with my girls: shave ice, watercolors on the deck, and a sunset that turned the whole sky orange.',mo:[
+ {t:'Feet up, ocean out the window',p:'Hawaii',q:'I did not need to be anywhere else.',d:'An all-white beach house with the ocean right there.',i:uM+'1794069406605.jpg',v:[.8,0,.3,.8,.3,.3,.8,.8],wh:'sea',tm:'day',at:['warm','intimate']},
+ {t:'Beach days and treats',p:'Hawaii',q:'',d:'Sweet treats with my favorite people.',i:uM+'1794069406428.jpg',v:[.6,0,.2,.8,.2,.2,.5,.9],wh:'sea',tm:'day',at:['warm']}]},
+{id:'db79fa94-e84d-4a66-ba2d-b8e1c79e216b',t:'Just sitting on a swing in Bora-Bora',c:'Erica Andersen',p:'Bora-Bora, French Polynesia',sum:'One moment, one swing, one view I did not want to leave.',mo:[
+ {t:'A swing over the lagoon',p:'Bora-Bora',q:'I held the ropes, faced the water, and tried to stay in it for a little longer.',d:'A wooden swing at the edge of a turquoise lagoon, Mount Otemanu wrapped in cloud.',i:SB+'1dd9e11f-5354-4413-a246-1fed1faf8375/1794037878998.jpg',v:[.9,0,.5,.4,.8,.4,.8,.4],wh:'sea',tm:'day',at:['warm','vast']}]},
+{id:'6ee848a5-3eaa-49cd-a10d-05e231794c34',t:'Sheep in Saratoga',c:'Alex',p:'Saratoga, California',sum:'A night out in Saratoga that ended crouched in a petting-zoo pen with sheep crowding around. Sometimes the backyard surprises you.',mo:[
+ {t:'A moment in Saratoga',p:'Saratoga, California',q:'I just stayed there for a second, laughing.',d:'String lights overhead, a striped tent, sheep pressing in from every side.',i:uA+'1796281772973-8cb32920-8513-4a45-9b27-b0ef14574645.jpg',v:[.4,0,.2,.6,.4,.2,.4,1],wh:'',tm:'night',at:['lively']}]},
+// single moments posted on Trepic without a story
+{id:null,one:1,mo:[0]},{id:null,one:1,mo:[1]},{id:null,one:1,mo:[2]},{id:null,one:1,mo:[4]},{id:null,one:1,mo:[7]}
+];
+const MM=[];
+ST.forEach((s,si)=>{s.k=si;s.mo=s.mo.map((x,j)=>{const m=typeof x==='number'?M[x]:x;m.st=si;m.n=j+1;if(m.c==null)m.c=s.c;m.mid=MM.length;MM.push(m);return m});
+  if(s.one){const m=s.mo[0];s.t=m.t;s.c=m.c;s.p=m.p;s.sum=m.w||m.d}});
+const nn2=n=>String(n).padStart(2,'0');
+const stTitle=m=>(ST[m.st].one||ST[m.st].t===m.t)?esc(m.t):`${esc(ST[m.st].t)} — ${esc(m.t)}`;
+
 /* ---------- calendar model: Jan 1 – Apr 30 2027, estimated nightly prices ---------- */
 const DAYS=120,YR=2027,MAXN=14;
 const dOf=i=>new Date(YR,0,1+i);
@@ -883,17 +1079,16 @@ const LVN={lo:'lower prices',mid:'typical prices',hi:'higher prices'};
 const kfmt=v=>v>=1000?'$'+(v/1000).toFixed(1)+'k':'$'+v;
 
 const LEX=[
-[/\b(quiet|calm|peace|peaceful|still|stillness|slow|serene|silence|silent|tranquil|uncrowded|alone|solitude|gentle)\b|no crowds?|สงบ|เงียบ|ช้า/i,{calm:1}],
-[/\b(awe|small|huge|vast|ancient|epic|breathtaking|majestic|grand|enormous|massive|towering|historic|history)\b|ยิ่งใหญ่|อลังการ|โบราณ/i,{awe:1}],
-[/\b(ancient|old|history|historic|timeless)\b/i,{wonder:.6}],
-[/\b(challeng\w*|adrenaline|thrill\w*|adventur\w*|push\w*|alive|wild|excit\w*|rush|heights?|fearless|bold|daring|active|hike|climb\w*|surf\w*|fly\w*)\b|ตื่นเต้น|ท้าทาย|ผจญภัย/i,{thrill:1}],
-[/\b(alive|wild|surf\w*|ocean|sea|wind)\b/i,{freedom:.5}],
-[/\b(romantic|romance|love|partner|honeymoon|anniversary|together|couple|date|intimate|candle\w*)\b|two of us|โรแมนติก|คู่รัก|แฟน/i,{romance:1}],
-[/\b(night|evening|dusk|sunset|twilight|stars?)\b|after dark|กลางคืน|พระอาทิตย์ตก/i,{romance:.5,wonder:.3}],
-[/\b(free|freedom|open|escape|horizon|untethered|wander\w*|water|beach|island)\b|road ?trip|อิสระ|ทะเล/i,{freedom:1}],
-[/\b(magic\w*|enchant\w*|myster\w*|dream\w*|nostalg\w*|wonder\w*|curious|fairy|surreal|sacred|spiritual|cozy|cosy|snow\w*|christmas)\b|มหัศจรรย์|ลึกลับ|ความฝัน/i,{wonder:1}],
-[/\bburn(t|ed)? ?out\b|\b(rest|restore\w*|recharge|heal\w*|reset|burn(t|ed)?|tired|exhausted|spa|breathe|unplug|relax\w*|nap|bath)\b|slow down|พักผ่อน|ผ่อนคลาย|เหนื่อย/i,{restore:1,calm:.5}],
-[/\b(happy|joy\w*|fun|laugh\w*|family|friends|playful|celebrat\w*|bright|cheer\w*|kids?)\b|สนุก|มีความสุข|ครอบครัว/i,{joy:1}]
+[/\b(quiet|calm|peace|peaceful|still|stillness|slow|serene|silence|silent|tranquil|uncrowded|alone|solitude|gentle)\b|no crowds?|สงบ|เงียบ|ช้า/i,{escape:.7,healing:.6}],
+[/\bburn(t|ed)? ?out\b|\b(rest|restore\w*|recharge|heal\w*|reset|burn(t|ed)?|tired|exhausted|stress\w*|spa|breathe|unplug|relax\w*|nap|bath|yoga|massage|wellness|recover\w*)\b|slow down|พักผ่อน|ผ่อนคลาย|เหนื่อย/i,{healing:1,escape:.6}],
+[/\b(escape|away|getaway|far|dream\w*|disappear|forget|island|beach|free|freedom|wander\w*|horizon)\b|switch off|get out|อิสระ|หนี/i,{escape:1}],
+[/\b(challeng\w*|adrenaline|thrill\w*|adventur\w*|push\w*|alive|wild|excit\w*|rush|heights?|fearless|bold|daring|active|hike|hiking|climb\w*|surf\w*|summit|marathon|trek\w*|dive|diving|sharks?|proud)\b|ตื่นเต้น|ท้าทาย|ผจญภัย/i,{challenge:1}],
+[/\b(meaning\w*|purpose|spiritual|sacred|soul\w*|reflect\w*|history|historic|ancient|culture|cultural|learn\w*|temple|church|faith|myself|who i am)\b|ความหมาย|จิตวิญญาณ|ประวัติศาสตร์/i,{meaning:1}],
+[/\b(romantic|romance|love|partner|honeymoon|anniversary|together|couple|date|intimate|family|friends|reunion|connect\w*|bond\w*)\b|two of us|โรแมนติก|คู่รัก|แฟน|ครอบครัว|เพื่อน/i,{connection:1}],
+[/\b(awe|small|huge|vast|epic|breathtaking|majestic|grand|enormous|massive|towering|aurora|glacier\w*|canyon|stars?|magic\w*|enchant\w*|wonder\w*|surreal|nature)\b|northern lights|ยิ่งใหญ่|อลังการ|มหัศจรรย์|ธรรมชาติ/i,{wonder:1}],
+[/\b(night|evening|dusk|sunset|twilight)\b|after dark|กลางคืน|พระอาทิตย์ตก/i,{connection:.4,wonder:.4}],
+[/\b(new|fresh|change|inspir\w*|creative|ideas?|babymoon|begin\w*|next|chapter|transition|grow\w*)\b|start over|เริ่มใหม่|แรงบันดาลใจ/i,{newb:1}],
+[/\b(happy|joy\w*|fun|laugh\w*|playful|celebrat\w*|bright|cheer\w*|kids?|party|festive|christmas|cozy|cosy|snow\w*)\b|สนุก|มีความสุข/i,{joy:1}]
 ];
 const EX=['I\'m burnt out. Somewhere quiet where I can breathe again','I want to feel small in front of something huge and ancient','Challenged and alive, a bit of adrenaline','A slow romantic escape, just the two of us','Cozy and a little magical, like a winter fairytale'];
 const WHO=[['solo','Just me','Freedom first'],['partner','With a partner','Two of us'],['friends','With friends','Fun together'],['family','With family','Kids welcome']];
@@ -906,7 +1101,7 @@ const bgi=(src,g)=>`background-image:url('${src}'),linear-gradient(160deg,${g||'
 
 /* ---------- state ---------- */
 let S;
-function fresh(){S={ci:13,n:3,flex:false,fn:3,sci:13,sn:3,screen:'welcome',hist:[],picked:new Set(),pv:null,pvn:0,classic:false,text:'',who:'partner',bud:'any',intent:null,base:null,opts:[],relaxed:'',sel:null,room:0,shared:false,partner:'Sam'}}
+function fresh(){S={ci:13,n:3,flex:false,fn:3,sci:13,sn:3,screen:'welcome',hist:[],picked:new Set(),pv:null,pvn:0,classic:false,text:'',who:'any',bud:'any',sc:{wh:null,tm:null,at:[]},story:null,smid:null,intent:null,base:null,opts:[],relaxed:'',sel:null,room:0,shared:false,partner:'Sam'}}
 fresh();
 
 /* ---------- view routing (concept / app) ---------- */
@@ -931,10 +1126,10 @@ s.innerHTML=h}
 function parse(text){const v=Object.fromEntries(D.map(d=>[d,0]));for(const [re,w] of LEX){if(re.test(text))for(const k in w)v[k]+=w[k]}S.picked.forEach(d=>v[d]+=1);if(S.pv)D.forEach((d,j)=>v[d]+=S.pv[j]);return v}
 function hits(text){const by=new Map();for(const [re,w] of LEX){const m=re.exec(text);if(!m)continue;const d=Object.keys(w).sort((a,b)=>w[b]-w[a])[0];const word=m[0].toLowerCase();if(!by.has(word))by.set(word,[]);if(!by.get(word).includes(d))by.get(word).push(d)}return [...by].map(([w,ds])=>[w,ds])}
 function norm(v){const mx=Math.max(...D.map(d=>v[d]));if(!(mx>0))return null;const o={};D.forEach(d=>o[d]=Math.max(0,v[d])/mx);return o}
-function withWho(I){const v={...I};if(S.who==='partner')v.romance+=.25;if(S.who==='friends')v.joy+=.25;if(S.who==='family')v.joy+=.3;if(S.who==='solo'){v.freedom+=.2;v.calm+=.1}return norm(v)}
+function withWho(I){return norm({...I})}
 function fit(I,m){let num=0,den=0,off=0;D.forEach((d,k)=>{num+=I[d]*m.v[k];den+=I[d];if(I[d]<.15)off+=m.v[k]});return Math.max(1,Math.min(99,Math.round(100*num/den-off*1.5)))}
 function top(I,n){return D.filter(d=>I[d]>0).sort((a,b)=>I[b]-I[a]).slice(0,n)}
-function hearsLine(I){const t=top(I,3).map(d=>NAME[d].toLowerCase());if(t.length===1)return `Mostly ${t[0]}.`;if(t.length===2)return `Mostly ${t[0]}, with a thread of ${t[1]}.`;return `Mostly ${t[0]}, with ${t[1]} and a little ${t[2]}.`}
+function hearsLine(I){const t=top(I,3).map(d=>FEEL[d].toLowerCase());if(t.length===1)return `Mostly ${t[0]}.`;if(t.length===2)return `Mostly ${t[0]}, with a thread of ${t[1]}.`;return `Mostly ${t[0]}, with ${t[1]} and a little ${t[2]}.`}
 function pickThree(){
   const b=BUD.find(x=>x[0]===S.bud),STRONG=40;
   const pool=M.filter(m=>!(S.who==='family'&&m.s.adults));
@@ -957,13 +1152,14 @@ function pickThree(){
   return out}
 
 /* ---------- screens ---------- */
-const ORDER=['welcome','feel','fix','read','results','moment','stay','pay','done'];
-const PROG=[['feel','Start with a feeling'],['fix','Say what\'s fixed'],['read','Tria reads'],['results','Three options'],['moment','Proof from a creator'],['stay','The stay'],['pay','You confirm'],['done','Booked; creator earns']];
+const ORDER=['welcome','feel','read','results','moment','stay','pay','done'];
+const PROG=[['feel','Start with a feeling'],['read','Tria reads'],['results','Three stories'],['moment','The story'],['stay','The stay'],['pay','You confirm'],['done','Booked; creator earns']];
 function go(s,push=true){
   if(push&&S.screen!==s)S.hist.push(S.screen);
   S.screen=s;$$('.screen').forEach(e=>e.classList.toggle('on',e.dataset.s===s));
   $('#back').hidden=!(S.hist.length&&!['read','done','welcome'].includes(s));
   $('#scr').scrollTop=0;if($('#app').classList.contains('desk')&&$('#app').classList.contains('on')){const y=$('#phone').getBoundingClientRect().top+scrollY-70;if(scrollY>y)window.scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
+  if(s!=='moment'&&typeof sndOff==='function')sndOff();$$('video').forEach(v=>v.pause());
   routeDraw();
   ({feel:rFeel,fix:rFix,read:rRead,results:rResults,moment:rMoment,stay:rStay,pay:rPay,done:rDone}[s]||(()=>{}))();
   side();note();
@@ -981,8 +1177,8 @@ const hasFeeling=()=>!!norm(parse(S.text));
 function canNext(){const ok=hasFeeling();$('#toFix').disabled=!ok;$('#toFix').textContent=ok?'Next':(S.text?'Tria needs a feeling word, or tap one':'Next');$('#hgo').disabled=!ok;return ok}
 $('#q').addEventListener('input',()=>{S.text=$('#q').value.trim();$('#hq').value=$('#q').value;canNext()});
 $$('#chips .chip').forEach(b=>b.addEventListener('click',()=>{togglePick(b.dataset.d)}));
-$$('#exs .ex').forEach(b=>b.addEventListener('click',()=>{setText(EX[+b.dataset.x]);go('fix')}));
-$('#toFix').addEventListener('click',()=>{if(canNext())go('fix')});
+$$('#exs .ex').forEach(b=>b.addEventListener('click',()=>{setText(EX[+b.dataset.x]);go('read')}));
+$('#toFix').addEventListener('click',()=>{if(canNext())go('read')});
 function setClassic(on){S.classic=on;$('#hz').hidden=on;$('#classic').hidden=!on;$('[data-s=feel]').classList.toggle('cl',on);if(on){$('#q').value=S.text}else{$('#hq').value=S.text}hzUpdate(true)}
 $('#toClassic').addEventListener('click',()=>{setClassic(true);$('#q').focus()});
 $('#toHz').addEventListener('click',()=>setClassic(false));
@@ -990,7 +1186,7 @@ function rFeel(){setClassic(S.classic);hzUpdate(true);ghostStart()}
 
 /* feel: The Feeling Horizon */
 // ring order follows Russell's circumplex: high energy at the top, low energy at the bottom
-const RING=['thrill','joy','freedom','romance','calm','restore','wonder','awe'];
+const RING=['challenge','joy','connection','newb','healing','meaning','escape','wonder'];
 function setText(t){S.text=t.trim();$('#hq').value=t;$('#q').value=t;hzUpdate()}
 function togglePick(d){S.picked.has(d)?S.picked.delete(d):S.picked.add(d);$$('#chips .chip').forEach(b=>b.setAttribute('aria-pressed',S.picked.has(b.dataset.d)));hzUpdate()}
 { // build ring
@@ -998,7 +1194,7 @@ function togglePick(d){S.picked.has(d)?S.picked.delete(d):S.picked.add(d);$$('#c
   const arc=(a0,a1,r)=>{const [x0,y0]=pol(a0,r),[x1,y1]=pol(a1,r);return `M${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)}`};
   let h=`<text class="axis" x="${cx}" y="${cy-R-44}" text-anchor="middle">more energy</text><text class="axis" x="${cx}" y="${cy+R+58}" text-anchor="middle">more stillness</text>`;
   RING.forEach((d,k)=>{const a=k*45;const [lx,ly]=pol(a,R+30);const anc=Math.abs(Math.sin(a*Math.PI/180))<.2?'middle':(Math.sin(a*Math.PI/180)>0?'start':'end');
-    h+=`<g class="seg" data-d="${d}" role="button" tabindex="0" aria-pressed="false" aria-label="${NAME[d]}"><path class="base" d="${arc(a-22.5+gap/2,a+22.5-gap/2,R)}"/><path class="glow" d="${arc(a-22.5+gap/2,a+22.5-gap/2,R)}" style="stroke-width:0;opacity:0"/><text x="${lx.toFixed(1)}" y="${(ly+6).toFixed(1)}" text-anchor="${anc}">${NAME[d]}</text><path d="${arc(a-22.5,a+22.5,R)}" stroke="transparent" stroke-width="56" fill="none"/></g>`});
+    h+=`<g class="seg" data-d="${d}" role="button" tabindex="0" aria-pressed="false" aria-label="${ALAB[d]}"><path class="base" d="${arc(a-22.5+gap/2,a+22.5-gap/2,R)}"/><path class="glow" d="${arc(a-22.5+gap/2,a+22.5-gap/2,R)}" style="stroke-width:0;opacity:0"/><text x="${lx.toFixed(1)}" y="${(ly+6).toFixed(1)}" text-anchor="${anc}">${NAME[d]}</text><path d="${arc(a-22.5,a+22.5,R)}" stroke="transparent" stroke-width="56" fill="none"/></g>`});
   $('#ring').innerHTML=h;
   $$('#ring .seg').forEach(g=>{g.addEventListener('click',()=>togglePick(g.dataset.d));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();togglePick(g.dataset.d)}})});
 }
@@ -1059,11 +1255,12 @@ function reveal(){const I=norm(parse(S.text));if(!I)return;ghostStop();
   $('#rvt').textContent=hearsLine(I);
   const H=hits(S.text);
   $('#rvw').textContent=H.length?('From your words: '+H.map(h=>'“'+h[0]+'”').join(', ')+(S.pvn?` and ${S.pvn} photo${S.pvn>1?'s':''}`:'')):(S.pvn?`From the ${S.pvn} photo${S.pvn>1?'s':''} you picked`:'From the feelings you tapped');
-  $('#rvb').innerHTML=top(I,4).map((d,k)=>`<span style="animation-delay:${.25+k*.12}s">${NAME[d]} ${Math.round(I[d]*100)}</span>`).join('');
+  $('#rvb').innerHTML=top(I,4).map((d,k)=>`<span style="animation-delay:${.25+k*.12}s">${FEEL[d]} ${Math.round(I[d]*100)}</span>`).join('');
+  rvScene();$('#rv').scrollTop=0;
   $('#rv').hidden=false;$('#hz').scrollIntoView({block:'center',behavior:'auto'});setTimeout(()=>$('#rvOk').focus({preventScroll:true}),60)}
 $('#hgo').addEventListener('click',()=>{if(hasFeeling())reveal()});
-$('#rvOk').addEventListener('click',()=>{$('#rv').hidden=true;go('fix')});
-$('#rvNo').addEventListener('click',()=>{$('#rv').hidden=true;$('#hq').focus()});
+$('#rvOk').addEventListener('click',()=>{$('#rv').hidden=true;sndOff();go('read')});
+$('#rvNo').addEventListener('click',()=>{$('#rv').hidden=true;sndOff();$('#hq').focus()});
 document.addEventListener('keydown',e=>{if(S.screen!=='feel')return;if(!$('#pp').hidden){if(/^[1-9]$/.test(e.key)){const c=$$('#ppg .ppc')[+e.key-1];if(c)mbToggle(+c.dataset.k)}if(e.key==='Escape')ppClose()}else if(!$('#rv').hidden&&e.key==='Escape'){$('#rv').hidden=true;$('#hq').focus()}});
 
 /* fix */
@@ -1127,10 +1324,10 @@ $('#toRead').addEventListener('click',()=>go('read'));
 let rt=[];
 function rRead(){
   rt.forEach(clearTimeout);rt=[];
-  S.intent=withWho(S.base);S.opts=pickThree();
-  const st=['Turning your words into a feeling profile',`Applying what's fixed: ${WHO.find(w=>w[0]===S.who)[1].toLowerCase()}, ${S.bud==='any'?'any budget':BUD.find(b=>b[0]===S.bud)[5]}, ${S.flex?'flexible dates, '+nn(S.fn):rShort(S.ci,S.n)}`,`Looking at ${M.length} creator moments: light, scale, water, people, time of day`,'Checking each against the creator\'s own words','Checking availability and estimated price for each stay'];
+  S.intent=norm(parse(S.text));S.opts=rankStories(S.intent);
+  const st=['Turning your words into a feeling profile',scLine()?`Applying your scene: ${scLine().toLowerCase()}`:'No scene picked, so Tria looks everywhere',`Reading ${ST.length} creator stories, ${MM.length} moments: light, scale, water, people, time of day`,'Checking each against the creator\'s own words','Ranking whole stories by the moment that fits you best'];
   $('#rsteps').innerHTML=st.map(x=>`<div class="rstep"><i></i>${esc(x)}</div>`).join('');
-  $('#scan').innerHTML=M.map(m=>`<div style="${bgi(m.i,m.g)}"></div>`).join('');
+  $('#scan').innerHTML=MM.slice(0,24).map(m=>`<div style="${bgi(m.i,m.g)}"></div>`).join('');
   const rs=$$('#rsteps .rstep'),sc=$$('#scan div'),dt=reduce?50:560;
   rs.forEach((r,k)=>rt.push(setTimeout(()=>{if(k)rs[k-1].className='rstep done';r.className='rstep run'},k*dt)));
   sc.forEach((d,k)=>rt.push(setTimeout(()=>d.classList.add('lit'),dt*2+k*(dt*2/sc.length))));
@@ -1138,7 +1335,7 @@ function rRead(){
 }
 
 /* results */
-const ibars=(I,m)=>D.filter((d,j)=>m||I[d]>0).map(d=>[d,D.indexOf(d)]).map(([d,j])=>`<div class="bar"><span>${NAME[d]}</span><div class="track"><span class="${m?'you':''}" style="width:${Math.round(I[d]*100)}%"></span>${m?`<span style="width:${Math.round(m.v[j]*100)}%;height:2px;top:1.5px"></span>`:''}</div><b>${Math.round((m?m.v[j]:I[d])*100)}</b></div>`).join('');
+const ibars=(I,m)=>D.filter((d,j)=>m||I[d]>0).map(d=>[d,D.indexOf(d)]).map(([d,j])=>`<div class="bar"><span>${FEEL[d]}</span><div class="track"><span class="${m?'you':''}" style="width:${Math.round(I[d]*100)}%"></span>${m?`<span style="width:${Math.round(m.v[j]*100)}%;height:2px;top:1.5px"></span>`:''}</div><b>${Math.round((m?m.v[j]:I[d])*100)}</b></div>`).join('');
 function flags(m,out,weak,free){const s=m.s,f=[];
   f.push(free?'<span class="flag good">Free cancellation</span>':'<span class="flag warn">Non-refundable</span>');
   if(s.rv<30)f.push(`<span class="flag warn">Only ${s.rv} reviews</span>`);
@@ -1147,35 +1344,105 @@ function flags(m,out,weak,free){const s=m.s,f=[];
   if(weak)f.push('<span class="flag warn">Weaker match</span>');
   if(s.adults)f.push('<span class="flag">Adults only</span>');
   return f.join('')}
-function whyOne(m){const t=D.map((d,j)=>[d,m.v[j]*S.intent[d]]).sort((a,b)=>b[1]-a[1]);return `<b style="font-weight:500;color:var(--gold)">${NAME[t[0][0]]}${t[1][1]>.2?' + '+NAME[t[1][0]]:''}</b> · ${esc(m.see.charAt(0).toUpperCase()+m.see.slice(1))}.`}
+function whyOne(m){const t=D.map((d,j)=>[d,m.v[j]*S.intent[d]]).sort((a,b)=>b[1]-a[1]);const x=m.see||m.d||'';return `<b style="font-weight:500;color:var(--gold)">${FEEL[t[0][0]]}${t[1][1]>.2?' + '+FEEL[t[1][0]]:''}</b>${x?' · '+esc(x.charAt(0).toUpperCase()+x.slice(1)).replace(/\.$/,'')+'.':''}`}
 function rResults(){
   $('#hears').textContent=hearsLine(S.intent);
   $('#ibars').innerHTML=ibars(S.intent);
-  $('#relax').innerHTML=`<p class="datew">${S.flex?`Flexible: best-value ${nn(S.fn)} for each place`:'Dates: '+rLong(S.ci,S.n)+' · '+nn(S.n)} · prices are estimates</p>`+(S.soldNote?`<div class="relax">${esc(S.soldNote)}</div>`:'')+(S.relaxed?`<div class="relax">${esc(S.relaxed)}</div>`:'')+(S.famNote?`<div class="relax">${esc(S.famNote)}</div>`:'');
-  const old=new Map($$('#opts .opt').map(c=>[c.dataset.id,c.getBoundingClientRect()]));
-  if(!S.opts.length){$('#opts').innerHTML=`<div class="relax" style="padding:16px"><b>Every stay that fits is full on ${rShort(S.ci,S.n)}.</b><br>Go back to pick other dates, or let Tria find the best dates for each place.<div style="margin-top:10px"><button type="button" class="btn" id="goFlex">Try flexible dates</button></div></div>`;$('#goFlex').addEventListener('click',()=>{S.flex=true;S.fn=S.n<=7?S.n:7;if(!FN.includes(S.fn))S.fn=3;S.opts=pickThree();rResults();side()});return}
-  $('#opts').innerHTML=S.opts.map((r,k)=>{const m=r.m;return `<button class="opt" type="button" data-id="${m.id}"><div class="pic"><div style="${bgi(m.i,m.g)}"></div><span class="rk">${k+1}</span><span class="fit">${r.f}% feel fit</span><span class="live">PREVIEW</span></div><div class="bd"><div class="t">${esc(m.t)}</div><div class="who">${esc(m.c)} · ${esc(m.p)}</div><div class="why">${whyOne(m)}</div><div class="stay"><span>${esc(m.s.n)}<small>${esc(m.s.l.split(' · ')[0])} · <span style="white-space:nowrap">★ ${m.s.r.toFixed(1)}</span></small></span><span style="text-align:right"><b>${usd(r.total)}</b><small>${rShort(r.ci,r.n)} · ~${usd(r.p)}/night est.</small></span></div><div>${flags(m,r.out,r.weak,r.free)}${S.flex?'<span class="flag good">Best value: '+rShort(r.ci,r.n)+'</span>':''}</div></div></button>`}).join('');
-  $$('#opts .opt').forEach(c=>{const o=old.get(c.dataset.id);if(o&&!reduce){const n=c.getBoundingClientRect();c.style.transition='none';c.style.transform=`translate(0,${o.top-n.top}px)`;requestAnimationFrame(()=>{c.style.transition='';c.style.transform=''})}
-    c.addEventListener('click',()=>{S.sel=+c.dataset.id;const o=S.opts.find(x=>x.m.id===S.sel);S.sci=o?o.ci:S.ci;S.sn=o?o.n:S.n;CAL.stay.key=null;S.room=0;S.shared=false;go('moment')})});
-  // preload stays
-  S.opts.forEach(r=>{const im=new Image();im.src=r.m.s.i});
+  $('#relax').innerHTML=scLine()?`<p class="datew">Scene: ${esc(scLine())}</p>`:'';
+  const old=new Map($$('#opts .opt').map(c=>[c.dataset.st,c.getBoundingClientRect()]));
+  $('#opts').innerHTML=S.opts.slice(0,3).map((r,k)=>storyCard(r,k)).join('');
+  const more=S.opts.slice(3,9);$('#morelab').hidden=!more.length;
+  $('#more').innerHTML=more.map(r=>`<button type="button" class="mini" data-st="${r.s.k}"><div style="${bgi(r.m.i,r.m.g)}"></div><span><b>${esc(r.s.t)}</b><small>${esc(r.s.c)} · ${r.f}% feel fit</small></span></button>`).join('');
+  $$('#opts .opt').forEach(c=>{const o=old.get(c.dataset.st);if(o&&!reduce){const n=c.getBoundingClientRect();c.style.transition='none';c.style.transform=`translate(0,${o.top-n.top}px)`;requestAnimationFrame(()=>{c.style.transition='';c.style.transform=''})}});
+  $$('#opts .opt,#more .mini').forEach(c=>c.addEventListener('click',()=>openStory(+c.dataset.st)));
+  wireMedia('#opts .opt');
 }
-const NUD=[['calm','Calmer'],['thrill','More adventure'],['romance','More romantic'],['awe','More epic'],['joy','More playful'],['wonder','More magical']];
+const NUD=[['healing','More restful'],['challenge','More adventure'],['connection','More together'],['wonder','More awe'],['joy','More playful'],['meaning','More meaning']];
 $('#nudge').innerHTML=NUD.map(n=>`<button type="button" data-n="${n[0]}">${n[1]}</button>`).join('');
-$$('#nudge button').forEach(b=>b.addEventListener('click',()=>{const d=b.dataset.n;const v={...S.intent};v[d]+=.6;if(d==='calm'){v.thrill*=.4;v.joy*=.7}if(d==='thrill'){v.calm*=.6;v.restore*=.6}const before=S.opts.map(r=>r.m.id).join();S.intent=norm(v);S.opts=pickThree();const same=before===S.opts.map(r=>r.m.id).join();$('#note').textContent=same?`Tria adjusted toward more ${NAME[d].toLowerCase()}. These three still fit best within what's fixed; loosen the budget to see others.`:`Tria adjusted: more ${NAME[d].toLowerCase()}. The list changed. In the live app this becomes part of your feel profile.`;rResults();side()}));
+$$('#nudge button').forEach(b=>b.addEventListener('click',()=>{const d=b.dataset.n;const v={...S.intent};v[d]+=.6;if(d==='healing'){v.challenge*=.4;v.joy*=.7}if(d==='challenge'){v.healing*=.6;v.escape*=.7}const before=S.opts.slice(0,3).map(r=>r.s.k).join();S.intent=norm(v);S.opts=rankStories(S.intent);const same=before===S.opts.slice(0,3).map(r=>r.s.k).join();$('#note').textContent=same?`Tria adjusted toward more ${FEEL[d].toLowerCase()}. These three stories still fit best.`:`Tria adjusted: more ${FEEL[d].toLowerCase()}. The stories changed. In the live app this becomes part of your feel profile.`;rResults();side()}));
 
-/* moment */
-function rMoment(){const m=M[S.sel];const r=S.opts.find(o=>o.m===m)||{f:fit(S.intent,m)};
-  $('#mimg').setAttribute('style',bgi(m.i,m.g));
-  $('#mwho').textContent=`${m.c} · ${m.p} · ${r.f}% feel fit`;$('#mt').textContent=m.t;
-  $('#mq').textContent=m.w?`“${m.w}”`:'Posted without words. Tria reads the photo only and keeps every claim to what is visible.';
+/* ---------- scene: same feeling, different places (push–pull) ---------- */
+const WH=[['sea','Sea & coast'],['mtn','Mountains & snow'],['forest','Forest & jungle'],['city','Quiet city']];
+const TM=[['sunrise','Sunrise'],['day','Daytime'],['golden','Golden hour'],['night','After dark']];
+const AT=[['misty','Misty'],['warm','Warm & sunlit'],['vast','Wild & vast'],['intimate','Quiet & intimate'],['lively','Lively']];
+// scene is a soft preference: with no scene picked, fit is the feeling alone; with a scene, 70% feeling + 30% how much of the scene the moment has
+function sceneMatch(m){const c=S.sc;let w=0,h=0;if(c.wh){w+=.5;if(m.wh===c.wh)h+=.5}if(c.tm){w+=.25;if(m.tm===c.tm)h+=.25}if(c.at.length){w+=.25;h+=.25*c.at.filter(a=>(m.at||[]).includes(a)).length/c.at.length}return w?h/w:null}
+function mfit(I,m){const f=fit(I,m),sm=sceneMatch(m);return Math.max(1,Math.min(99,Math.round(sm==null?f:.7*f+30*sm)))}
+function rankMoments(I){return MM.map(m=>({m,f:mfit(I,m)})).sort((a,b)=>b.f-a.f)}
+function rankStories(I){return ST.map(s=>{const f=s.mo.map(m=>mfit(I,m));const bi=f.indexOf(Math.max(...f));const mean=f.reduce((a,b)=>a+b,0)/f.length;return {s,m:s.mo[bi],f:Math.max(1,Math.min(99,Math.round(.6*f[bi]+.4*mean)))}}).sort((a,b)=>b.f-a.f)}
+function scLine(){const c=S.sc,p=[];if(c.wh)p.push(WH.find(x=>x[0]===c.wh)[1]);if(c.tm)p.push(TM.find(x=>x[0]===c.tm)[1]);c.at.forEach(a=>p.push(AT.find(x=>x[0]===a)[1]));return p.join(' · ')}
+function scPic(key,val,I){let best=null,bf=-1;MM.forEach(m=>{if(key==='at'?!(m.at||[]).includes(val):m[key]!==val)return;const f=fit(I,m);if(f>bf){bf=f;best=m}});return best}
+function scCards(el,list,key,I){$(el).innerHTML=list.map(([v,l])=>{const m=scPic(key,v,I);if(!m)return '';const on=key==='at'?S.sc.at.includes(v):S.sc[key]===v;return `<button type="button" class="scc" data-k="${key}" data-v="${v}" aria-pressed="${on}"><div style="${bgi(m.i,m.g)}"></div><span>${l}</span></button>`}).join('')}
+const vidTag=m=>m.vid?`<video muted loop playsinline preload="none" poster="${m.i}" src="${m.vid}" aria-hidden="true"></video>`:'';
+const mediaTag=m=>m.vid?'<span class="tg">Clip</span>':'<span class="tg">Photo · clip coming</span>';
+function tileHTML(m,f){return `<button type="button" class="mtile" data-mid="${m.mid}"><div class="pic"><div style="${bgi(m.i,m.g)}"></div>${vidTag(m)}${mediaTag(m)}<span class="fit">${f}% feel fit</span></div><div class="bd"><div class="t"><i>${nn2(m.n)}</i> ${stTitle(m)}</div><div class="who">${esc(m.c)} · ${esc(m.p)}</div></div></button>`}
+function wireMedia(sel){$$(sel).forEach(t=>{const v=t.querySelector('video');t.addEventListener('mouseenter',()=>{$$('video').forEach(o=>{if(o!==v)o.pause()});if(v&&!reduce){t.classList.add('playing');v.play().catch(()=>{})}const mid=t.dataset.mid;const m=mid!=null?MM[+mid]:(t.dataset.st!=null?(S.opts.find(r=>r.s.k===+t.dataset.st)||{}).m:null);if(m)sndM(m)});t.addEventListener('mouseleave',()=>{if(v){v.pause();t.classList.remove('playing')}sndOff()})})}
+function rvScene(){const I=norm(parse(S.text));if(!I)return;
+  scCards('#scWhere',WH,'wh',I);scCards('#scWhen',TM,'tm',I);scCards('#scAtm',AT,'at',I);
+  $$('#rv .scc').forEach(b=>{b.addEventListener('click',()=>{const k=b.dataset.k,v=b.dataset.v;if(k==='at'){const a=S.sc.at,i=a.indexOf(v);if(i>=0)a.splice(i,1);else{if(a.length>=2)a.shift();a.push(v)}}else S.sc[k]=S.sc[k]===v?null:v;rvScene()});
+    b.addEventListener('mouseenter',()=>snd(b.dataset.v));b.addEventListener('mouseleave',()=>sndOff())});
+  $('#rvSum').textContent=scLine()?'Your scene: '+scLine():'Anywhere, any time. Pick a scene, or leave it open.';
+  $('#rvSur').hidden=!scLine();
+  $('#rvTiles').innerHTML=rankMoments(I).slice(0,3).map(x=>tileHTML(x.m,x.f)).join('');
+  wireMedia('#rvTiles .mtile');
+  $$('#rvTiles .mtile').forEach(t=>t.addEventListener('click',()=>{const m=MM[+t.dataset.mid];$('#rv').hidden=true;S.intent=norm(parse(S.text));S.opts=rankStories(S.intent);openStory(m.st,m.mid)}))}
+$('#rvRef').addEventListener('click',()=>{const o=$('#rvMore').hidden;$('#rvMore').hidden=!o;$('#rvRef').setAttribute('aria-expanded',o);$('#rvRef').textContent=o?'Refine the scene −':'Refine the scene +'});
+$('#rvSur').addEventListener('click',()=>{S.sc={wh:null,tm:null,at:[]};rvScene()});
+
+/* ---------- stories ---------- */
+function storyCard(r,k){const s=r.s,m=r.m;return `<button class="opt" type="button" data-st="${s.k}"><div class="pic"><div style="${bgi(m.i,m.g)}"></div>${vidTag(m)}<span class="rk">${k+1}</span><span class="fit">${r.f}% feel fit</span>${mediaTag(m)}</div><div class="bd"><div class="t">${esc(s.t)}</div><div class="who">${esc(s.c)} · ${esc(s.p)}${s.one?' · a single moment':` · ${s.mo.length} moment${s.mo.length>1?'s':''}`}</div><div class="why">${whyOne(m)}</div><div class="mm"><small>${s.one?'THE MOMENT':'A MOMENT THAT FITS YOUR FEELING'}</small>${nn2(m.n)} · ${esc(m.t)}</div><div class="cta">${s.one?'See the moment →':'Explore the full story →'}</div></div></button>`}
+function openStory(k,mid){const s=ST[k];const r=S.opts.find(o=>o.s===s);S.story=k;S.smid=mid!=null?mid:(r?r.m.mid:s.mo[0].mid);
+  const sm=MM[S.smid];const bk=sm.s?sm:s.mo.find(m=>m.s);S.sel=bk?bk.id:null;S.sci=S.ci;S.sn=S.n;CAL.stay.key=null;S.room=0;S.shared=false;go('moment')}
+function rMoment(){const s=ST[S.story];if(!s)return;const best=(S.opts.find(o=>o.s===s)||{}).m;
+  const hero=best||s.mo[0];$('#mimg').setAttribute('style',bgi(hero.i,hero.g));
+  $('#stk').textContent=(s.one?'A MOMENT':'A STORY')+' BY '+s.c.toUpperCase()+' · '+s.p.toUpperCase();
+  $('#stt').textContent=s.t;$('#sts').textContent=s.sum||'';
+  const L=$('#stlink');if(s.id){L.href=TRP+s.id;L.hidden=false}else L.hidden=true;
+  $('#stn').textContent=s.one?'1 MOMENT':s.mo.length+' MOMENTS';
+  $('#tline').innerHTML=s.mo.map(m=>`<button type="button" class="tli${m.mid===S.smid?' on':''}" data-mid="${m.mid}"><div class="th" style="${bgi(m.i,m.g)}">${m.vid?'<span class="tg">Clip</span>':''}</div><div><b><i>${nn2(m.n)}</i> ${esc(m.t)}</b><span>${esc(m.p)}</span>${m===best?'<em>Matched your feeling</em>':''}${(m.q||m.w)?`<q>${esc(m.q||m.w)}</q>`:''}</div></button>`).join('');
+  $$('#tline .tli').forEach(b=>{b.addEventListener('click',()=>{S.smid=+b.dataset.mid;rMoment();$('#mpic').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})});b.addEventListener('mouseenter',()=>sndM(MM[+b.dataset.mid]));b.addEventListener('mouseleave',()=>sndOff())});
+  const m=MM[S.smid],f=mfit(S.intent,m);
+  $('#mpic').innerHTML=`<div style="${bgi(m.i,m.g)}"></div>${vidTag(m)}${mediaTag(m)}`;$('#mpic').dataset.mid=m.mid;
+  const v=$('#mpic video');$('#mpic').classList.remove('playing');if(v&&!reduce){$('#mpic').classList.add('playing');v.play().catch(()=>{})}
+  $('#mlab').textContent=m===best?'THE MOMENT THAT MATCHED YOU':'ANOTHER MOMENT IN THIS STORY';
+  $('#mwho').textContent=`${nn2(m.n)} · ${m.c} · ${m.p} · ${f}% feel fit`;$('#mt').textContent=m.t;
+  const words=m.q||m.w||'';
+  $('#mq').textContent=words?`“${words}”`:(m.vid?'Posted without words. Tria reads what the clip shows and keeps every claim to what is visible.':'Posted without words. Tria reads the photo only and keeps every claim to what is visible.');
   const lack=D.filter((d,j)=>S.intent[d]>=.6&&m.v[j]<.35);
-  const li=[`<li><b>In the photo:</b> ${esc(m.see)}.</li>`];
-  if(m.w)li.push(`<li><b>In ${esc(m.c)}'s words:</b> the quote above backs the match up, so it doesn't rest on the picture alone.</li>`);
-  li.push(`<li><b>What you'd do:</b> ${esc(m.d)}</li>`);
-  if(lack.length)li.push(`<li><b>Less of:</b> ${lack.map(d=>NAME[d].toLowerCase()).join(', ')}. Tria says so instead of overselling.</li>`);
+  const li=[];
+  if(m.see)li.push(`<li><b>In the photo:</b> ${esc(m.see)}.</li>`);
+  if(words)li.push(`<li><b>In ${esc(m.c)}'s words:</b> the quote above backs the match up, so it doesn't rest on the picture alone.</li>`);
+  if(m.d)li.push(`<li><b>${m.s?'What you\'d do':'What it\'s like'}:</b> ${esc(m.d)}</li>`);
+  const sl=[];if(S.sc.wh&&m.wh===S.sc.wh)sl.push(WH.find(x=>x[0]===m.wh)[1]);if(S.sc.tm&&m.tm===S.sc.tm)sl.push(TM.find(x=>x[0]===m.tm)[1]);S.sc.at.forEach(a=>{if((m.at||[]).includes(a))sl.push(AT.find(x=>x[0]===a)[1])});
+  if(sl.length)li.push(`<li><b>Your scene:</b> ${esc(sl.join(' · '))}.</li>`);
+  if(lack.length)li.push(`<li><b>Less of:</b> ${lack.map(d=>FEEL[d].toLowerCase()).join(', ')}. Tria says so instead of overselling.</li>`);
   $('#mwhy').innerHTML=li.join('');$('#mbars').innerHTML=ibars(S.intent,m);
-  $('#mstay').innerHTML=`<div class="staycard"><div class="p" style="${bgi(m.s.i)}"></div><div><b>${esc(m.s.n)}</b><span>${esc(m.s.l)}</span><br><span class="score"><b>${m.s.r.toFixed(1)}</b>${m.s.rv.toLocaleString('en-US')} reviews</span> <span>· ~${usd(cost(m,S.sci,S.sn).avg||m.s.p)}/night est. · ${rShort(S.sci,S.sn)}</span>${m.s.x?`<p class="small" style="margin:6px 0 0;color:var(--warn)">${esc(m.s.x)}</p>`:''}</div></div>`}
+  const bk=S.sel!=null?M[S.sel]:null;
+  if(bk){$('#mstay').innerHTML=`<div class="staycard"><div class="p" style="${bgi(bk.s.i)}"></div><div><b>${esc(bk.s.n)}</b><span>${esc(bk.s.l)}</span><br><span class="score"><b>${bk.s.r.toFixed(1)}</b>${bk.s.rv.toLocaleString('en-US')} reviews</span> <span>· ~${usd(cost(bk,S.sci,S.sn).avg||bk.s.p)}/night est. · ${rShort(S.sci,S.sn)}</span>${bk!==m?`<p class="small" style="margin:6px 0 0">Tied to “${esc(bk.t)}” in this story.</p>`:''}${bk.s.x?`<p class="small" style="margin:6px 0 0;color:var(--warn)">${esc(bk.s.x)}</p>`:''}</div></div>`;$('#toStay').hidden=false;$('#toStayExt').hidden=true}
+  else if(s.stay){$('#mstay').innerHTML=`<div class="staycard"><div class="p" style="${bgi(s.stay.i)}"></div><div><b>${esc(s.stay.n)}</b><span>${esc(s.stay.l)}</span><br><span class="small">From ${esc(s.c)}'s story. Live rates and rooms are on Trepic.</span></div></div>`;$('#toStay').hidden=true;const e=$('#toStayExt');e.href=TAPP+s.stay.h;e.hidden=false}
+  else{$('#mstay').innerHTML='<p class="small" style="margin:0">No stay is tagged in this story yet. Tria won\'t guess one.</p>';$('#toStay').hidden=true;$('#toStayExt').hidden=true}
+  if(SND.on)sndM(m)}
+
+/* ---------- ambient sound: generated in the browser, off by default ---------- */
+const SND={on:false,ctx:null,cur:null};
+const SCAPE={sea:'waves',mtn:'wind',forest:'rain',city:'hum',sunrise:'wind',day:'wind',golden:'waves',night:'hum',misty:'wind',warm:'waves',vast:'wind',intimate:'fire',lively:'hum'};
+function sndInit(){if(SND.ctx)return true;const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;const c=SND.ctx=new C();SND.master=c.createGain();SND.master.gain.value=0;SND.master.connect(c.destination);
+  const len=c.sampleRate*2;const mk=f=>{const b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);f(d);return b};
+  SND.white=mk(d=>{for(let i=0;i<len;i++)d[i]=Math.random()*2-1});SND.brown=mk(d=>{let l=0;for(let i=0;i<len;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}});return true}
+function noiseSrc(b){const s=SND.ctx.createBufferSource();s.buffer=b;s.loop=true;return s}
+function build(kind){const c=SND.ctx,out=c.createGain();out.gain.value=0;out.connect(SND.master);const nodes=[];const chain=(src,type,freq,gain,q)=>{const f=c.createBiquadFilter();f.type=type;f.frequency.value=freq;if(q)f.Q.value=q;const g=c.createGain();g.gain.value=gain;src.connect(f);f.connect(g);g.connect(out);src.start();nodes.push(src);return {f,g}};
+  if(kind==='waves'){const {g}=chain(noiseSrc(SND.brown),'lowpass',620,.5);const l=c.createOscillator(),lg=c.createGain();l.frequency.value=.11;lg.gain.value=.42;l.connect(lg);lg.connect(g.gain);l.start();nodes.push(l)}
+  if(kind==='wind'){const {f}=chain(noiseSrc(SND.white),'bandpass',520,.16,.8);const l=c.createOscillator(),lg=c.createGain();l.frequency.value=.07;lg.gain.value=320;l.connect(lg);lg.connect(f.frequency);l.start();nodes.push(l)}
+  if(kind==='rain')chain(noiseSrc(SND.white),'highpass',1400,.1);
+  if(kind==='hum'){chain(noiseSrc(SND.brown),'lowpass',240,.32);const o=c.createOscillator(),og=c.createGain();o.frequency.value=110;og.gain.value=.012;o.connect(og);og.connect(out);o.start();nodes.push(o)}
+  if(kind==='fire'){chain(noiseSrc(SND.brown),'lowpass',380,.28);const v={out};const cr=()=>{if(SND.cur!==v.self)return;const t=c.currentTime,s=c.createBufferSource(),bp=c.createBiquadFilter(),eg=c.createGain();s.buffer=SND.white;bp.type='bandpass';bp.frequency.value=1800+Math.random()*3200;eg.gain.setValueAtTime(.0001,t);eg.gain.exponentialRampToValueAtTime(.06+.22*Math.random(),t+.005);eg.gain.exponentialRampToValueAtTime(.0001,t+.07);s.connect(bp);bp.connect(eg);eg.connect(out);s.start(t,Math.random());s.stop(t+.09);setTimeout(cr,70+Math.random()*420)};const self={out,nodes,kind};v.self=self;setTimeout(cr,120);return self}
+  return {out,nodes,kind}}
+function snd(key){if(!SND.on||!SND.ctx)return;const kind=SCAPE[key]||key;if(SND.cur&&SND.cur.kind===kind)return;sndOff();const v=build(kind);SND.cur=v;v.out.gain.setTargetAtTime(1,SND.ctx.currentTime,.45)}
+function sndM(m){if(!m)return;snd((m.at||[]).includes('intimate')&&!m.wh?'intimate':(m.wh||(m.at||[])[0]||m.tm||'day'))}
+function sndOff(){const v=SND.cur;if(!v||!SND.ctx)return;SND.cur=null;v.out.gain.setTargetAtTime(0,SND.ctx.currentTime,.35);setTimeout(()=>{v.nodes.forEach(n=>{try{n.stop()}catch(e){}});try{v.out.disconnect()}catch(e){}},1800)}
+function sndUI(){const b=$('#sndb');b.setAttribute('aria-pressed',SND.on);b.innerHTML=`<i aria-hidden="true">${SND.on?'♪':'♪'}</i>${SND.on?'Sound on':'Sound off'}`}
+$('#sndb').addEventListener('click',()=>{if(!sndInit())return;SND.ctx.resume();SND.on=!SND.on;SND.master.gain.setTargetAtTime(SND.on?.5:0,SND.ctx.currentTime,.2);if(!SND.on)sndOff();else if(S.screen==='moment'&&S.smid!=null)sndM(MM[S.smid]);sndUI()});
+sndUI();
 
 /* stay */
 function rooms(m){const c=cost(m,S.sci,S.sn);const avg=c.ok?c.avg:m.s.p;return m.s.rooms?m.s.rooms.map(r=>[r[0],Math.round(r[1]*avg/m.s.rooms[0][1])]):[['Best available room',Math.round(avg)]]}
@@ -1221,7 +1488,7 @@ $('#restart').addEventListener('click',restart);$('#restart2').addEventListener(
 
 
 /* ---------- The Route: the journey as a path ---------- */
-const STOPS=[['welcome','Inspired'],['feel','Feel'],['fix','Frame'],['read','Tria reads'],['results','Choose'],['moment','Proof'],['stay','Stay'],['pay','Confirm'],['done','Go']];
+const STOPS=[['welcome','Inspired'],['feel','Feel'],['read','Tria reads'],['results','Stories'],['moment','Story'],['stay','Stay'],['pay','Confirm'],['done','Go']];
 const RT={};
 function curve(P){let d=`M${P[0][0]},${P[0][1]}`;for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];d+=` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}return d}
 function routeSVG(el,mode,cur){const N=STOPS.length;let W,H,P;
@@ -1250,12 +1517,11 @@ let rdT;addEventListener('resize',()=>{clearTimeout(rdT);rdT=setTimeout(()=>{if(
 
 /* ---------- behind the scenes (for investors) ---------- */
 function side(){const s=S.screen;const W={
- welcome:['Behind the scenes','The investor is the traveler now. Everything that follows runs on real Trepic data: 12 creator moments from the closed beta, and the real stay behind each one with Trepic\'s live rate, rating and cancellation policy for 14–17 Jan 2027.',''],
- feel:['Start with a feeling','<span class="big">59%</span><br>of travelers have no destination in mind when they decide to travel. So the first question isn\'t “where?”. As they type, Tria shows what it understood and a real moment that matches, live.','Expedia Group &amp; Luth Research, 2023 · Ring layout follows Russell\'s circumplex model of affect (1980)'],
- fix:['Gates before dreams','People rule trips out on cost and dates; they don\'t dream about them. Those who start unsure about cost book <b style="color:#fff">52%</b> of the time vs <b style="color:#fff">75%</b>. So Tria asks what\'s fixed, then never shows what\'s out of reach. The calendar takes any dates and colours each day by typical price (Hopper-style), with a nudge when shifting a day or two saves money; “flexible” lets Tria find the best-value dates per place. Prices here are estimates modelled on Trepic rates.','YouGov, The travel decision journey 2027'],
- read:['What Tria is doing','A language model turns the sentence into a blend of eight feelings. A vision-language model has already read each creator photo. Every match must be supported by the photo or the creator\'s words.','In this prototype the photo readings were prepared in advance; in the product they run when a moment is posted.'],
- results:['Three, not thirty','Ranked by how strongly each moment carries the whole feeling, after your limits. Every option shows the honest total and its trade-offs: refund policy, few reviews, distance.',`Feel fit = how much of what you asked for this moment carries. Top fit right now: ${S.opts[0]?S.opts[0].f+'%':'–'}.`],
- moment:['Proof from a real person','The reason to trust it is a traveler who was there, in their own words, not an ad. Tria also says what the moment has less of.',''],
+ welcome:['Behind the scenes',`The investor is the traveler now. Everything that follows runs on real Trepic content: ${ST.length} creator stories and posts (${MM.length} moments, ${MM.filter(m=>m.vid).length} with video) read from trepic.app on 3 Dec 2026, and real stays with Trepic's rates.`,''],
+ feel:['Start with a feeling','<span class="big">59%</span><br>of travelers have no destination in mind when they decide to travel. So the first question isn\'t “where?”. The ring holds Trepic\'s seven travel motivations plus Joy. After “That\'s how I want to feel”, Tria asks where you picture it: same feeling, different places.','Expedia Group &amp; Luth Research, 2023 · Motivations: Trepic, Key Motivations for Travel · Scene = push–pull motivation (Dann 1977; Crompton 1979)'],
+ read:['What Tria is doing','A language model turns the sentence into a blend of eight motivations. Each creator moment has already been read: what\'s in the photo or clip, the creator\'s words, and the scene. Every match must be supported by them.','In this prototype the readings were prepared in advance (hand-scored from the creator\'s words and Trepic\'s own vibe tags); in the product they run when a moment is posted.'],
+ results:['Three stories, not thirty results','Ranked by how strongly each creator story carries the whole feeling, with the scene you pictured counting for 30%. No prices here on purpose: this is the inspiration step.',`Feel fit = how well the story lines up with what you asked for; it is an alignment score, not a probability. Story fit = 60% its best moment + 40% the rest. Top fit right now: ${S.opts[0]?S.opts[0].f+'%':'–'}.`],
+ moment:['The whole story','A traveler who was there, in their own words, moment by moment. Tria shows which moment matched you, why, and what it has less of. Tap any moment to explore it.',''],
  stay:['Coordination closes bookings','The final trigger to book is confirmed dates (28%) or the other people being ready (15%), more than cost (12%). One tap asks your travel partner.','YouGov, The travel decision journey 2027'],
  pay:['You decide, not the AI','<span class="big">66%</span><br>wouldn\'t trust an AI assistant to book for them. Tria suggests; the traveler confirms, with the total and the cancellation policy in plain view.','Expedia Group, The AI Trust Gap, Apr 2026'],
  done:['The Trepic loop','The creator whose moment inspired the trip earns from the booking. The booking teaches the Feel Engine which feelings convert. More creators, better matches, more bookings.','']}[s];
@@ -1264,11 +1530,10 @@ function side(){const s=S.screen;const W={
 /* ---------- presenter notes ---------- */
 const NOTES={concept:['The idea','Walk the plates top to bottom: the shift (59%, 81%, 76%), the problem (303 minutes, 141 pages), how people decide (gate, fit, confidence, commit), the six rules, why it\'s different, why Trepic wins. Then click “Try it as a traveler”.'],
 welcome:['Hand it over','Give the investor the mouse. Say: you\'re planning your next trip, but you don\'t know where yet.'],
-feel:['The Feeling Horizon','Let them type. As they type, Tria underlines the feeling words, the ring glows, and the photo behind them changes to a real creator moment that matches. If they freeze, tap “Pick a picture”: three quick this-or-that choices. Then “That\'s how I want to feel” shows the reveal. Fallback: “Classic view” bottom right.'],
-fix:['What\'s fixed','Point out: budget and dates are gates, not wishes. Pick any check-in and check-out: green days are cheaper, terracotta pricier. Show the “Use these dates” nudge, or flip “My dates are flexible” and pick a trip length. “With family” hides adults-only stays.'],
+feel:['The Feeling Horizon','Let them type. The ring words are Trepic\'s motivations (Escape, Challenge, Meaning, Connection, Wonder, New Beginnings, Healing) plus Joy. Click “That\'s how I want to feel”: Tria hears, then asks where they picture it. The scene cards are real creator photos; hover a moment tile to play a clip where there is one. Sound is off by default: the Sound button top right adds a generated ambience.'],
 read:['Reading','Narrate the steps. Mention the prepared photo readings honestly if asked.'],
-results:['Three options','Hover for motion. Point to the honest flags. Tap a nudge (“Calmer”) to show it re-ranks.'],
-moment:['Proof','Read the creator\'s quote aloud. Point to “Less of”.'],
+results:['Three stories','Point out: whole creator stories, no prices yet. Hover a card for a clip. Tap a nudge (“More awe”) to show it re-ranks; “More that fit” lets them keep browsing.'],
+moment:['The story','Read the creator\'s quote aloud. Tap another moment in the story. Point to “Less of”. Stories without a bookable stay in the demo link to the stay on Trepic.'],
 stay:['The stay','The calendar shows this stay\'s estimated price for every night; striped days are weekends Trepic showed as full. Try a range across a full day to show the guard. Rating is real from Trepic. On Azulik (Kimi\'s own moment) there are real room types. Tap “Ask them” to show coordination.'],
 pay:['Confirm','Stress: AI never books alone. Demo mode, nothing charged.'],
 done:['Close','The creator earns. That\'s the flywheel. Then: questions.']};
@@ -1278,7 +1543,7 @@ $('#nbtn').addEventListener('click',tog);
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='n'||e.key==='N')tog();if(e.key==='Escape')$('#smodal').classList.remove('on')});
 
 /* device toggle */
-function setDev(d){if(typeof ppClose==='function'&&!$('#pp').hidden)ppClose();$('#app').classList.toggle('desk',d==='desk');Object.keys(RT).forEach(k=>delete RT[k]);setTimeout(routeDraw,0);if(typeof calDraw==='function'&&S){if(S.screen==='fix')calDraw('fix');if(S.screen==='stay'&&S.sel!=null)calDraw('stay')}$$('#dev button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dev===d));try{localStorage.setItem('trepicDev',d)}catch(e){}}
+function setDev(d){if(typeof ppClose==='function'&&!$('#pp').hidden)ppClose();$('#app').classList.toggle('desk',d==='desk');Object.keys(RT).forEach(k=>delete RT[k]);setTimeout(routeDraw,0);if(typeof calDraw==='function'&&S){if(S.screen==='stay'&&S.sel!=null)calDraw('stay')}$$('#dev button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dev===d));try{localStorage.setItem('trepicDev',d)}catch(e){}}
 $$('#dev button').forEach(b=>b.addEventListener('click',()=>{setDev(b.dataset.dev);if(S.screen==='results')rResults()}));
 {let d=null;try{d=localStorage.getItem('trepicDev')}catch(e){}setDev(innerWidth<760?'phone':(d||'desk'))}
 route();go('welcome',false);
