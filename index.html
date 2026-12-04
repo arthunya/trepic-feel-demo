@@ -600,9 +600,13 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .rvsteps li.on{color:var(--gold2);font-weight:500}.rvsteps li.done{color:rgba(255,255,255,.75)}
 .rvp[hidden]{display:none}
 .rvw b{font-weight:400;color:#fff}
-#app.desk .rvt{font-size:clamp(38px,4vw,54px);max-width:900px;margin-left:auto;margin-right:auto}
+#app.desk .rvt{font-size:clamp(36px,3.6vw,50px);max-width:900px;margin:8px auto 4px}
 #app.desk .rvt2{font-size:clamp(36px,3.6vw,50px)}
-.rvl{display:grid;gap:14px;max-width:640px;margin:22px auto 0;text-align:left}
+.rvl{display:grid;gap:10px;max-width:640px;margin:14px auto 0;text-align:left}
+.rvln{padding-top:10px!important}
+.rvch span{font-size:21px!important;padding:4px 12px!important}
+#app.desk .rvx{margin-top:16px}
+#app.desk .rv{padding-top:28px}
 .rvln{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;align-items:center;border-top:1px solid rgba(215,181,122,.22);padding-top:14px}
 .rvln[hidden]{display:none}
 .rvln>span{font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,.6)}
@@ -612,8 +616,9 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .rvact{justify-content:center}
 #app.desk .rvp .rvact{position:static;margin:28px 0 0;padding:0 0 32px;background:none}
 #app.desk #rvP2 .rvact{position:sticky;bottom:0;margin:22px -40px 0;padding:16px 40px 22px;background:linear-gradient(180deg,rgba(10,8,6,0),rgba(10,8,6,.96) 40%)}
-#app.desk .scg.sc5{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:18px}
-.scg.sc5 .scc{aspect-ratio:3/4}
+#app.desk .scg.sc7{grid-template-columns:repeat(7,minmax(0,1fr))}
+#app.desk .rvin>.rvact{position:sticky;bottom:0;z-index:2;margin:18px -40px 0;padding:16px 40px 22px;background:linear-gradient(180deg,rgba(11,9,7,0),rgba(11,9,7,.96) 40%)}
+.scg.sc7 .scc{aspect-ratio:3/4}
 .scc span small{display:block;font-size:12px;color:rgba(255,255,255,.75);margin-top:2px}
 .rvp>.rvw{margin-top:4px}
 .scc[aria-pressed=true] span:after{content:none}
@@ -751,7 +756,7 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
     </div>
 
     <div class="phone" id="phone">
-      <div class="ph-top"><button class="back" id="back" aria-label="Back" hidden>‹</button><span class="wm"><img src="assets/trepic-wordmark.png" alt="Trepic" width="128" height="20"></span><button type="button" class="sndb" id="sndb" aria-pressed="false"></button><span class="webnav" aria-hidden="true"><span class="on">Explore</span><span>Following</span><span>Saved</span><span>Alerts</span><span class="av">A</span></span><span class="sp" style="width:36px"></span></div>
+      <div class="ph-top"><button class="back" id="back" aria-label="Back" hidden>‹</button><span class="wm"><img src="assets/trepic-wordmark.png" alt="Trepic" width="128" height="20"></span><span class="webnav" aria-hidden="true"><span class="on">Explore</span><span>Following</span><span>Saved</span><span>Alerts</span><span class="av">A</span></span><span class="sp" style="width:36px"></span></div>
       <div class="rmini" id="rmini" aria-hidden="true"></div>
       <div class="scr" id="scr">
 
@@ -795,29 +800,19 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 
             <div class="rv" id="rv" role="dialog" aria-modal="true" aria-labelledby="rvt" hidden>
               <div class="rvin">
-                <ol class="rvsteps" aria-label="Steps"><li class="on" id="rvs1">1 · Understand</li><li id="rvs2">2 · Imagine</li><li>3 · Discover</li></ol>
-                <div class="rvp" id="rvP1">
-                  <div class="heye"><span>TRIA</span> HEARS</div>
-                  <div class="rvw" id="rvw"></div>
-                  <h2 class="rvt" id="rvt"></h2>
-                  <div class="rvl">
-                    <div class="rvln"><span>WHY YOU'RE GOING</span><div class="rvch" id="rvMot"></div></div>
-                    <div class="rvln" id="rvFeelRow"><span>COME HOME FEELING</span><div class="rvch" id="rvFeel"></div></div>
-                  </div>
-                  <div class="hacts rvact"><button type="button" class="btn" id="rvOk">Yes, that's what I mean →</button><button type="button" class="btn line" id="rvNo" style="color:#fff;border-color:rgba(255,255,255,.5)">Not quite, let me change it</button></div>
+                <div class="heye"><span>TRIA</span> HEARS</div>
+                <div class="rvw" id="rvw"></div>
+                <h2 class="rvt" id="rvt"></h2>
+                <div class="rvl">
+                  <div class="rvln"><span>WHY YOU'RE GOING</span><div class="rvch" id="rvMot"></div></div>
+                  <div class="rvln" id="rvFeelRow"><span>COME HOME FEELING</span><div class="rvch" id="rvFeel"></div></div>
                 </div>
-                <div class="rvp" id="rvP2" hidden>
-                  <div class="heye"><span>TRIA</span> IMAGINE</div>
-                  <h2 class="rvt rvt2">Which scene would you step into?</h2>
-                  <div class="rvw">There's no right answer. Pick one or two, or let Tria surprise you.</div>
-                  <div class="scg sc5" id="scWhere"></div>
-                  <div class="rvrow"><button type="button" class="rvref" id="rvRef" aria-expanded="false" aria-controls="rvMore">More ways to picture it +</button><span class="rvsum" id="rvSum" aria-live="polite"></span><button type="button" class="rvref" id="rvSur">Surprise me</button></div>
-                  <div id="rvMore" hidden>
-                    <div class="rvk">WHEN?</div><div class="scg sm" id="scWhen"></div>
-                    <div class="rvk">ATMOSPHERE? <span>Up to two</span></div><div class="scg sm" id="scAtm"></div>
-                  </div>
-                  <div class="hacts rvact"><button type="button" class="btn" id="rvGo">Show me stories →</button><button type="button" class="btn line" id="rvBack" style="color:#fff;border-color:rgba(255,255,255,.5)">‹ Back</button></div>
+                <div class="rvx">
+                  <div class="rvk">WHICH SCENE WOULD YOU STEP INTO? <span>Optional. Pick up to two.</span></div>
+                  <div class="scg sc7" id="scWhere"></div>
+                  <div class="rvrow"><span class="rvsum" id="rvSum" aria-live="polite"></span><button type="button" class="rvref" id="rvSur">Surprise me</button></div>
                 </div>
+                <div class="hacts rvact"><button type="button" class="btn" id="rvOk">That's me →</button><button type="button" class="btn line" id="rvNo" style="color:#fff;border-color:rgba(255,255,255,.5)">Not quite</button></div>
               </div>
             </div>
           </div>
@@ -1079,6 +1074,15 @@ const ST=[
 const MM=[];
 ST.forEach((s,si)=>{s.k=si;s.mo=s.mo.map((x,j)=>{const m=typeof x==='number'?M[x]:x;m.st=si;m.n=j+1;if(m.c==null)m.c=s.c;m.mid=MM.length;MM.push(m);return m});
   if(s.one){const m=s.mo[0];s.t=m.t;s.c=m.c;s.p=m.p;s.sum=m.w||m.d}});
+
+// landscape tags (hand-assigned for the demo from each moment's title, words and photo)
+const LS={'Icebergs at Jökulsárlón at first light':['snow'],'Lighthouse sunset on the Ayrshire coast':['beach'],'Stillness at Amangiri':['desert'],'Home in the jungle':['forest'],'Island Hopping in the Maldivian Sky':['beach'],'A swim to cool off':['forest'],"Ronda's Ancient Rhythms and Stunning Heights":['mountains','towns'],"Immersed in nature's embrace, a sanctuary found.":['forest','beach'],'Mornings in Ubud':['forest'],'Candlelight Concerts in San Jose':['towns'],'A Sleigh Ride':['snow','mountains'],'Uluwatu, Pool to Ocean':['beach'],
+'First light over Hamnøy':['mountains'],'A red rorbu on the water':['mountains'],'Snowshoes and silence':['snow','mountains'],'The aurora, finally':['snow','mountains'],'Clear water swim':['beach'],'Boats and beach days':['beach'],'A desert oasis escape':['desert'],'Desert oasis: palm trees and sunshine':['desert'],
+'A magical Bavarian Christmas':['towns','snow'],'Leavenworth Reindeer Farm':['wildlife','snow'],'An authentic German dinner':['towns'],'Hotel Montelirio':['towns','mountains'],'Why you stay the night':['towns'],'An ancient Arab bath':['towns'],'Graceful architecture and holy adornments':['towns'],
+'Sunrise from Victoria Peak':['mountains','towns'],'Crystal Cabin cable car':['mountains'],'Ngong Ping Village':['mountains'],'Dim sum in the village':['towns'],'Trulli at Alberobello, early':['towns'],'Inside the white town':['towns'],
+'Into the crater at first light':['wildlife'],'The plains turn green':['wildlife'],'A balloon at sunrise':['wildlife'],'Sundowners at the lodge':['wildlife'],'Tram 28 up the hill':['towns'],'A palace with eight rooms':['towns'],'Sintra’s palaces in the mist':['forest'],'Sailing the Tagus at golden hour':['towns'],
+'Feet up, ocean out the window':['beach'],'Beach days and treats':['beach'],'A swing over the lagoon':['beach'],'A moment in Saratoga':['wildlife']};
+MM.forEach(m=>{m.ls=LS[m.t]||[]});
 const nn2=n=>String(n).padStart(2,'0');
 const stTitle=m=>(ST[m.st].one||ST[m.st].t===m.t)?esc(m.t):`${esc(ST[m.st].t)} — ${esc(m.t)}`;
 
@@ -1289,20 +1293,16 @@ const PH={escape:'space away from everyday life',challenge:'something that reall
 const EMO=[[/\b(quiet|calm|peace\w*|still\w*|serene|silence|tranquil)\b|สงบ|เงียบ/i,'Serenity'],[/\b(slow\w*|unhurried|no rush|nowhere to be)\b|ช้า/i,'Unhurried'],[/\b(breathe|rest|recharge\w*|restore\w*|heal\w*|recover\w*|reset)\b|burn(t|ed)? ?out|พักผ่อน/i,'Restored'],[/\b(cozy|cosy|warm)\b/i,'Cozy'],[/\b(romantic|romance|love|honeymoon|anniversary)\b|two of us|โรแมนติก/i,'Romance'],[/\b(together|family|friends|reunion)\b|ครอบครัว/i,'Togetherness'],[/\b(alive|adrenaline|thrill\w*|rush)\b|ตื่นเต้น/i,'Aliveness'],[/\b(proud|achieve\w*|summit|finish)\b/i,'Pride'],[/\b(free|freedom|carefree)\b|อิสระ/i,'Freedom'],[/\b(fun|laugh\w*|play\w*)\b|สนุก/i,'Playful'],[/\b(happy|joy\w*|celebrat\w*)\b|มีความสุข/i,'Joy'],[/\b(magic\w*|fairy\w*|enchant\w*)\b/i,'Enchantment'],[/\b(awe|small|huge|vast|epic|breathtaking|majestic)\b|ยิ่งใหญ่/i,'Awe'],[/\b(ancient|history|historic|another world|another era)\b/i,'Transported'],[/\b(reflect\w*|think|journal\w*|myself|purpose)\b/i,'Reflection'],[/\b(inspir\w*|creative|new|ideas?)\b|แรงบันดาลใจ/i,'Inspiration'],[/\b(curious|learn\w*|explore)\b/i,'Curiosity'],[/\b(spiritual|sacred|soul\w*)\b/i,'Spirituality']];
 const EMOD={challenge:'Aliveness',meaning:'Reflection',connection:'Togetherness',wonder:'Awe',newb:'Inspiration',healing:'Restored',joy:'Joy'};
 function feelings(I){const out=[];EMO.forEach(([re,w])=>{if(re.test(S.text)&&!out.includes(w))out.push(w)});top(I,3).forEach(d=>{const w=EMOD[d];if(w&&I[d]>=.35&&!out.includes(w))out.push(w)});return out.slice(0,3)}
-function understand(I){const t=top(I,2).filter(d=>I[d]>=.35);return `It sounds like you're looking for ${PH[t[0]]}${t[1]?`, and ${PH[t[1]]}`:''}.`}
-function rvStep(n){$('#rvP1').hidden=n!==1;$('#rvP2').hidden=n!==2;$('#rvs1').className=n===1?'on':'done';$('#rvs2').className=n===2?'on':'';$('#rv').scrollTop=0;if(n===2)rvScene();setTimeout(()=>(n===1?$('#rvOk'):$('#rvGo')).focus({preventScroll:true}),60)}
 function reveal(){const I=norm(parse(S.text));if(!I)return;ghostStop();
   const H=hits(S.text);
   $('#rvw').innerHTML=H.length?('I heard: '+H.map(h=>'<b>“'+esc(h[0])+'”</b>').join(' · ')+(S.pvn?` and ${S.pvn} photo${S.pvn>1?'s':''}`:'')):(S.pvn?`I looked at the ${S.pvn} photo${S.pvn>1?'s':''} you picked`:'I heard the feelings you tapped');
-  $('#rvt').textContent=understand(I);
+  $('#rvt').textContent=hearsLine(I);
   $('#rvMot').innerHTML=top(I,3).filter(d=>I[d]>=.35).map((d,k)=>`<span class="${k?'':'p'}" style="animation-delay:${.2+k*.12}s">${ALAB[d]}</span>`).join('');
   const F=feelings(I);$('#rvFeelRow').hidden=!F.length;$('#rvFeel').innerHTML=F.map((w,k)=>`<span style="animation-delay:${.45+k*.12}s">${w}</span>`).join('');
-  $('#rv').hidden=false;rvStep(1);$('#hz').scrollIntoView({block:'center',behavior:'auto'})}
+  rvScene();$('#rv').hidden=false;$('#rv').scrollTop=0;$('#hz').scrollIntoView({block:'center',behavior:'auto'});setTimeout(()=>$('#rvOk').focus({preventScroll:true}),60)}
 $('#hgo').addEventListener('click',()=>{if(hasFeeling())reveal()});
-$('#rvOk').addEventListener('click',()=>rvStep(2));
-$('#rvBack').addEventListener('click',()=>{sndOff();rvStep(1)});
-$('#rvGo').addEventListener('click',()=>{$('#rv').hidden=true;sndOff();go('read')});
-$('#rvNo').addEventListener('click',()=>{$('#rv').hidden=true;sndOff();$('#hhint').textContent='Add or change a few words, or tap a feeling on the ring. Tria listens again.';$('#hq').focus()});
+$('#rvOk').addEventListener('click',()=>{$('#rv').hidden=true;go('read')});
+$('#rvNo').addEventListener('click',()=>{$('#rv').hidden=true;$('#hhint').textContent='Add or change a few words, or tap a feeling on the ring. Tria listens again.';$('#hq').focus()});
 document.addEventListener('keydown',e=>{if(S.screen!=='feel')return;if(!$('#pp').hidden){if(/^[1-9]$/.test(e.key)){const c=$$('#ppg .ppc')[+e.key-1];if(c)mbToggle(+c.dataset.k)}if(e.key==='Escape')ppClose()}else if(!$('#rv').hidden&&e.key==='Escape'){$('#rv').hidden=true;$('#hq').focus()}});
 
 /* fix */
@@ -1404,29 +1404,29 @@ $('#nudge').innerHTML=NUD.map(n=>`<button type="button" data-n="${n[0]}">${n[1]}
 $$('#nudge button').forEach(b=>b.addEventListener('click',()=>{const d=b.dataset.n;const v={...S.intent};v[d]+=.6;if(d==='healing'){v.challenge*=.4;v.joy*=.7}if(d==='challenge'){v.healing*=.6;v.escape*=.7}const before=S.opts.slice(0,3).map(r=>r.s.k).join();S.intent=norm(v);S.opts=rankStories(S.intent);const same=before===S.opts.slice(0,3).map(r=>r.s.k).join();$('#note').textContent=same?`Tria adjusted toward more ${FEEL[d].toLowerCase()}. These three stories still fit best.`:`Tria adjusted: more ${FEEL[d].toLowerCase()}. The stories changed. In the live app this becomes part of your feel profile.`;rResults();side()}));
 
 /* ---------- scene: same feeling, different places (push–pull) ---------- */
-const WH=[['sea','Coast','Salt air, open horizon'],['mtn','Mountains & snow','Crisp air, deep quiet'],['forest','Forest & jungle','Green, sheltered, slow'],['city','Towns & cities','Old streets, small cafés'],['open','Wide open land','Big sky, far horizon']];
+// landscapes the traveler can see at a glance; a moment can sit in more than one
+const WH=[['beach','Beach','Warm sand, salt air'],['snow','Snow','Crisp air, deep quiet'],['mountains','Mountains','Big views, clear air'],['desert','Desert','Dry heat, red rock'],['forest','Forest & jungle','Green, sheltered, slow'],['towns','Towns & cities','Old streets, small cafés'],['wildlife','Wildlife','Close to the wild']];
 const TM=[['sunrise','Sunrise'],['day','Daytime'],['golden','Golden hour'],['night','After dark']];
 const AT=[['misty','Misty'],['warm','Warm & sunlit'],['vast','Wild & vast'],['intimate','Quiet & intimate'],['lively','Lively']];
 // scene is a soft preference: with no scene picked, fit is the feeling alone; with a scene, 70% feeling + 30% how much of the scene the moment has
-function sceneMatch(m){const c=S.sc;let w=0,h=0;if(c.wh.length){w+=.5;if(c.wh.includes(m.wh))h+=.5}if(c.tm){w+=.25;if(m.tm===c.tm)h+=.25}if(c.at.length){w+=.25;h+=.25*c.at.filter(a=>(m.at||[]).includes(a)).length/c.at.length}return w?h/w:null}
+function sceneMatch(m){const c=S.sc;let w=0,h=0;if(c.wh.length){w+=.5;if(c.wh.some(x=>(m.ls||[]).includes(x)))h+=.5}if(c.tm){w+=.25;if(m.tm===c.tm)h+=.25}if(c.at.length){w+=.25;h+=.25*c.at.filter(a=>(m.at||[]).includes(a)).length/c.at.length}return w?h/w:null}
 function mfit(I,m){const f=fit(I,m),sm=sceneMatch(m);return Math.max(1,Math.min(99,Math.round(sm==null?f:.7*f+30*sm)))}
 function rankMoments(I){return MM.map(m=>({m,f:mfit(I,m)})).sort((a,b)=>b.f-a.f)}
 function rankStories(I){return ST.map(s=>{const f=s.mo.map(m=>mfit(I,m));const bi=f.indexOf(Math.max(...f));const mean=f.reduce((a,b)=>a+b,0)/f.length;return {s,m:s.mo[bi],f:Math.max(1,Math.min(99,Math.round(.6*f[bi]+.4*mean)))}}).sort((a,b)=>b.f-a.f)}
 function scLine(){const c=S.sc,p=[];c.wh.forEach(w=>p.push(WH.find(x=>x[0]===w)[1]));if(c.tm)p.push(TM.find(x=>x[0]===c.tm)[1]);c.at.forEach(a=>p.push(AT.find(x=>x[0]===a)[1]));return p.join(' · ')}
-function scPic(key,val,I){let best=null,bf=-1;MM.forEach(m=>{if(key==='at'?!(m.at||[]).includes(val):m[key]!==val)return;const f=fit(I,m);if(f>bf){bf=f;best=m}});return best}
+function scPic(key,val,I){let best=null,bf=-1;MM.forEach(m=>{if(!(m.ls||[]).includes(val))return;const f=fit(I,m);if(f>bf){bf=f;best=m}});return best}
 function scCards(el,list,key,I){$(el).innerHTML=list.map(([v,l,sub])=>{const m=scPic(key,v,I);if(!m)return '';const on=Array.isArray(S.sc[key])?S.sc[key].includes(v):S.sc[key]===v;return `<button type="button" class="scc" data-k="${key}" data-v="${v}" aria-pressed="${on}"><div style="${bgi(m.i,m.g)}"></div><span>${l}${sub?`<small>${sub}</small>`:''}</span></button>`}).join('')}
 const vidTag=m=>m.vid?`<video muted loop playsinline preload="none" poster="${m.i}" src="${m.vid}" aria-hidden="true"></video>`:'';
 const mediaTag=m=>m.vid?'<span class="tg">Clip</span>':'<span class="tg">Photo · clip coming</span>';
 function tileHTML(m,f){return `<button type="button" class="mtile" data-mid="${m.mid}"><div class="pic"><div style="${bgi(m.i,m.g)}"></div>${vidTag(m)}${mediaTag(m)}<span class="fit">${f}% feel fit</span></div><div class="bd"><div class="t"><i>${nn2(m.n)}</i> ${stTitle(m)}</div><div class="who">${esc(m.c)} · ${esc(m.p)}</div></div></button>`}
 function wireMedia(sel){$$(sel).forEach(t=>{const v=t.querySelector('video');t.addEventListener('mouseenter',()=>{$$('video').forEach(o=>{if(o!==v)o.pause()});if(v&&!reduce){t.classList.add('playing');v.play().catch(()=>{})}const mid=t.dataset.mid;const m=mid!=null?MM[+mid]:(t.dataset.st!=null?(S.opts.find(r=>r.s.k===+t.dataset.st)||{}).m:null);if(m)sndM(m)});t.addEventListener('mouseleave',()=>{if(v){v.pause();t.classList.remove('playing')}sndOff()})})}
 function rvScene(){const I=norm(parse(S.text));if(!I)return;
-  scCards('#scWhere',WH,'wh',I);scCards('#scWhen',TM,'tm',I);scCards('#scAtm',AT,'at',I);
+  scCards('#scWhere',WH,'wh',I);
   $$('#rv .scc').forEach(b=>{b.addEventListener('click',()=>{const k=b.dataset.k,v=b.dataset.v;if(Array.isArray(S.sc[k])){const a=S.sc[k],i=a.indexOf(v);if(i>=0)a.splice(i,1);else{if(a.length>=2)a.shift();a.push(v)}}else S.sc[k]=S.sc[k]===v?null:v;rvScene()});
-    b.addEventListener('mouseenter',()=>snd(b.dataset.v));b.addEventListener('mouseleave',()=>sndOff())});
-  $('#rvSum').textContent=scLine()?'Your scene: '+scLine():'Anywhere, any time.';
-  $('#rvSur').textContent=scLine()?'Clear, surprise me':'Surprise me';}
-$('#rvRef').addEventListener('click',()=>{const o=$('#rvMore').hidden;$('#rvMore').hidden=!o;$('#rvRef').setAttribute('aria-expanded',o);$('#rvRef').textContent=o?'More ways to picture it −':'More ways to picture it +'});
-$('#rvSur').addEventListener('click',()=>{const had=!!scLine();S.sc={wh:[],tm:null,at:[]};if(had)rvScene();else{$('#rv').hidden=true;sndOff();go('read')}});
+});
+  $('#rvSum').textContent=scLine()?'Your scene: '+scLine():'';
+  $('#rvSur').textContent=scLine()?'Clear':'No preference? Surprise me';}
+$('#rvSur').addEventListener('click',()=>{const had=!!scLine();S.sc={wh:[],tm:null,at:[]};if(had)rvScene();else{$('#rv').hidden=true;go('read')}});
 
 /* ---------- stories ---------- */
 function storyCard(r,k){const s=r.s,m=r.m;return `<button class="opt" type="button" data-st="${s.k}"><div class="pic"><div style="${bgi(m.i,m.g)}"></div>${vidTag(m)}<span class="rk">${k+1}</span><span class="fit">${r.f}% feel fit</span>${mediaTag(m)}</div><div class="bd"><div class="t">${esc(s.t)}</div><div class="who">${esc(s.c)} · ${esc(s.p)}${s.one?' · a single moment':` · ${s.mo.length} moment${s.mo.length>1?'s':''}`}</div><div class="why">${whyOne(m)}</div><div class="mm"><small>${s.one?'THE MOMENT':'A MOMENT THAT FITS YOUR FEELING'}</small>${nn2(m.n)} · ${esc(m.t)}</div><div class="cta">${s.one?'See the moment →':'Explore the full story →'}</div></div></button>`}
@@ -1452,7 +1452,7 @@ function rMoment(){const s=ST[S.story];if(!s)return;const best=(S.opts.find(o=>o
   if(m.see)li.push(`<li><b>In the photo:</b> ${esc(m.see)}.</li>`);
   if(words)li.push(`<li><b>In ${esc(m.c)}'s words:</b> the quote above backs the match up, so it doesn't rest on the picture alone.</li>`);
   if(m.d)li.push(`<li><b>${m.s?'What you\'d do':'What it\'s like'}:</b> ${esc(m.d)}</li>`);
-  const sl=[];if(S.sc.wh.includes(m.wh))sl.push(WH.find(x=>x[0]===m.wh)[1]);if(S.sc.tm&&m.tm===S.sc.tm)sl.push(TM.find(x=>x[0]===m.tm)[1]);S.sc.at.forEach(a=>{if((m.at||[]).includes(a))sl.push(AT.find(x=>x[0]===a)[1])});
+  const sl=[];S.sc.wh.filter(x=>(m.ls||[]).includes(x)).forEach(x=>sl.push(WH.find(y=>y[0]===x)[1]));if(S.sc.tm&&m.tm===S.sc.tm)sl.push(TM.find(x=>x[0]===m.tm)[1]);S.sc.at.forEach(a=>{if((m.at||[]).includes(a))sl.push(AT.find(x=>x[0]===a)[1])});
   if(sl.length)li.push(`<li><b>Your scene:</b> ${esc(sl.join(' · '))}.</li>`);
   if(lack.length)li.push(`<li><b>Less of:</b> ${lack.map(d=>FEEL[d].toLowerCase()).join(', ')}. Tria says so instead of overselling.</li>`);
   $('#mwhy').innerHTML=li.join('');$('#mbars').innerHTML=ibars(S.intent,m);
@@ -1462,26 +1462,8 @@ function rMoment(){const s=ST[S.story];if(!s)return;const best=(S.opts.find(o=>o
   else{$('#mstay').innerHTML='<p class="small" style="margin:0">No stay is tagged in this story yet. Tria won\'t guess one.</p>';$('#toStay').hidden=true;$('#toStayExt').hidden=true}
   if(SND.on)sndM(m)}
 
-/* ---------- ambient sound: generated in the browser, off by default ---------- */
-const SND={on:false,ctx:null,cur:null};
-const SCAPE={open:'wind',sea:'waves',mtn:'wind',forest:'rain',city:'hum',sunrise:'wind',day:'wind',golden:'waves',night:'hum',misty:'wind',warm:'waves',vast:'wind',intimate:'fire',lively:'hum'};
-function sndInit(){if(SND.ctx)return true;const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;const c=SND.ctx=new C();SND.master=c.createGain();SND.master.gain.value=0;SND.master.connect(c.destination);
-  const len=c.sampleRate*2;const mk=f=>{const b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);f(d);return b};
-  SND.white=mk(d=>{for(let i=0;i<len;i++)d[i]=Math.random()*2-1});SND.brown=mk(d=>{let l=0;for(let i=0;i<len;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}});return true}
-function noiseSrc(b){const s=SND.ctx.createBufferSource();s.buffer=b;s.loop=true;return s}
-function build(kind){const c=SND.ctx,out=c.createGain();out.gain.value=0;out.connect(SND.master);const nodes=[];const chain=(src,type,freq,gain,q)=>{const f=c.createBiquadFilter();f.type=type;f.frequency.value=freq;if(q)f.Q.value=q;const g=c.createGain();g.gain.value=gain;src.connect(f);f.connect(g);g.connect(out);src.start();nodes.push(src);return {f,g}};
-  if(kind==='waves'){const {g}=chain(noiseSrc(SND.brown),'lowpass',620,.5);const l=c.createOscillator(),lg=c.createGain();l.frequency.value=.11;lg.gain.value=.42;l.connect(lg);lg.connect(g.gain);l.start();nodes.push(l)}
-  if(kind==='wind'){const {f}=chain(noiseSrc(SND.white),'bandpass',520,.16,.8);const l=c.createOscillator(),lg=c.createGain();l.frequency.value=.07;lg.gain.value=320;l.connect(lg);lg.connect(f.frequency);l.start();nodes.push(l)}
-  if(kind==='rain')chain(noiseSrc(SND.white),'highpass',1400,.1);
-  if(kind==='hum'){chain(noiseSrc(SND.brown),'lowpass',240,.32);const o=c.createOscillator(),og=c.createGain();o.frequency.value=110;og.gain.value=.012;o.connect(og);og.connect(out);o.start();nodes.push(o)}
-  if(kind==='fire'){chain(noiseSrc(SND.brown),'lowpass',380,.28);const v={out};const cr=()=>{if(SND.cur!==v.self)return;const t=c.currentTime,s=c.createBufferSource(),bp=c.createBiquadFilter(),eg=c.createGain();s.buffer=SND.white;bp.type='bandpass';bp.frequency.value=1800+Math.random()*3200;eg.gain.setValueAtTime(.0001,t);eg.gain.exponentialRampToValueAtTime(.06+.22*Math.random(),t+.005);eg.gain.exponentialRampToValueAtTime(.0001,t+.07);s.connect(bp);bp.connect(eg);eg.connect(out);s.start(t,Math.random());s.stop(t+.09);setTimeout(cr,70+Math.random()*420)};const self={out,nodes,kind};v.self=self;setTimeout(cr,120);return self}
-  return {out,nodes,kind}}
-function snd(key){if(!SND.on||!SND.ctx)return;const kind=SCAPE[key]||key;if(SND.cur&&SND.cur.kind===kind)return;sndOff();const v=build(kind);SND.cur=v;v.out.gain.setTargetAtTime(1,SND.ctx.currentTime,.45)}
-function sndM(m){if(!m)return;snd((m.at||[]).includes('intimate')&&!m.wh?'intimate':(m.wh||(m.at||[])[0]||m.tm||'day'))}
-function sndOff(){const v=SND.cur;if(!v||!SND.ctx)return;SND.cur=null;v.out.gain.setTargetAtTime(0,SND.ctx.currentTime,.35);setTimeout(()=>{v.nodes.forEach(n=>{try{n.stop()}catch(e){}});try{v.out.disconnect()}catch(e){}},1800)}
-function sndUI(){const b=$('#sndb');b.setAttribute('aria-pressed',SND.on);b.innerHTML=`<i aria-hidden="true">${SND.on?'♪':'♪'}</i>${SND.on?'Sound on':'Sound off'}`}
-$('#sndb').addEventListener('click',()=>{if(!sndInit())return;SND.ctx.resume();SND.on=!SND.on;SND.master.gain.setTargetAtTime(SND.on?.5:0,SND.ctx.currentTime,.2);if(!SND.on)sndOff();else if(S.screen==='moment'&&S.smid!=null)sndM(MM[S.smid]);sndUI()});
-sndUI();
+// (ambient sound removed; these keep older hooks harmless)
+const SND={on:false};function snd(){}function sndM(){}function sndOff(){}
 
 /* stay */
 function rooms(m){const c=cost(m,S.sci,S.sn);const avg=c.ok?c.avg:m.s.p;return m.s.rooms?m.s.rooms.map(r=>[r[0],Math.round(r[1]*avg/m.s.rooms[0][1])]):[['Best available room',Math.round(avg)]]}
@@ -1569,7 +1551,7 @@ function side(){const s=S.screen;const W={
 /* ---------- presenter notes ---------- */
 const NOTES={concept:['The idea','Walk the plates top to bottom: the shift (59%, 81%, 76%), the problem (303 minutes, 141 pages), how people decide (gate, fit, confidence, commit), the six rules, why it\'s different, why Trepic wins. Then click “Try it as a traveler”.'],
 welcome:['Hand it over','Give the investor the mouse. Say: you\'re planning your next trip, but you don\'t know where yet.'],
-feel:['The Feeling Horizon','Let them type. The ring words are Trepic\'s motivations (Escape, Challenge, Meaning, Connection, Wonder, New Beginnings, Healing) plus Joy. Click “That\'s how I want to feel”. Step 1, Understand: Tria says what it heard in plain words (why you\'re going, how you want to come home); let them confirm. Step 2, Imagine: real creator photos as scenes, pick one or two. Step 3, Discover: the stories. Sound is off by default: the Sound button top right adds a generated ambience.'],
+feel:['The Feeling Horizon','Let them type. The ring words are Trepic\'s motivations (Escape, Challenge, Meaning, Connection, Wonder, New Beginnings, Healing) plus Joy. Click “That\'s how I want to feel”: Tria shows what it heard, why they\'re going and how they want to come home, then asks which scene they\'d step into (Beach, Snow, Mountains, Desert, Forest & jungle, Towns & cities, Wildlife; real creator photos, optional).'],
 read:['Reading','Narrate the steps. Mention the prepared photo readings honestly if asked.'],
 results:['Three stories','Point out: whole creator stories, no prices yet. Hover a card for a clip. Tap a nudge (“More awe”) to show it re-ranks; “More that fit” lets them keep browsing.'],
 moment:['The story','Read the creator\'s quote aloud. Tap another moment in the story. Point to “Less of”. Stories without a bookable stay in the demo link to the stay on Trepic.'],
