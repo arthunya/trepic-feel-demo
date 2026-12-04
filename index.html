@@ -971,6 +971,7 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 const SB='https://dmrsbltvzcianmciabsn.supabase.co/storage/v1/object/public/experience-media/';
 const CU='https://static.cupid.travel/hotels/';
 // Kimi's seven travel motivations + Joy. The ring shows these words; Tria speaks in the feeling each one gives.
+const CAPTURE_TEXT=false; // set true only if testers are told their typed words are recorded
 const D=['escape','challenge','meaning','connection','wonder','newb','healing','joy'];
 const NAME={escape:'Escape',challenge:'Challenge',meaning:'Meaning',connection:'Connection',wonder:'Wonder',newb:'New Beginnings',healing:'Healing',joy:'Joy'};
 const ALAB={...NAME,healing:'Healing & Wellness'};
@@ -1311,7 +1312,10 @@ function reveal(){const I=norm(parse(S.text));if(!I)return;ghostStop();
   $('#rvw').innerHTML=H.length?('I heard: '+H.map(h=>'<b>“'+esc(h[0])+'”</b>').join(' · ')+(S.pvn?` and ${S.pvn} photo${S.pvn>1?'s':''}`:'')):(S.pvn?`I looked at the ${S.pvn} photo${S.pvn>1?'s':''} you picked`:'I heard the feelings you tapped');
   $('#rvt').textContent=hearsLine(I);
   $('#rvMot').innerHTML=top(I,3).filter(d=>I[d]>=.35).map((d,k)=>`<span class="${k?'':'p'}" style="animation-delay:${.2+k*.12}s">${ALAB[d]}</span>`).join('');
-  const F=feelings(I);$('#rvFeelRow').hidden=!F.length;$('#rvFeel').innerHTML=F.map((w,k)=>`<span style="animation-delay:${.45+k*.12}s">${w}</span>`).join('');
+  const F=feelings(I);
+  // analytics: which feelings people ask for. Raw text is NOT sent unless CAPTURE_TEXT is set to true (it may hold personal details).
+  try{if(window.posthog){const tp=top(I,3).filter(d=>I[d]>=.35);posthog.capture('feeling_revealed',{primary_motivation:NAME[tp[0]]||null,motivations:tp.map(d=>NAME[d]),emotions:F,tapped:[...S.picked].map(d=>NAME[d]),photos_picked:S.pvn||0,typed:!!S.text,text_chars:(S.text||'').length,text:CAPTURE_TEXT?S.text:undefined})}}catch(e){}
+  $('#rvFeelRow').hidden=!F.length;$('#rvFeel').innerHTML=F.map((w,k)=>`<span style="animation-delay:${.45+k*.12}s">${w}</span>`).join('');
   rvScene();$('#rv').hidden=false;$('#rv').scrollTop=0;$('#hz').scrollIntoView({block:'center',behavior:'auto'});setTimeout(()=>$('#rvOk').focus({preventScroll:true}),60)}
 $('#hgo').addEventListener('click',()=>{if(hasFeeling())reveal()});
 $('#rvOk').addEventListener('click',()=>{$('#rv').hidden=true;go('read')});
